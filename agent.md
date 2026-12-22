@@ -10,7 +10,11 @@ Read [AGENTS.md](AGENTS.md) for the standing workflow, [README.md](README.md) fo
 
 ## Part 1 · Workflow checkpoint
 
-Added standing Git and documentation rules and a guide for every project folder. No application changes. The previous Part 1 verification passed TypeScript, all five tests, the production build and Chromium checks at 390 and 1440 pixels. Verified eight guides and 25 relative links. Initialized Git on main for the extracted baseline. The first push requires a remote repository.
+Added standing Git and documentation rules and a guide for every project folder. No application changes. The previous Part 1 verification passed TypeScript, all five tests, the production build and Chromium checks at 390 and 1440 pixels. Verified eight guides and 25 relative links. Initialized Git on main for the extracted baseline.
+
+## Part 1 · GitHub checkpoint
+
+Configured origin for the public [EventLens repository](https://github.com/bhaikar/EventLens). Pushed the Part 1 baseline and verified that GitHub main matched local commit e3c5064. Local main now tracks origin/main. Only this guide changed, so the application checks above still apply.
 
 **Next step** — Wait for explicit instructions before Part 2.
 
