@@ -2,6 +2,14 @@
 
 [events.ts](events.ts) defines event types, examples, validation, date handling, search and filters. [storage.ts](storage.ts) reads and writes JSON under `eventlens.events.v1` in localStorage.
 
+## Part 2 · Backend and database foundation
+
+[api.ts](api.ts) fetches API JSON with cancellation, a timeout and no caching. Health probes have separate outcomes. Never send local events or MongoDB configuration to this client.
+
 ## Part 1 · Workflow checkpoint
 
 Today belongs to Upcoming. Seed the three examples only when the storage key is missing. Preserve an empty list and reject malformed records or duplicate IDs without overwriting the saved data. Keep demo storage separate from accounts. Update this guide and [tests](../../tests/agent.md) when changing these rules.
+
+## Part 3 · Accounts
+
+[auth.ts](auth.ts) invokes account endpoints with credentials and a custom header for writes. [session.ts](session.ts) reads only the server-side session cookie. Use no-store for account data. Never log session identifiers.

@@ -2,6 +2,14 @@
 
 [Editor.tsx](Editor.tsx) handles form input, validation and delete confirmation. [Cover.tsx](Cover.tsx) draws Wave, Sunset and Bloom using SVG.
 
+## Part 2 · Backend and database foundation
+
+[Connectivity.tsx](Connectivity.tsx) polls the backend and database status every 15 seconds. Keep visible state labels and clean up network requests and timers on unmount. Connectivity must never disable event editing.
+
 ## Part 1 · Workflow checkpoint
 
 New events receive an ID. Edits keep the original ID. The editor calls the dashboard's commit function with a validated record or, after confirmed deletion, null. Cancel must leave the saved event intact. Check these interactions and update this guide when component behavior or props change.
+
+## Part 3 · Accounts
+
+[AuthForm.tsx](AuthForm.tsx) validates password confirmation. [Workspace.tsx](Workspace.tsx) revalidates the current organiser and handles logout and profile edits. Keep actions disabled until hydration. Verify rejected sessions separately from service outages.

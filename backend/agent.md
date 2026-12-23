@@ -1,0 +1,7 @@
+# Part 2 · Express API
+
+Read the [project rules](../AGENTS.md) and [API guide](../docs/backend.md). Use Node 24 and npm here. Run `npm ci`, then `npm run check`. Host development uses `npm run dev` and a private .env based on [.env.example](.env.example). Docker uses the settings in [Compose](../docker-compose.yml). Keep the lockfile aligned and credentials out of image layers. Update this guide with backend workflow changes.
+
+## Part 3 · Accounts
+
+Run npm run setup to create an ignored .env without overwriting it. Run npm run check and npm run test:integration with Docker available. See [authentication](../docs/authentication.md).

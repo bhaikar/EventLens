@@ -1,0 +1,6 @@
+# Optional host access for running Node outside Docker. Start only mongo in this mode.
+services:
+  mongo:
+    networks: [default]
+    ports:
+      - "127.0.0.1:27017:27017"

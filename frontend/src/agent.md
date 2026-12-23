@@ -4,6 +4,14 @@
 - [components](components/agent.md) owns the editor and cover artwork.
 - [lib](lib/agent.md) owns event rules and browser storage.
 
+## Part 2 · Backend and database foundation
+
+Connectivity reads API and MongoDB health through the shared browser client. The event editor and localStorage data flow stay independent. Verify offline editing when this boundary changes.
+
 ## Part 1 · Workflow checkpoint
 
 The editor submits a validated record to the dashboard. The dashboard saves the next list before updating React state. Keep this guide current when data flow or folder responsibilities change, and update each affected child guide in the same checkpoint.
+
+## Part 3 · Accounts
+
+[session.ts](lib/session.ts) handles request-time account checks. [auth.ts](lib/auth.ts) sends credentialed requests. Account views and the local demo use separate data paths.

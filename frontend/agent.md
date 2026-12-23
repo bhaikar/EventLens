@@ -2,6 +2,14 @@
 
 Follow the [project workflow](../AGENTS.md) and the [Next.js instructions](AGENTS.md). Use Node 24 and npm here. Run `npm ci` for a clean install, `npm run dev` for the local dashboard and `npm run check` for TypeScript, tests and the production build.
 
+## Part 2 · Backend and database foundation
+
+The dashboard checks the separate Express API. NEXT_PUBLIC_API_URL in [.env.example](.env.example) is a public base URL. Run the [standard stack](../docs/development.md) to verify both services. Keep private database settings outside the frontend.
+
 ## Part 1 · Workflow checkpoint
 
 The app uses Next.js App Router, React, TypeScript and Tailwind. See the [source map](src/agent.md) and [test guide](tests/agent.md). The demo requires no account or keys. Keep generated output and dependencies out of commits. Update this guide with setup, script or dependency changes and include the lockfile with dependency changes.
+
+## Part 3 · Accounts
+
+Keep the local demo at /. Organiser routes use Next.js server checks and the same 127.0.0.1 host as Express. Verify login, register, dashboard and profile at phone and desktop widths.

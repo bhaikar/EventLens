@@ -2,6 +2,14 @@
 
 [CODEX.md](CODEX.md) defines one outcome per part. Keep the current baseline and future prompts distinct. Check each changed milestone against the [README](../README.md) and the [standing workflow](../AGENTS.md).
 
+## Part 2 · Backend and database foundation
+
+The [architecture](architecture.md), [API](backend.md), [database](database.md) and [development](development.md) guides cover health and accounts. Keep commands aligned with Compose and npm scripts.
+
 ## Part 1 · Workflow checkpoint
 
 Part 1 covers creating an event, refreshing, editing its date and confirming deletion. Later prompts are awaiting user instructions. Update this guide whenever the milestones or acceptance criteria change.
+
+## Part 3 · Accounts
+
+[Authentication](authentication.md) and [security](security.md) cover sessions and access checks. Part 3 ends before event ownership, persistent events or QR generation. Keep env examples free of secrets.

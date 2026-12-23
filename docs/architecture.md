@@ -1,0 +1,51 @@
+# EventLens AI architecture
+
+The application has two separate workspaces. The public demo at / edits browser data. The account pages use Express and MongoDB. Both dashboards display status checks.
+
+## Account path
+
+```text
+/register or /login → accountRequest → Express auth routes → Zod and Argon2id
+                                              │
+                                 MongoDB users and sessions
+                                              │
+Browser receives HTTP-only cookie ←───────────┘
+    │
+/dashboard or /profile → Next server → GET /api/v1/auth/me
+                                         │
+                            check expiry, active user and role
+                                         │
+                          render, redirect or show service error
+```
+
+See [authentication](authentication.md) for the full round trip. The signed-in workspace never renders demo event cards.
+
+## Local demo path
+
+```text
+Browser at http://127.0.0.1:3000
+  ├─ Editor → validate → save to localStorage → React cards
+  └─ Connectivity → GET http://127.0.0.1:5000/api/health
+                  → GET http://127.0.0.1:5000/api/health/db
+                             │
+                    Express on Node.js
+                             │ Mongoose ping
+                       mongo:27017
+                             │
+                /data/db → mongo_data volume
+```
+
+## Two examples to trace
+
+1. Open **New event** and save a fictional Lantern Night at Willow Hall. [Editor.tsx](../frontend/src/components/Editor.tsx) trims inputs and checks the record with [events.ts](../frontend/src/lib/events.ts). [page.tsx](../frontend/src/app/page.tsx) writes the list through [storage.ts](../frontend/src/lib/storage.ts) before updating React state. The browser reads `eventlens.events.v1` again on refresh. No attendee or event information is sent to Express.
+2. On mount, [Connectivity.tsx](../frontend/src/components/Connectivity.tsx) shows checking and calls [api.ts](../frontend/src/lib/api.ts). The browser sends two GETs in parallel. Express matches a route, and only the database route calls Mongoose. A successful MongoDB ping yields HTTP 200. A missing connection or a failed ping yields HTTP 503. React displays the results and repeats the checks every 15 seconds. Requests time out after five seconds and are cancelled when the component unmounts.
+
+If Express is unreachable, both checks show disconnected. The browser cannot independently determine whether MongoDB is running. If only MongoDB is unavailable, the backend can still show connected. Both results are informational. Editing never waits for the checks.
+
+## Who can talk to whom?
+
+Next.js serves the React dashboard. TypeScript checks contracts during development. Tailwind and the existing global CSS style the page. Node runs the Express API in a separate process. Express sets cross-origin response headers for the configured frontend origin. The browser sees a public API URL. The database URI stays on the backend.
+
+Compose creates a shared private network where the service name `mongo` resolves to the database container. Only the API also joins the default network and publishes a loopback port in the standard configuration. The browser cannot use the Docker service name. A health check indicates availability only. Account access is checked separately by Express on every protected operation.
+
+Read [the API guide](backend.md), [database guide](database.md) and [runbook](development.md) for the implementation and exercises.

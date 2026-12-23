@@ -1,0 +1,23 @@
+# Part 3 security boundaries
+
+## Passwords and input
+
+- Argon2id uses 19 MiB of memory, two iterations and one lane. Its memory cost makes large numbers of guesses more expensive. See the [OWASP password storage guide](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- Registration uses a 15-character minimum for this single-factor flow, allows spaces and does not require special-character combinations. See [OWASP authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
+- Zod rejects unexpected fields. The model defaults to organiser. Profile edits accept only fullName. Password hashes are excluded from normal queries and all responses use a public allowlist.
+- Wrong credentials and disabled accounts share one login error. Duplicate registration returns 409. This status can reveal whether an address is registered. Review the registration policy before opening registration publicly.
+- Each login and registration endpoint allows ten unsuccessful attempts per IP per 15 minutes in this single API process. Counters reset on restart and are not shared between replicas. Auth JSON is limited to 8 KiB. Helmet adds HTTP response headers to Express. Request logs omit bodies, query values, cookies and driver errors.
+
+## Sessions
+
+A new session replaces the previous ID after successful login. The cookie is HTTP-only, host-only, SameSite=Lax and scoped to /. The server enforces an absolute expiry, eight hours by default. MongoDB's TTL index removes expired records asynchronously. Sign-out removes the server record immediately. Never place a token or password in browser storage.
+
+Use `npm --prefix backend run setup` once to generate 48 random bytes in an ignored local env file. Preserve that secret across restarts. Replacing it invalidates existing signed cookies. See [Express session options](https://expressjs.com/en/resources/middleware/session/). Avoid verbose environment dumps and use `docker compose config --quiet`.
+
+Local HTTP uses 127.0.0.1 for both ports. Production mode sets Secure on the cookie and requires HTTPS. For the present host-only design, serve both applications under one hostname. Only enable TRUST_PROXY=1 when exactly one trusted TLS proxy sanitises forwarding headers and direct access to Express is blocked. No public deployment or HTTPS configuration is included.
+
+## Forged requests
+
+Browsers can attach cookies automatically. A malicious site could otherwise submit an unwanted change. Every account write requires the configured Origin, JSON and the custom header `X-EventLens-Request: 1`. A foreign browser origin cannot send that custom header without a successful CORS preflight. The API also validates the actual request. The header is a public marker. Authorization still comes from the server session. See [OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+The demo is public within the browser profile. Signed-in pages never read its records. There is no event ownership model, email verification, recovery, administrator interface or external identity provider in this part.

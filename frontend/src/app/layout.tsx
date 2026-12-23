@@ -1,6 +1,7 @@
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
+import "./accounts.css";
 
 export const metadata = {
   title: "Your events · EventLens",

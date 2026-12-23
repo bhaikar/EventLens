@@ -1,36 +1,51 @@
-# EventLens · Part 1
+# EventLens AI · Part 3
 
-A local organiser dashboard for a future event photo finder. Use it to create and edit event details before adding accounts, photo storage or matching. This is a single-browser prototype. Use fictional event details only.
+Organisers can register, sign in and update their profile. Express stores user accounts and sessions in MongoDB. The original event editor remains a separate browser demo. Use fictional details.
 
-## Run locally
+## Start the project
 
-Use Node.js 24 and npm. In the extracted project root run the following commands.
+Install Node.js 24, npm and Docker with Compose v2. Start the Docker engine. In the project root run the following.
 
 ```sh
-cd frontend
-npm ci
-npm run dev
+npm --prefix frontend ci
+npm --prefix backend ci
+npm --prefix backend run setup
+docker compose up -d --build --wait
+npm --prefix frontend run dev
 ```
 
-Open [the local dashboard](http://127.0.0.1:3000). No accounts or keys are needed. Keep the terminal open while using the app. Press Ctrl+C to stop it.
+Open [Create account](http://127.0.0.1:3000/register), then [Sign in](http://127.0.0.1:3000/login). Check the [dashboard](http://127.0.0.1:3000/dashboard) and [profile](http://127.0.0.1:3000/profile). Use 127.0.0.1 consistently. Setup generates a private secret only if backend/.env is absent. If upgrading from an existing env file, follow the [development guide](docs/development.md).
 
-## Try this first
+The status indicators should change from checking to connected. Open [API health](http://127.0.0.1:5000/api/health), [MongoDB health](http://127.0.0.1:5000/api/health/db) and [API information](http://127.0.0.1:5000/api/v1) to see the JSON responses.
 
-1. Select **New event**, enter a name, date and venue, choose a cover and save.
-2. Reload. Find your event by searching for the venue. Click the card to edit it.
-3. Change the date to yesterday and check **Past**. Today's events appear under **Upcoming**.
-4. Try the trash button, cancel, then confirm deletion. Deleting all events should leave an empty list even after reload.
+Stop Next.js with Ctrl+C and the containers with `docker compose stop`. Restart with `docker compose up -d --wait` and `npm --prefix frontend run dev`. See [development](docs/development.md) for local Express, environment settings, tests, production builds and restart exercises.
 
-The three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. No guest access, uploads or AI processing is included.
+## Try the separate [local demo](http://127.0.0.1:3000/)
 
-## Learn the flow
+1. Select **New event**, enter Lantern Night, tomorrow's date and Willow Hall, choose a cover and save.
+2. Refresh and search for Willow Hall. Edit the date to yesterday. Check **Past**. Today's events appear under **Upcoming**.
+3. Cancel deletion, then confirm it. Refresh again. Deleting every event leaves an empty list.
 
-Start in [page.tsx](frontend/src/app/page.tsx). The dashboard passes the selected record to [Editor.tsx](frontend/src/components/Editor.tsx), which validates the submitted values. The dashboard saves the new list through [storage.ts](frontend/src/lib/storage.ts) and then updates React state. Search and date filters read from this state without modifying the saved list.
+Three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. Accounts never import this demo data. There is no event ownership, photo upload or matching feature yet.
 
-Try writing a test for a new filter in [the tests](frontend/tests/events.test.mjs) before changing [events.ts](frontend/src/lib/events.ts). Run `npm test` from frontend. Use `npm run check` for type checks, tests and a production build.
+## Learn the project
 
-## Work with Codex
+- [Authentication](docs/authentication.md) follows a sign-in from the browser to MongoDB.
+- [Security](docs/security.md) explains the session controls and limitations.
 
-Open the extracted project folder containing AGENTS.md. The ZIP excludes Git history. If you want a local baseline, initialise Git in the extracted project root and commit the files after reviewing them.
+- [Architecture](docs/architecture.md) traces a saved event and an API request through the app.
+- [Backend](docs/backend.md) explains Express, the JSON responses and settings.
+- [Database](docs/database.md) explains MongoDB, Mongoose and named volumes.
+- [Development](docs/development.md) contains the commands for both run modes.
+- [Milestones](docs/CODEX.md) and [project instructions](AGENTS.md) define where each part stops.
 
-Start with the verification prompt in [the Codex guide](docs/CODEX.md). Each milestone has a clear stopping point. Ask for the next one when you have tried the current feature.
+## Run checks
+
+```sh
+npm --prefix backend run check
+npm --prefix frontend run check
+npm --prefix backend run test:integration
+docker compose config --quiet
+```
+
+Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and stops a temporary Docker MongoDB instance.

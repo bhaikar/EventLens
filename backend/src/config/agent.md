@@ -1,0 +1,7 @@
+# Part 2 · Configuration
+
+[env.ts](env.ts) validates origin, port and a required MongoDB URI. [database.ts](database.ts) connects to eventlens, pings the database and disconnects. Never print the connection URI or raw driver errors. Test invalid settings and database outages when changing this folder.
+
+## Part 3 · Accounts
+
+[session.ts](session.ts) warms the MongoDB indexes on open, reuses the Mongoose client for connect-mongo and enforces a fixed session lifetime. Fail closed if the store is unavailable.

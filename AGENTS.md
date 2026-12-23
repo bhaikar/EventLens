@@ -5,14 +5,18 @@
 - Work on one requested part at a time. Stop at its acceptance criteria in docs/CODEX.md and wait for explicit instructions before starting the next part. Roadmap entries are plans only.
 - Before editing, read the root [agent.md](agent.md) and each applicable folder's agent.md. Create an agent.md in every new project folder. Exclude Git internals, installed dependencies, caches and generated output.
 - At every checkpoint, update the root agent.md with the part, changes, checks and remaining work. Update the agent.md of each affected folder in the same commit, including changes to its responsibilities, interfaces or checks.
-- Create a branch for a new part or independent change when needed. Create tagged releases for release milestones and add or update GitHub Actions when build, test or release automation needs change.
+- Create branches and tagged releases when needed. GitHub Actions is deferred until explicitly requested.
+- Follow the user's Git instructions for each part. Parts 2 and 3 are local only. Leave them uncommitted and unpushed. The normal checkpoint rule below applies when authorised.
 - Review the diff, run the relevant checks, commit and push every checkpoint to the intended remote branch. Verify the remote commit matches local HEAD. If a push is blocked, retain the local commit and report its hash and the blocker. Never guess a destination or force-push over someone else's work.
 
 ## Project conventions
 
-- Work on the requested part only. The current baseline is Part 1. Read README.md and docs/CODEX.md for context and preserve unrelated changes.
-- Keep the Next.js App Router, TypeScript and Tailwind app in frontend. Use npm and commit the lockfile with dependency changes.
+- Part 3 covers authentication, authorisation and organiser profiles. Read README.md, docs/CODEX.md, docs/authentication.md and docs/security.md. Wait for explicit instructions before Part 4 event ownership, persistence and QR generation.
+- Keep Next.js App Router, TypeScript and Tailwind in frontend. Use Node.js 24, Express and strict TypeScript in backend, with Mongoose and MongoDB. Use npm per package and maintain both lockfiles.
+- Docker Compose runs the API and a private MongoDB with a named volume. Preserve existing databases and volumes. Only publish MongoDB on loopback for explicit host development or temporary isolated tests. Keep events in the browser demo at /, separate from /dashboard and /profile.
+- Use Argon2id, server-side express-session with connect-mongo, HTTP-only cookies, strict Zod allowlists, CSRF protection, credentialed single-origin CORS and express-rate-limit. Confirm account status and role on the server. Keep auth data out of browser storage. Use 127.0.0.1 for both local ports.
+- Use npm --prefix backend run setup to create an ignored env file. Never display secrets or resolved Compose configuration. Run npm --prefix backend run test:integration for auth changes.
 - Teach as you build. Give a short plan, then implement, test and explain the data flow with one concrete example. End with a manual check the learner can try and mention anything unverified.
-- Run npm run check in frontend for code changes. Check the affected flow at phone and desktop widths when browser tools are available.
+- Run npm run check in frontend and backend for code changes. Validate docker compose config --quiet, exercise the health endpoints and check affected flows at phone and desktop widths when tools are available.
 - Keep secrets out of source, logs and chat. Use placeholder values in example env files. Use fictional fixtures. Do not upload real attendees' images, deploy publicly or create paid resources during local exercises.
 - Keep local demo data separate from authenticated accounts. Never treat possession of an event QR code or a selfie as proof of access to private photographs.

@@ -2,6 +2,14 @@
 
 [layout.tsx](layout.tsx) loads fonts and [globals.css](globals.css). [page.tsx](page.tsx) loads local events after mount, manages the editor and shows cards filtered by date and search.
 
+## Part 2 · Backend and database foundation
+
+The header renders the service indicators independently from dashboard load state. Check text, wrapping and event controls at phone and desktop widths with the API online and unavailable.
+
 ## Part 1 · Workflow checkpoint
 
 Keep the saved list intact when filtering. Save changes before updating state so a failed write cannot appear successful. If saved data cannot be read, show an error and disable creation. Check the affected flow at phone and desktop widths and update this guide when routes, layout or dashboard behavior change.
+
+## Part 3 · Accounts
+
+[accounts.css](accounts.css) styles authentication and workspace views. Keep the four account routes dynamic. Keep demo storage confined to the original page.

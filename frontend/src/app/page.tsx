@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Editor } from "@/components/Editor";
 import { Cover } from "@/components/Cover";
+import { Connectivity } from "@/components/Connectivity";
 import {
   localDay,
   selectEvents,
@@ -86,6 +87,7 @@ export default function Dashboard() {
             <Aperture size={30} color="#3b43de" strokeWidth={2.4} />
             EventLens
           </div>
+          <Connectivity />
           <div className="local">
             <HardDrive size={16} />
             Local workspace
@@ -199,6 +201,7 @@ export default function Dashboard() {
               {events.some((e) => e.id.startsWith("sample-")) &&
                 "Includes editable sample events. "}
               Changes are saved only in this browser.
+              <a className="demo-entry" href="/login">Organiser sign in</a>
             </footer>
           </>
         )}

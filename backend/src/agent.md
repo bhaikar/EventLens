@@ -1,0 +1,7 @@
+# Part 2 · API source
+
+[app.ts](app.ts) composes middleware and routes with a supplied ping function. [server.ts](server.ts) owns the listener, initial database retry and graceful shutdown. Keep startup side effects out of the app factory. Use strict TypeScript with erasable syntax and explicit .ts imports for Node 24. Update this guide with lifecycle changes.
+
+## Part 3 · Accounts
+
+The server requires a validated session secret. Mount auth only after credentialed CORS, cache controls and secure headers. Keep demo state out of Express.
