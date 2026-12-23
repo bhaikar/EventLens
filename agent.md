@@ -32,13 +32,17 @@ See [authentication](docs/authentication.md) and [security](docs/security.md). R
 
 Both builds passed, with seven frontend tests, seven backend tests and ten isolated Docker integration tests. Browser checks at 390 and 1440 pixels passed for accounts, service retry and the local demo. The integration suite covered session expiry and MongoDB outage recovery. Production TLS, physical devices and other browser engines remain unverified.
 
-## Parts 1–3 · Local Git checkpoint
+## Parts 1–3 · Git checkpoint
 
-The user authorised a single local commit covering the existing Part 1 baseline, Part 2 infrastructure and Part 3 organiser accounts. Do not push this checkpoint. Stop before Part 4.
+Commit `9fdb92c` covers the Part 1 baseline, Part 2 infrastructure and Part 3 organiser accounts.
 
 Reviewed the source, tests, configuration, generated festival artwork, documentation and npm lockfiles. Extended .gitignore for credential files, private media, database backups and browser session artifacts. Only placeholder env examples belong in Git.
 
 Node 24 passed both type checks and production builds, seven frontend tests, seven backend tests and ten isolated MongoDB integration tests. Both Compose configurations validated. The API and MongoDB health endpoints returned 200 and anonymous account access returned 401. The existing eventlens_mongo_data volume stayed mounted. This checkpoint introduced no application changes. The previous browser results above still apply.
+
+## GitHub workflow checkpoint
+
+Push each reviewed checkpoint by default and verify the intended remote branch against local HEAD. The combined checkpoint matched the previously tested tree, and GitHub main was at its parent before the push. Only project instructions changed in this follow-up. Wait for explicit instructions before Part 4.
 
 ## Maintaining this guide
 

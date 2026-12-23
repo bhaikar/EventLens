@@ -13,11 +13,11 @@ Use Node.js 24, Express, strict TypeScript, MongoDB, Mongoose and Docker Compose
 - Run both npm checks and validate Compose. Start the API and private database locally.
 - Verify `GET /api/health`, `GET /api/health/db` and `GET /api/v1`. Check for HTTP 503 on a failed database ping while liveness stays available.
 - Check the dashboard's loading, connected and disconnected states. Repeat the Part 1 checks. Confirm a fictional database marker survives a container restart.
-- Update folder guides and report verified results separately from untested cases. This part stays local and uncommitted. Stop before accounts.
+- Update folder guides and report verified results separately from untested cases. Stop before accounts.
 
 ## Part 3 · Organiser authentication and authorisation
 
-Use Node 24, Express, Mongoose, MongoDB, express-session, connect-mongo, Argon2id, Zod and express-rate-limit. See [authentication](authentication.md) and [security](security.md). Keep the root demo independent. Run both npm checks and the isolated backend integration suite. Verify account registration, login, protected routes, profile edits, refresh, expiry, service outages and sign-out. Never display secrets. Keep Part 3 local, uncommitted and unpushed.
+Use Node 24, Express, Mongoose, MongoDB, express-session, connect-mongo, Argon2id, Zod and express-rate-limit. See [authentication](authentication.md) and [security](security.md). Keep the root demo independent. Run both npm checks and the isolated backend integration suite. Verify account registration, login, protected routes, profile edits, refresh, expiry, service outages and sign-out. Never display secrets.
 
 **Stop here.** Part 4 will cover persistent event management, organiser-specific ownership and QR generation only after explicit instructions.
 

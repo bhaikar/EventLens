@@ -6,7 +6,7 @@
 - Before editing, read the root [agent.md](agent.md) and each applicable folder's agent.md. Create an agent.md in every new project folder. Exclude Git internals, installed dependencies, caches and generated output.
 - At every checkpoint, update the root agent.md with the part, changes, checks and remaining work. Update the agent.md of each affected folder in the same commit, including changes to its responsibilities, interfaces or checks.
 - Create branches and tagged releases when needed. GitHub Actions is deferred until explicitly requested.
-- Follow the user's Git instructions for each part. Parts 2 and 3 are local only. Leave them uncommitted and unpushed. The normal checkpoint rule below applies when authorised.
+- Push every reviewed EventLens checkpoint to GitHub by default, including the combined Parts 1–3 checkpoint. Only pause pushing if the user explicitly requests it or a check fails.
 - Review the diff, run the relevant checks, commit and push every checkpoint to the intended remote branch. Verify the remote commit matches local HEAD. If a push is blocked, retain the local commit and report its hash and the blocker. Never guess a destination or force-push over someone else's work.
 
 ## Project conventions

@@ -2,6 +2,8 @@
 
 [CODEX.md](CODEX.md) defines one outcome per part. Keep the current baseline and future prompts distinct. Check each changed milestone against the [README](../README.md) and the [standing workflow](../AGENTS.md).
 
+Follow the standing GitHub workflow for every checkpoint. The earlier local-only exceptions for Parts 2 and 3 have been removed.
+
 ## Part 2 · Backend and database foundation
 
 The [architecture](architecture.md), [API](backend.md), [database](database.md) and [development](development.md) guides cover health and accounts. Keep commands aligned with Compose and npm scripts.
