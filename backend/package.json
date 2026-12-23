@@ -8,7 +8,7 @@
   },
   "scripts": {
     "setup": "node setup.mjs",
-    "test:integration": "node --test tests/auth.integration.mjs",
+    "test:integration": "node --test --test-concurrency=1 tests/*.integration.mjs",
     "dev": "node --env-file-if-exists=.env --watch src/server.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
@@ -25,6 +25,8 @@
     "express-session": "1.19.0",
     "helmet": "9.0.0",
     "mongoose": "9.13.6",
+    "pngjs": "7.0.0",
+    "qr": "0.7.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -32,6 +34,8 @@
     "@types/express": "5.0.6",
     "@types/express-session": "1.19.0",
     "@types/node": "24.19.5",
+    "@types/pngjs": "6.0.5",
+    "jsqr": "1.4.0",
     "typescript": "5.9.3"
   }
 }

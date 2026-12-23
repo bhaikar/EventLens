@@ -1,3 +1,3 @@
-# Part 3 · dashboard
+# Part 4 · dashboard
 
-[page.tsx](page.tsx) checks the server session before rendering the organiser workspace. No local demo events or account-scoped event persistence belong here yet.
+The dashboard checks protectedAccount before rendering Workspace. Use EventWorkspace for database events and never read local demo state. Check the list and totals after signing in as two different organisers.

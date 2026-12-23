@@ -15,3 +15,7 @@ The editor submits a validated record to the dashboard. The dashboard saves the 
 ## Part 3 · Accounts
 
 [session.ts](lib/session.ts) handles request-time account checks. [auth.ts](lib/auth.ts) sends credentialed requests. Account views and the local demo use separate data paths.
+
+## Part 4 · Events
+
+Authenticated events use lib/event-api.ts. Only the original demo uses storage. Reuse Cover and calendar helpers across the two paths. Check desktop and mobile layouts.

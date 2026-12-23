@@ -15,3 +15,7 @@ Part 1 covers creating an event, refreshing, editing its date and confirming del
 ## Part 3 · Accounts
 
 [Authentication](authentication.md) and [security](security.md) cover sessions and access checks. Part 3 ends before event ownership, persistent events or QR generation. Keep env examples free of secrets.
+
+## Part 4 · Events
+
+See [event management](event-management.md), [ownership](event-ownership.md) and [guest QR](qr-generation.md). Keep public fields and private API contracts aligned with the tests. Stop before Part 5.

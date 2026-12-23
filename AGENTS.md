@@ -11,11 +11,12 @@
 
 ## Project conventions
 
-- Part 3 covers authentication, authorisation and organiser profiles. Read README.md, docs/CODEX.md, docs/authentication.md and docs/security.md. Wait for explicit instructions before Part 4 event ownership, persistence and QR generation.
+- Part 4 covers owned events and revocable QR invitations. Read README.md, docs/CODEX.md, docs/authentication.md, docs/security.md, docs/event-management.md, docs/event-ownership.md and docs/qr-generation.md. Wait for explicit instructions before Part 5 storage, bulk uploads and thumbnails.
 - Keep Next.js App Router, TypeScript and Tailwind in frontend. Use Node.js 24, Express and strict TypeScript in backend, with Mongoose and MongoDB. Use npm per package and maintain both lockfiles.
 - Docker Compose runs the API and a private MongoDB with a named volume. Preserve existing databases and volumes. Only publish MongoDB on loopback for explicit host development or temporary isolated tests. Keep events in the browser demo at /, separate from /dashboard and /profile.
 - Use Argon2id, server-side express-session with connect-mongo, HTTP-only cookies, strict Zod allowlists, CSRF protection, credentialed single-origin CORS and express-rate-limit. Confirm account status and role on the server. Keep auth data out of browser storage. Use 127.0.0.1 for both local ports.
-- Use npm --prefix backend run setup to create an ignored env file. Never display secrets or resolved Compose configuration. Run npm --prefix backend run test:integration for auth changes.
+- Use npm --prefix backend run setup to create an ignored env file. Never display secrets or resolved Compose configuration. Run npm --prefix backend run test:integration for account, event and sharing changes.
+- Filter private events by the active session owner in MongoDB, including statistics and QR access. Keep eventDate a calendar date and expiry an instant. Use PUBLIC_APP_URL for guest links, never log raw tokens and return only approved metadata with no-store.
 - Teach as you build. Give a short plan, then implement, test and explain the data flow with one concrete example. End with a manual check the learner can try and mention anything unverified.
 - Run npm run check in frontend and backend for code changes. Validate docker compose config --quiet, exercise the health endpoints and check affected flows at phone and desktop widths when tools are available.
 - Keep secrets out of source, logs and chat. Use placeholder values in example env files. Use fictional fixtures. Do not upload real attendees' images, deploy publicly or create paid resources during local exercises.

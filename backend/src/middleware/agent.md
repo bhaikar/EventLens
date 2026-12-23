@@ -5,3 +5,7 @@
 ## Part 3 · Accounts
 
 [auth.middleware.ts](auth.middleware.ts) enforces origin, a custom request header, session expiry, account status and organiser role. [rateLimit.middleware.ts](rateLimit.middleware.ts) limits unsuccessful attempts. Keep errors safe for JSON responses.
+
+## Part 4 · Events
+
+Reuse protectWrites and requireOrganiser on event routes. Log route patterns only. Keep Zod errors generic for unrecognised fields and database failures safe.

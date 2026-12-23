@@ -47,3 +47,11 @@ Push each reviewed checkpoint by default and verify the intended remote branch a
 ## Maintaining this guide
 
 Update this file at every checkpoint. Record what changed, what passed, what remains unverified and where to stop. Keep affected folder guides current. Follow the Git rules in [AGENTS.md](AGENTS.md) and any explicit instructions for the current part.
+
+## Part 4 · Event management and QR generation
+
+- Implemented owner-scoped MongoDB events, search, statistics, calendar filters and lifecycle actions. The dashboard, reusable editor, management page, private QR download and public metadata view are separate from the demo.
+- Guest access starts off. Link rotation, disabling, expiry, archiving and deletion deny old invitations. PUBLIC_APP_URL defaults to the frontend origin. See [the walkthrough](docs/event-management.md), [ownership](docs/event-ownership.md) and [QR guide](docs/qr-generation.md).
+- Both package checks and builds passed. Seven frontend tests, seven backend tests and eighteen integration tests passed, including isolation in both directions, restart, outage recovery and PNG decoding. Compose configuration, rebuilt services and both health endpoints passed.
+- Chromium at 1440 × 960 and 390 × 844 covered login, form, filters, management, anonymous preview, revocation, PNG download, profile navigation, logout and demo. Removed temporary browser fixtures. Preserved the existing volume.
+- Loopback invitations were tested on the development host. Physical phone scanning, external hosting and other browsers remain unverified. Stop here until the user requests Part 5.

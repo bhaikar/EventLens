@@ -1,12 +1,12 @@
 import { createApp } from "./app.ts";
-import { readConfig } from "./config/env.ts";
+import { publicAppUrl, readConfig } from "./config/env.ts";
 import { connectDatabase, disconnectDatabase, pingDatabase } from "./config/database.ts";
 
 import { sessionConfig } from "./config/session.ts";
 
 const config = readConfig(process.env);
 const auth = sessionConfig(process.env);
-const app = createApp(config.origin, pingDatabase, auth);
+const app = createApp(config.origin, pingDatabase, auth, publicAppUrl(process.env.PUBLIC_APP_URL ?? config.origin));
 // Enable only for a trusted, directly connected TLS terminator.
 if (auth.secure && process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
 let stopping = false;

@@ -5,3 +5,7 @@
 ## Part 3 · Accounts
 
 [session.ts](session.ts) warms the MongoDB indexes on open, reuses the Mongoose client for connect-mongo and enforces a fixed session lifetime. Fail closed if the store is unavailable.
+
+## Part 4 · Events
+
+env.ts validates the invitation origin. session.ts prepares account, session and event indexes together. Preserve the original session secret and database volume.

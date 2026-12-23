@@ -5,3 +5,7 @@ Read the [project rules](../AGENTS.md) and [API guide](../docs/backend.md). Use 
 ## Part 3 · Accounts
 
 Run npm run setup to create an ignored .env without overwriting it. Run npm run check and npm run test:integration with Docker available. See [authentication](../docs/authentication.md).
+
+## Part 4 · Events
+
+Run npm run check and npm run test:integration. PUBLIC_APP_URL sets the invitation origin. Keep qr and pngjs on the server and jsQR in tests.

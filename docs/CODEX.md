@@ -19,7 +19,11 @@ Use Node.js 24, Express, strict TypeScript, MongoDB, Mongoose and Docker Compose
 
 Use Node 24, Express, Mongoose, MongoDB, express-session, connect-mongo, Argon2id, Zod and express-rate-limit. See [authentication](authentication.md) and [security](security.md). Keep the root demo independent. Run both npm checks and the isolated backend integration suite. Verify account registration, login, protected routes, profile edits, refresh, expiry, service outages and sign-out. Never display secrets.
 
-**Stop here.** Part 4 will cover persistent event management, organiser-specific ownership and QR generation only after explicit instructions.
+## Part 4 · Event management and QR generation
+
+Verify authenticated [event management](event-management.md), [ownership](event-ownership.md), statistics, filtering, lifecycle and [QR invitations](qr-generation.md). Test two fictional organisers, PNG decoding, public field limits, expiry, revocation, restart and outage recovery. Keep the demo and existing volumes intact. Run both package checks, isolated integration tests, Compose validation, build, health checks and desktop and phone workflows.
+
+**Stop here.** Part 5 covers private object storage, bulk uploads and thumbnail generation only after explicit instructions.
 
 ## Deferred
 

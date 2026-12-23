@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { EventWorkspace } from "./EventWorkspace";
 import { useEffect, useState, type FormEvent } from "react";
-import { Aperture, ArrowLeft, ArrowRight, ChevronDown, LogOut, UserRound } from "lucide-react";
+import { Aperture, ArrowLeft, ChevronDown, LogOut, UserRound } from "lucide-react";
 import { accountRequest, AccountError, errorMessage, type Organiser } from "@/lib/auth";
 import { Connectivity } from "./Connectivity";
 
@@ -23,7 +23,7 @@ export function Unavailable() {
   </main>;
 }
 
-export function Workspace({ initial, profile = false }: { initial: Organiser; profile?: boolean }) {
+export function Workspace({ initial, profile = false, eventId }: { initial: Organiser; profile?: boolean; eventId?: string }) {
   const [user, setUser] = useState(initial);
   const [name, setName] = useState(initial.fullName);
   const [error, setError] = useState("");
@@ -108,23 +108,7 @@ export function Workspace({ initial, profile = false }: { initial: Organiser; pr
       </header>
       <main className="shell">
         {error && <p role="alert">{error}</p>}
-        {!profile ? <>
-          <section className="member-hero">
-            <Image src="/festival.png" fill sizes="(max-width: 1200px) 90vw, 1120px" alt="" priority />
-            <div>
-              <p>Organiser dashboard</p>
-              <h1>Welcome, {user.fullName}</h1>
-              <a href="/profile">View profile <ArrowRight size={17} /></a>
-            </div>
-          </section>
-          <section className="identity">
-            <div><h2>Organiser account</h2><p>{user.email}</p></div>
-            <div><span>Member since</span><p>{joined}</p></div>
-            <button className="secondary" onClick={logout} disabled={!ready || busy}>
-              <LogOut size={16} />{busy ? "Signing out…" : "Sign out"}
-            </button>
-          </section>
-        </> : <section className="profile-card">
+        {!profile ? <EventWorkspace name={user.fullName} eventId={eventId} /> : <section className="profile-card">
           <a href="/dashboard"><ArrowLeft size={16} />Dashboard</a>
           <h1>My profile</h1>
           <dl>

@@ -2,6 +2,24 @@
 
 The application has two separate workspaces. The public demo at / edits browser data. The account pages use Express and MongoDB. Both dashboards display status checks.
 
+## Part 4 data paths
+
+```mermaid
+flowchart LR
+  Demo["/ demo"] --> Local[localStorage]
+  UI["/dashboard and /dashboard/events/id"] --> Client[event-api.ts]
+  Client --> Auth[Express session and organiser checks]
+  Auth --> Owner[Zod and owner-scoped operations]
+  Owner --> DB[(MongoDB users, sessions and events)]
+  Owner --> QR[Local QR and PNG generation]
+  QR --> Guest["/e/guestToken"]
+  Guest --> Public[Next server to public metadata API]
+  Public --> Verify[Signature, publication, access and expiry]
+  Verify --> DB
+```
+
+The [creation walkthrough](event-management.md) shows the request and response. The [relationship diagram](event-ownership.md) explains the collections. The [QR flow](qr-generation.md) follows a scan through the public route.
+
 ## Account path
 
 ```text
@@ -40,7 +58,7 @@ Browser at http://127.0.0.1:3000
 1. Open **New event** and save a fictional Lantern Night at Willow Hall. [Editor.tsx](../frontend/src/components/Editor.tsx) trims inputs and checks the record with [events.ts](../frontend/src/lib/events.ts). [page.tsx](../frontend/src/app/page.tsx) writes the list through [storage.ts](../frontend/src/lib/storage.ts) before updating React state. The browser reads `eventlens.events.v1` again on refresh. No attendee or event information is sent to Express.
 2. On mount, [Connectivity.tsx](../frontend/src/components/Connectivity.tsx) shows checking and calls [api.ts](../frontend/src/lib/api.ts). The browser sends two GETs in parallel. Express matches a route, and only the database route calls Mongoose. A successful MongoDB ping yields HTTP 200. A missing connection or a failed ping yields HTTP 503. React displays the results and repeats the checks every 15 seconds. Requests time out after five seconds and are cancelled when the component unmounts.
 
-If Express is unreachable, both checks show disconnected. The browser cannot independently determine whether MongoDB is running. If only MongoDB is unavailable, the backend can still show connected. Both results are informational. Editing never waits for the checks.
+If Express is unreachable, both checks show disconnected. The browser cannot independently determine whether MongoDB is running. If only MongoDB is unavailable, the backend can still show connected. Both results are informational. Editing the demo never waits for the checks. Authenticated saves require a working API and database.
 
 ## Who can talk to whom?
 

@@ -13,3 +13,7 @@ Today belongs to Upcoming. Seed the three examples only when the storage key is 
 ## Part 3 · Accounts
 
 [auth.ts](auth.ts) invokes account endpoints with credentials and a custom header for writes. [session.ts](session.ts) reads only the server-side session cookie. Use no-store for account data. Never log session identifiers.
+
+## Part 4 · Events
+
+event-api.ts sends authenticated event requests with CSRF headers for writes. Public reads run on the Next server. Authenticated Today is separate from Upcoming. Keep dates independent of local time zone offsets.

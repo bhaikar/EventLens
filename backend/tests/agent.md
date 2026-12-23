@@ -5,3 +5,7 @@
 ## Part 3 · Accounts
 
 Run npm run test:integration separately. [auth.integration.mjs](auth.integration.mjs) starts a temporary Docker MongoDB with memory-backed storage, then stops only its own instance. Never point it at existing data. [session.test.mjs](session.test.mjs) checks env rules.
+
+## Part 4 · Events
+
+events.integration.mjs uses two fictional organisers and its own Docker writable layer. The restart, outage and PNG tests must never use Compose storage. Run both suites with npm run test:integration.

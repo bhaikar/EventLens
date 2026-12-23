@@ -1,6 +1,6 @@
-# EventLens AI · Part 3
+# EventLens AI · Part 4
 
-Organisers can register, sign in and update their profile. Express stores user accounts and sessions in MongoDB. The original event editor remains a separate browser demo. Use fictional details.
+Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. The original event editor remains a separate browser demo. Use fictional details.
 
 ## Start the project
 
@@ -20,16 +20,23 @@ The status indicators should change from checking to connected. Open [API health
 
 Stop Next.js with Ctrl+C and the containers with `docker compose stop`. Restart with `docker compose up -d --wait` and `npm --prefix frontend run dev`. See [development](docs/development.md) for local Express, environment settings, tests, production builds and restart exercises.
 
+## Try the organiser dashboard
+
+Choose **Create event** and save a fictional draft. Open **Manage**, publish, then generate a guest link. Preview it and download the QR PNG. Regenerate the link and refresh the old preview. The old invitation should be unavailable. Loopback links work only on this computer.
+
 ## Try the separate [local demo](http://127.0.0.1:3000/)
 
 1. Select **New event**, enter Lantern Night, tomorrow's date and Willow Hall, choose a cover and save.
 2. Refresh and search for Willow Hall. Edit the date to yesterday. Check **Past**. Today's events appear under **Upcoming**.
 3. Cancel deletion, then confirm it. Refresh again. Deleting every event leaves an empty list.
 
-Three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. Accounts never import this demo data. There is no event ownership, photo upload or matching feature yet.
+Three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. Accounts never import this demo data. Photo uploads and matching are deferred.
 
 ## Learn the project
 
+- [Event management](docs/event-management.md) follows one draft from the form to MongoDB and lists the API routes.
+- [Ownership](docs/event-ownership.md) explains the schema, indexes and organiser isolation.
+- [QR generation](docs/qr-generation.md) explains link privacy, expiration and revocation.
 - [Authentication](docs/authentication.md) follows a sign-in from the browser to MongoDB.
 - [Security](docs/security.md) explains the session controls and limitations.
 
@@ -48,4 +55,4 @@ npm --prefix backend run test:integration
 docker compose config --quiet
 ```
 
-Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and stops a temporary Docker MongoDB instance.
+Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and removes its own disposable MongoDB containers. It exercises a database restart and an outage without using the Compose volume.

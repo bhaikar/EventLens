@@ -1,5 +1,13 @@
 import { mongo } from "mongoose";
 
+export function publicAppUrl(value: string) {
+  const url = URL.parse(value);
+  if (!url || !["http:", "https:"].includes(url.protocol) || url.origin !== value.replace(/\/$/, "")) {
+    throw new Error("PUBLIC_APP_URL must be an HTTP(S) origin.");
+  }
+  return url.origin;
+}
+
 export function readConfig(env: NodeJS.ProcessEnv) {
   const port = env.PORT ?? "5000";
   if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {

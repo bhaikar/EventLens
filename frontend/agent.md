@@ -13,3 +13,7 @@ The app uses Next.js App Router, React, TypeScript and Tailwind. See the [source
 ## Part 3 · Accounts
 
 Keep the local demo at /. Organiser routes use Next.js server checks and the same 127.0.0.1 host as Express. Verify login, register, dashboard and profile at phone and desktop widths.
+
+## Part 4 · Events
+
+Keep guest routes out of request logs, block indexing and avoid caches in next.config.ts. Check both authenticated and anonymous views with npm run check and a browser.

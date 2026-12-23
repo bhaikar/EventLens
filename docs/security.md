@@ -1,4 +1,4 @@
-# Part 3 security boundaries
+# Account and event security
 
 ## Passwords and input
 
@@ -18,6 +18,10 @@ Local HTTP uses 127.0.0.1 for both ports. Production mode sets Secure on the coo
 
 ## Forged requests
 
-Browsers can attach cookies automatically. A malicious site could otherwise submit an unwanted change. Every account write requires the configured Origin, JSON and the custom header `X-EventLens-Request: 1`. A foreign browser origin cannot send that custom header without a successful CORS preflight. The API also validates the actual request. The header is a public marker. Authorization still comes from the server session. See [OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+Browsers can attach cookies automatically. A malicious site could otherwise submit an unwanted change. Every account or event write requires the configured Origin, JSON and the custom header `X-EventLens-Request: 1`. A foreign browser origin cannot send that custom header without a successful CORS preflight. The API also validates the actual request. The header is a public marker. Authorization still comes from the server session. See [OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 
-The demo is public within the browser profile. Signed-in pages never read its records. There is no event ownership model, email verification, recovery, administrator interface or external identity provider in this part.
+The demo is public within the browser profile. Signed-in pages never read its records. There is no email verification, recovery, administrator interface or external identity provider in this part.
+
+## Event boundaries
+
+Apply [owner checks](event-ownership.md) to all private operations. Only the [public metadata endpoint](qr-generation.md) accepts a guest token. It never authenticates a user or grants photo access. Avoid request URLs in logs, including development tools and any future proxy. No-store, no-referrer and noindex limit disclosure. Anyone with an active invitation can share it. Revoke it if disclosed.

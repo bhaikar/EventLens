@@ -1,25 +1,34 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import type { SessionConfig } from "./config/session.ts";
+import { sessions, type SessionConfig } from "./config/session.ts";
+import { guestController } from "./controllers/guest.controller.ts";
+import { guestLinks } from "./services/guest.service.ts";
+import { eventRoutes } from "./routes/event.routes.ts";
 import { authRoutes } from "./routes/auth.routes.ts";
 import { handleError, logRequest, notFound } from "./middleware/http.ts";
 import { apiRoutes } from "./routes/api.ts";
 
-export function createApp(origin: string, ping: () => Promise<boolean>, config?: SessionConfig) {
+export function createApp(origin: string, ping: () => Promise<boolean>, config?: SessionConfig, publicUrl = origin) {
   const app = express();
   app.disable("x-powered-by");
   app.use(logRequest);
   app.use(helmet({ strictTransportSecurity: config?.secure ? undefined : false }));
   app.use(cors({
-    origin: [origin], credentials: true, methods: ["GET", "HEAD", "POST", "PATCH"],
+    origin: [origin], credentials: true, methods: ["GET", "HEAD", "POST", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "X-EventLens-Request"],
   }));
   app.use("/api", (_req, res, next) => {
     res.set("Cache-Control", "no-store");
     next();
   }, apiRoutes(ping));
-  if (config) app.use("/api/v1/auth", authRoutes(origin, config, ping));
+  if (config) {
+    const session = sessions(config, ping);
+    const guest = guestController(guestLinks(publicUrl, config.secret), ping);
+    app.use("/api/v1/auth", authRoutes(origin, config, session));
+    app.use("/api/v1/events", eventRoutes(origin, session, guest));
+    app.get("/api/v1/guest/:guestToken", guest.metadata);
+  }
   app.use(notFound);
   app.use(handleError);
   return app;

@@ -37,7 +37,7 @@ export const handleError: ErrorRequestHandler = (err, _req, res, _next) => {
   } else if (err instanceof ZodError) {
     status = 400;
     const issue = err.issues[0];
-    error = issue?.code === "unrecognized_keys" ? "Unexpected account fields."
+    error = issue?.code === "unrecognized_keys" ? "Unexpected request fields."
       : issue?.message ?? "Invalid account details.";
   } else if (err?.status === 413) {
     status = 413;

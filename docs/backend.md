@@ -38,6 +38,10 @@ Validation errors return 400, authentication failures 401, prohibited requests 4
 
 [Routes](../backend/src/routes/auth.routes.ts) compose CSRF checks, input limits, rate limiting, sessions and [organiser middleware](../backend/src/middleware/auth.middleware.ts). The [controller](../backend/src/controllers/auth.controller.ts) validates fields, calls [the service](../backend/src/services/auth.service.ts) and formats the response.
 
+## Event routes
+
+See the [event API table](event-management.md) and [guest endpoint](qr-generation.md). The private router reuses session and CSRF checks with a 16 KiB JSON limit. A missing or foreign private event yields 404. Inactive sharing yields 409 for the owner. PNG downloads are binary. Public reads omit session middleware.
+
 ## Configuration
 
 Environment variables are named settings supplied to a process when it starts. Node reads `backend/.env` if present when running the npm dev and start scripts. Compose reads backend/.env and overrides the MongoDB address and listening interface for its private network. Use [the local example](../backend/.env.example) for a host process.
@@ -48,6 +52,7 @@ Environment variables are named settings supplied to a process when it starts. N
 | `PORT` | Defaults to 5000. Supply an integer from 1 through 65535. |
 | `HOST` | Defaults to loopback. Compose listens on all interfaces inside the container, published only on the host loopback. |
 | `FRONTEND_URL` | Defaults to `http://127.0.0.1:3000`. Use the browser's exact origin without a trailing slash. |
+| `PUBLIC_APP_URL` | Backend setting for guest links. Defaults to the frontend origin. Supply an HTTP(S) origin without credentials, path, query or fragment. |
 | `NEXT_PUBLIC_API_URL` | Frontend only. Defaults to `http://127.0.0.1:5000`. Use the base URL without `/api`. |
 | `SESSION_SECRET` | Required private signing material. Generate with npm run setup. |
 | `SESSION_MAX_AGE` | Absolute lifetime in milliseconds, default 28800000. |
@@ -58,3 +63,5 @@ Next.js bundles public settings into browser code. Restart the development serve
 ## Dependency choices
 
 Express provides routing and middleware, cors sets browser response headers and Mongoose manages database connections. TypeScript and the Node, Express and cors type declarations support development. Node supplies the test runner, HTTP client, env loader and watch mode. Argon2id handles password hashes, express-session manages cookies, connect-mongo stores sessions, Zod validates input, express-rate-limit throttles authentication and Helmet adds HTTP headers.
+
+Part 4 uses qr for local encoding and pngjs for PNG output. @types/pngjs supplies TypeScript declarations and jsQR independently verifies the downloaded destination during tests.

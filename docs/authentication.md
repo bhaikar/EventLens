@@ -43,3 +43,7 @@ Create a fictional organiser, sign in, open Profile and change the display name.
 Sign out, then visit [the protected dashboard](http://127.0.0.1:3000/dashboard). You should reach Sign in. Visit [the demo](http://127.0.0.1:3000/) separately. Demo events belong to the browser profile, so anyone using that profile can see them. Keep them fictional.
 
 Read [security](security.md) and [API responses](backend.md) next.
+
+## From authentication to events
+
+The dashboard and event detail page use the same server-side account check. Each private API request checks the session again and scopes its MongoDB operation to that organiser. Read [event ownership](event-ownership.md) for the second step. Guest previews deliberately omit the account cookie from the metadata request.

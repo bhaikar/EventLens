@@ -13,3 +13,7 @@ Keep the saved list intact when filtering. Save changes before updating state so
 ## Part 3 · Accounts
 
 [accounts.css](accounts.css) styles authentication and workspace views. Keep the four account routes dynamic. Keep demo storage confined to the original page.
+
+## Part 4 · Events
+
+management.css styles the event workspace and guest invitation. Check /dashboard, /dashboard/events/[eventId] and /e/[guestToken] independently of /.

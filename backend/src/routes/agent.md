@@ -5,3 +5,7 @@
 ## Part 3 · Accounts
 
 [auth.routes.ts](auth.routes.ts) handles registration, login, logout, me and display name changes. Keep state-changing routes behind CSRF checks and restrict protected operations with requireOrganiser.
+
+## Part 4 · Events
+
+event.routes.ts protects CRUD, publication, guest controls and QR downloads. The only public guest read is mounted separately in app.ts. Verify anonymous and cross-owner failures.

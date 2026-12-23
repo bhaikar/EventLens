@@ -5,3 +5,7 @@
 ## Part 3 · Accounts
 
 The server requires a validated session secret. Mount auth only after credentialed CORS, cache controls and secure headers. Keep demo state out of Express.
+
+## Part 4 · Events
+
+app.ts shares the MongoDB session middleware between accounts and events. Public guest metadata deliberately skips the account session. Check CORS for DELETE and no-store on all API responses.

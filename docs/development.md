@@ -39,7 +39,7 @@ npm --prefix backend run test:integration
 docker compose logs --tail 30 backend
 ```
 
-The integration suite runs a disposable mongo:8.0 container with temporary storage and a random loopback port. It pauses only its own test container, then stops it. Each check runs type checking, tests and a production build. For tests alone, use `npm --prefix backend test` and `npm --prefix frontend test`. To use the built frontend, stop the development server with Ctrl+C, then run `npm --prefix frontend start`.
+The integration suites run disposable mongo:8.0 containers on random loopback ports. Authentication tests use temporary memory. Event tests use the container's writable layer to restart MongoDB and the API with the same data. Both pause and remove only their own containers. Neither suite mounts your application volume. Each check runs type checking, tests and a production build. For tests alone, use `npm --prefix backend test` and `npm --prefix frontend test`. To use the built frontend, stop the development server with Ctrl+C, then run `npm --prefix frontend start`.
 
 ## Try a database outage
 
@@ -86,6 +86,10 @@ docker compose up -d --build --wait
 
 - For a local Node process edit `backend/.env`. For Compose, set `$env:PORT = "5100"` before starting the stack to change the published API port. The internal port stays 5000. Use `Remove-Item Env:PORT` afterward so other programs in that terminal use their own defaults.
 - If changing the API address, copy [frontend/.env.example](../frontend/.env.example) to `frontend/.env.local` if the file does not exist. Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:5100` and restart Next.js. Never put secrets here.
-- If the browser origin changes, update `FRONTEND_URL` in backend/.env before `docker compose up -d --wait`. Use the same browser hostname and port when checking saved events. The browser gives localhost and 127.0.0.1 separate storage.
+- If the browser origin changes, update `FRONTEND_URL` in backend/.env before `docker compose up -d --wait`. Use the same browser hostname and port when checking saved demo events. The browser gives localhost and 127.0.0.1 separate storage.
 
 If only the database indicator fails, check `docker compose ps` and the backend logs. If both fail, check the API address, frontend origin and Docker engine first. See [backend configuration](backend.md).
+
+## Guest links
+
+The default PUBLIC_APP_URL follows FRONTEND_URL. For local development keep both at http://127.0.0.1:3000. After changing a backend env setting, run `docker compose up -d --build --wait` and generate a new PNG. Use [the QR exercise](qr-generation.md) to verify revocation. Do not paste actual guest URLs into bug reports.

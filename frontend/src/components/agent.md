@@ -13,3 +13,7 @@ New events receive an ID. Edits keep the original ID. The editor calls the dashb
 ## Part 3 · Accounts
 
 [AuthForm.tsx](AuthForm.tsx) validates password confirmation. [Workspace.tsx](Workspace.tsx) revalidates the current organiser and handles logout and profile edits. Keep actions disabled until hydration. Verify rejected sessions separately from service outages.
+
+## Part 4 · Events
+
+EventWorkspace loads owner data and actions. EventForm handles local validation and unsaved changes. Management controls publication, sharing, preview and download. Test both view modes and revoked invitations.
