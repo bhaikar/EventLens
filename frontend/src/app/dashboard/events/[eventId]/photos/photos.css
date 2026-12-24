@@ -70,3 +70,4 @@ dialog.photo-viewer { width: 100vw; height: 100dvh; max-width: none; max-height:
   .photo-queue .photo-bar { flex-wrap: wrap; font-size: 14px; }
   dialog.photo-viewer { padding: 12px; }
 }
+.album .album-detail { margin: -5px 0 16px; color: var(--muted); font-size: 14px; }

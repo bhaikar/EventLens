@@ -23,3 +23,9 @@ See [event management](event-management.md), [ownership](event-ownership.md) and
 ## Part 5 · Private photos
 
 Keep [object storage](object-storage.md), [photo management](photo-management.md), [uploads](bulk-uploads.md) and [processing](image-processing.md) aligned with the implementation. Stop before Part 6.
+
+## Part 6 · Background processing
+
+Keep [Redis](redis.md), [BullMQ](bullmq.md), [workers](background-workers.md), [workflow](asynchronous-processing.md), [recovery](failure-recovery.md) and [measurements](performance-benchmarks.md) aligned with code. Separate historical figures from current runs.
+
+Review [Part 6 verification](part-6-report.md) alongside the benchmark when reporting results.

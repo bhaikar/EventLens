@@ -62,21 +62,28 @@ export function PhotoGallery({ eventId }: { eventId: string }) {
   }, [id]);
   useEffect(() => {
     let live = true;
-    setError("");
+    const signal = new AbortController();
+    let poll: ReturnType<typeof setTimeout>;
     const query = new URLSearchParams({ page: String(page), sort, ...(filter && { status: filter }) });
-    eventRequest<Album>(path + "?" + query).then(result => {
-      if (!live) return;
-      if (page > Math.max(result.pages, 1)) { setPage(Math.max(result.pages, 1)); return; }
-      setAlbum(result);
-      setSelected(old => old.filter(key => result.items.some(row => row.id === key)));
-    }).catch(e => { if (live) setError(e.message); });
-    return () => { live = false; };
+    async function load() {
+      try {
+        const result = await eventRequest<Album>(path + "?" + query, "GET", undefined, signal.signal);
+        if (!live) return;
+        setError("");
+        if (page > Math.max(result.pages, 1)) { setPage(Math.max(result.pages, 1)); return; }
+        setAlbum(result);
+        setSelected(old => old.filter(key => result.items.some(row => row.id === key)));
+        const { pending, queued, processing, retrying } = result.stats;
+        if (pending + queued + processing + retrying === 0) return;
+      } catch (e) {
+        if (!live) return;
+        setError((e as Error).message);
+      }
+      poll = setTimeout(load, document.hidden ? 12000 : 2500);
+    }
+    void load();
+    return () => { live = false; clearTimeout(poll); signal.abort(); };
   }, [page, path, sort, filter, revision]);
-  useEffect(() => {
-    if (!album?.stats.processing) return;
-    const interval = setInterval(refresh, 4000);
-    return () => clearInterval(interval);
-  }, [album, refresh]);
 
   async function change(ids: string[], retry = false) {
     if (busy || (!retry && !window.confirm("Permanently delete " + ids.length + " photo(s) and their previews?"))) return;
@@ -86,7 +93,7 @@ export function PhotoGallery({ eventId }: { eventId: string }) {
       const one = path + "/" + ids[0];
       const result = await eventRequest<{ pending?: number }>(retry ? one + "/retry" : ids.length === 1 ? one : path,
         retry ? "POST" : "DELETE", ids.length > 1 ? { ids } : undefined);
-      setMessage(retry ? "Processing complete." : result.pending ? "Removed from gallery. Storage cleanup pending." : "Photos deleted.");
+      setMessage(retry ? "Retry requested." : result.pending ? "Removed from gallery. Storage cleanup pending." : "Photos deleted.");
       setSelected([]);
       refresh();
     } catch (failure) { setError((failure as Error).message); }
@@ -101,10 +108,12 @@ export function PhotoGallery({ eventId }: { eventId: string }) {
     {stats && album && <>
       <div className="album-stats">
         <div>Total photos<b>{stats.total}</b></div><div>Ready<b>{stats.ready}</b></div>
-        <div>Processing<b>{stats.processing}</b></div><div>Failed<b>{stats.failed}</b></div>
-        <div>Originals<b>{size(stats.originals)}</b></div><div>Derivatives<b>{size(stats.thumbnails + stats.previews)}</b></div>
+        <div>Pending<b>{stats.pending + stats.queued}</b></div>
+        <div>In progress<b>{stats.processing + stats.retrying}</b></div><div>Failed<b>{stats.failed}</b></div>
+        <div>Storage<b>{size(stats.originals + stats.thumbnails + stats.previews)}</b></div>
       </div>
-      <UploadQueue limits={album.limits} url={url} refresh={refresh}/>
+      <p className="album-detail">{stats.queued} queued · {stats.processing} processing · {stats.retrying} retrying · Originals {size(stats.originals)} · Derivatives {size(stats.thumbnails + stats.previews)}</p>
+      <UploadQueue path={path} limits={album.limits} url={url} refresh={refresh}/>
     </>}
     {error && <div className="ev-error" role="alert">{error}<button className="secondary" onClick={refresh}>Retry</button></div>}
     {message && <p role="status">{message}</p>}
@@ -114,7 +123,7 @@ export function PhotoGallery({ eventId }: { eventId: string }) {
         <h2>Gallery <span>{album.total}</span></h2>
         <button onClick={refresh}>Refresh</button>
         <select aria-label="Processing status" value={filter} onChange={e => { setFilter(e.target.value); go(1); }}>
-          <option value="">All statuses</option>{["Ready", "Pending", "Processing", "Failed"].map(s => <option key={s}>{s}</option>)}
+          <option value="">All statuses</option>{["Ready", "Pending", "Queued", "Processing", "Retrying", "Failed"].map(s => <option key={s}>{s}</option>)}
         </select>
         <select aria-label="Sort by upload date" value={sort} onChange={e => { setSort(e.target.value); go(1); }}>
           <option value="newest">Newest first</option><option value="oldest">Oldest first</option>

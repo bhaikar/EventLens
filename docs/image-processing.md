@@ -12,6 +12,6 @@ A JPEG camera can store an orientation instruction instead of rotating its pixel
 
 Lossy compression reduces file size by approximating fine image details. The small grid image trades some detail for quick display. The larger preview keeps more detail. Neither replaces the original. Actual sizes depend on scene complexity and the input format.
 
-Processing runs sequentially for the two derivatives of each photo. Sharp uses a bounded cache and two native threads per operation. Expensive decoding, encoding and storage writes occupy a request slot until completion. Future workers can separate this work from HTTP handling. Part 5 has no persistent processing queue. Failed derivatives can be regenerated from the original. See [cleanup](photo-management.md) and the [batch test](bulk-uploads.md).
+Processing runs sequentially for the two derivatives of each photo. Sharp uses a bounded cache and two native threads per operation. Express still validates decoded input. The independent [worker](background-workers.md) retrieves and verifies the private original, renders both images and publishes Ready after both writes. Failed derivatives can be regenerated from the original. See [cleanup](photo-management.md) and the [batch test](bulk-uploads.md).
 
 **Exercise** Use the integration test's generated portrait. Inspect the assertions for orientation, dimensions and absent metadata. Then compare the downloaded original against the source using a byte comparison.

@@ -8,6 +8,7 @@ flowchart LR
   API -->|session and event owner| DB[(MongoDB)]
   API -->|validate and resize| Sharp[Sharp]
   Sharp --> API
+  Worker -->|Original and derivatives| S3
   API -->|AWS SDK v3| S3[(Private SeaweedFS bucket)]
   Browser -->|authorised image request| API
   Guest[QR invitation] --> Public[Event metadata only]
@@ -51,6 +52,6 @@ docker compose up -d --wait
 
 S3-compatible services implement AWS object operations. [AWS SDK v3](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/javascript_s3_code_examples.html) signs requests in the backend. See [storage.service.ts](../backend/src/services/storage.service.ts). A signed URL carries temporary authority to read one object. Anyone holding it can use it until it expires. The helper signs for 60 seconds. The gallery uses authenticated Express streams so the internal hostname and signed links stay out of the UI.
 
-For local development STORAGE_PROVIDER is seaweedfs, S3_ENDPOINT is http://storage:8333, S3_REGION is us-east-1 and S3_FORCE_PATH_STYLE is true. Supply S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY only to the server. A future pre-provisioned private S3 or R2 bucket requires the corresponding provider, HTTPS endpoint, region, addressing mode and scoped credentials. Moving existing bytes is a separate migration. External providers have not been tested.
+For local development STORAGE_PROVIDER is seaweedfs, S3_ENDPOINT is http://storage:8333, S3_REGION is us-east-1 and S3_FORCE_PATH_STYLE is true. Supply S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY only to the API and processing workers. A future pre-provisioned private S3 or R2 bucket requires the corresponding provider, HTTPS endpoint, region, addressing mode and scoped credentials. Moving existing bytes is a separate migration. External providers have not been tested.
 
 **Exercise** Compare the anonymous and authenticated commands above. Explain why knowing the bucket name does not authorise a read.

@@ -9,3 +9,7 @@ event.controller.ts checks owner filters on every private write. guest.controlle
 ## Part 5 · Private photos
 
 photo.controller.ts scopes each operation, parses one file to a unique temporary directory and streams owner-only responses. Event deletion marks associated records for cleanup.
+
+## Part 6 · Background processing
+
+Return 202 for accepted uploads and retries. Validate up to 100 status IDs. Never report Ready from receipt of the HTTP body.

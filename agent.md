@@ -64,3 +64,10 @@ Update this file at every checkpoint. Record what changed, what passed, what rem
 - Passed both package checks and production builds, 7 frontend and 7 backend tests, 29 integration tests plus the optional 160-image benchmark. Verified outage recovery, restarts, anonymous and cross-owner denials, byte preservation, deletion and cleanup. Compose validated and all three services were healthy.
 - Chromium verified desktop and mobile layouts, selection, drop, duplicate reporting, sorting, filtering, refresh, preview navigation, original download, single and bulk deletion. Removed fictional fixtures. No external storage providers, real event photos, physical devices or production loads tested.
 - Stop before Part 6. Redis, BullMQ and background processing require the next explicit request.
+
+## Part 6 · Asynchronous private photo processing
+
+- Added authenticated private Redis with queue_data, BullMQ producers and an independent Node worker. MongoDB remains authoritative for accounts, sessions and pending work. Preserve mongo_data and photo_data.
+- Uploads return 202 after the original and durable processing state are saved. Versioned claims, retry limits, reconciliation and deletion checks protect repeated or interrupted jobs. The gallery polls scoped status until idle.
+- Verified both builds, 7 frontend and 7 backend tests, 40 integration tests plus the optional benchmark, five healthy services, two worker replicas and owner-only desktop and mobile Chromium workflows. See [the report](docs/part-6-report.md) and [benchmark](docs/performance-benchmarks.md).
+- One API owns cleanup. Physical devices, multiple API replicas and production capacity remain unverified. Stop here until Part 7 is explicitly requested.

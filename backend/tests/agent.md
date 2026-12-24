@@ -13,3 +13,7 @@ events.integration.mjs uses two fictional organisers and its own Docker writable
 ## Part 5 · Private photos
 
 photos.integration.mjs starts disposable loopback SeaweedFS and MongoDB. Never reuse application volumes. PHOTO_BENCH=1 includes the synthetic benchmark. Test all three object types after outages.
+
+## Part 6 · Background processing
+
+Use disposable Redis alongside disposable storage and MongoDB. Never kill a development process in crash tests. Run the optional benchmark with PHOTO_BENCH=1 and compare acknowledgement separately from Ready.

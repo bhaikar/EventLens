@@ -13,3 +13,7 @@ event.routes.ts protects CRUD, publication, guest controls and QR downloads. The
 ## Part 5 · Private photos
 
 photo.routes.ts registers private event-scoped photo routes and throttles uploads and retries. Check anonymous, QR visitor and cross-owner denials.
+
+## Part 6 · Background processing
+
+Declare GET /processing-status before the photo ID route. Keep owner middleware and CSRF checks on all photo writes.

@@ -1,3 +1,6 @@
+import { redisConfig, log } from "./config/redis.ts";
+import { photoQueue } from "./queues/photo.queue.ts";
+import { clearAbandoned } from "./services/temporary.ts";
 import { createApp } from "./app.ts";
 import { publicAppUrl, readConfig } from "./config/env.ts";
 import { connectDatabase, disconnectDatabase, pingDatabase } from "./config/database.ts";
@@ -10,9 +13,17 @@ import { photoService } from "./services/photo.service.ts";
 
 const config = readConfig(process.env);
 const auth = sessionConfig(process.env);
-const photos = photoService(objectStorage(storageConfig(process.env)));
+const jobs = photoQueue(redisConfig(process.env));
+const photos = photoService(objectStorage(storageConfig(process.env)), jobs);
+void clearAbandoned().catch(() => log("temporary_cleanup_deferred"));
 const app = createApp(config.origin, pingDatabase, auth, publicAppUrl(process.env.PUBLIC_APP_URL ?? config.origin), photos);
+function dispatch() {
+  void jobs.reconcile().catch(() => log("reconciliation_deferred"));
+}
+const reconcile = setInterval(dispatch, 10000);
 function cleanup() {
+  void jobs.queue.getJobCounts("waiting", "active", "completed", "failed", "delayed")
+    .then(counts => log("queue_counts", counts)).catch(() => log("queue_unavailable"));
   void photos.recover().catch(() => console.warn("Photo cleanup deferred until services recover."));
 }
 const maintenance = setInterval(cleanup, 30000);
@@ -25,6 +36,7 @@ let retry: NodeJS.Timeout | undefined;
 async function startDatabase() {
   try {
     await connectDatabase(config.uri);
+    dispatch();
     cleanup();
   } catch {
     if (stopping) return;
@@ -48,11 +60,13 @@ function shutdown() {
   stopping = true;
   clearTimeout(retry);
   clearInterval(maintenance);
+  clearInterval(reconcile);
   console.info("Stopping EventLens API");
-  const deadline = setTimeout(() => process.exit(1), 10000);
+  const deadline = setTimeout(() => process.exit(1), jobs.config.SHUTDOWN_TIMEOUT_MS);
   deadline.unref();
   server.close(async () => {
     try {
+      await jobs.close();
       photos.storage.close();
       await disconnectDatabase();
       console.info("Shutdown complete");

@@ -15,7 +15,19 @@ const schema = new Schema({
   thumbnailBytes: { type: Number, default: 0 },
   previewBytes: { type: Number, default: 0 },
   uploadStatus: { type: String, enum: ["Pending", "Uploading", "Completed", "Failed"], default: "Pending" },
-  processingStatus: { type: String, enum: ["Pending", "Processing", "Ready", "Failed"], default: "Pending" },
+  processingStatus: { type: String, enum: ["Pending", "Queued", "Processing", "Retrying", "Ready", "Failed"], default: "Pending" },
+  processingVersion: { type: Number, default: 1 },
+  processingAttempts: { type: Number, default: 0 },
+  dispatchPending: { type: Boolean, default: false },
+  queuedAt: Date,
+  processingStartedAt: Date,
+  processingCompletedAt: Date,
+  processingDurationMs: Number,
+  queueWaitMs: Number,
+  nextRetryAt: Date,
+  lastProcessingError: { type: String, maxlength: 140 },
+  claim: String,
+  leaseUntil: Date,
   derivativesPending: { type: Boolean, default: false },
   deletePending: { type: Boolean, default: false },
 }, { timestamps: true, bufferCommands: false, autoIndex: false });
@@ -23,6 +35,7 @@ const schema = new Schema({
 schema.index({ eventId: 1, checksum: 1 }, { unique: true });
 schema.index({ ownerId: 1, eventId: 1, createdAt: -1, _id: -1 });
 schema.index({ ownerId: 1, eventId: 1, processingStatus: 1, createdAt: -1 });
+schema.index({ uploadStatus: 1, processingStatus: 1, deletePending: 1, dispatchPending: -1, createdAt: 1 });
 schema.index({ deletePending: 1, updatedAt: 1 });
 
 export const Photo = model("Photo", schema);
@@ -30,5 +43,5 @@ export type PhotoDoc = HydratedDocument<InferSchemaType<typeof schema>>;
 
 export function photoView(photo: PhotoDoc) {
   const { originalFileName, fileSize, mimeType, width, height, uploadStatus, processingStatus, createdAt } = photo;
-  return { id: photo.id, originalFileName, fileSize, mimeType, width, height, uploadStatus, processingStatus, createdAt };
+  return { id: photo.id, processingAttempts: photo.processingAttempts, lastProcessingError: photo.lastProcessingError, nextRetryAt: photo.nextRetryAt, originalFileName, fileSize, mimeType, width, height, uploadStatus, processingStatus, createdAt };
 }

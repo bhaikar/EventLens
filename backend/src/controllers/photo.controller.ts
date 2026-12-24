@@ -1,6 +1,5 @@
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { temporary } from "../services/temporary.ts";
+import { z } from "zod";
 import { pipeline } from "node:stream/promises";
 import type { RequestHandler, Request, Response } from "express";
 import multer from "multer";
@@ -24,12 +23,6 @@ export const requireEvent: RequestHandler = async (req, res, next) => {
   res.locals.photoScope = { ownerId: where.ownerId, eventId: where._id };
   next();
 };
-
-async function temporary<T>(operation: (dir: string) => Promise<T>) {
-  const dir = await mkdtemp(join(tmpdir(), "eventlens-"));
-  try { return await operation(dir); }
-  finally { await rm(dir, { recursive: true, force: true, maxRetries: 4 }); }
-}
 
 function receive(req: Request, res: Response, dir: string, maxBytes: number) {
   return new Promise<Express.Multer.File>((resolve, reject) => {
@@ -55,11 +48,11 @@ export function photoController(photos: Photos) {
       const start = performance.now();
       const file = await receive(req, res, dir, photos.limits.maxBytes);
       const received = performance.now();
-      const result = await photos.upload(res.locals.photoScope, file, dir, () => res.destroyed || req.aborted);
-      res.set('Server-Timing', 'receive;dur=' + (received - start).toFixed(2) + ', process;dur=' + (performance.now() - received).toFixed(2));
+      const result = await photos.upload(res.locals.photoScope, file, () => res.destroyed || req.aborted);
+      res.set('Server-Timing', 'receive;dur=' + (received - start).toFixed(2) + ', validateStore;dur=' + (performance.now() - received).toFixed(2));
       return result;
     }));
-    res.status(201).json({ ok: true, data });
+    res.status(202).json({ ok: true, data });
   };
   const byId = (req: Request, res: Response) => photos.find(res.locals.photoScope, String(req.params.photoId));
   const detail: RequestHandler = async (req, res) => {
@@ -68,8 +61,8 @@ export function photoController(photos: Photos) {
   const retry: RequestHandler = async (req, res) => {
     noFields.parse(req.body ?? {});
     const photo = await byId(req, res);
-    const data = await photos.limited(() => temporary(dir => photos.retry(res.locals.photoScope, photo.id, dir)));
-    res.json({ ok: true, data });
+    const data = await photos.limited(() => photos.retry(res.locals.photoScope, photo.id));
+    res.status(202).json({ ok: true, data });
   };
   const remove: RequestHandler = async (req, res) => {
     let ids: string[];
@@ -96,5 +89,10 @@ export function photoController(photos: Photos) {
       await pipeline(body, res);
     };
   }
-  return { list, upload, retry, detail, remove, media };
+  const status: RequestHandler = async (req, res) => {
+    const q = z.strictObject({ ids: z.string().max(2499).optional() }).parse(req.query);
+    const ids = q.ids ? selection.parse({ ids: q.ids.split(",") }).ids : [];
+    res.json({ ok: true, data: await photos.status(res.locals.photoScope, ids) });
+  };
+  return { status, list, upload, retry, detail, remove, media };
 }

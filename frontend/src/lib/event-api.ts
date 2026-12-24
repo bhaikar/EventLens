@@ -36,13 +36,13 @@ export function formatDay(day: string) {
 
 export const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000").replace(/\/+$/, "");
 
-export async function eventRequest<T>(suffix: string, method = "GET", fields?: Partial<EventFields> | { ids: string[] }): Promise<T> {
+export async function eventRequest<T>(suffix: string, method = "GET", fields?: Partial<EventFields> | { ids: string[] }, signal?: AbortSignal): Promise<T> {
   const read = method === "GET";
   let response: Response;
   try {
     response = await fetch(apiBase + "/api/v1/events" + suffix, {
       method, credentials: "include", cache: "no-store", redirect: "error",
-      signal: AbortSignal.timeout(15000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
       ...(read ? {} : {
         headers: { "Content-Type": "application/json", "X-EventLens-Request": "1" },
         body: JSON.stringify(fields ?? {}),

@@ -17,6 +17,7 @@ export function photoRoutes(origin: string, session: RequestHandler, photos: Pho
   router.use(protectWrites(origin), json({ limit: "8kb" }));
   router.get("/", controller.list);
   router.delete("/", controller.remove);
+  router.get("/processing-status", controller.status);
   router.get("/:photoId", controller.detail);
   router.delete("/:photoId", controller.remove);
   router.post("/:photoId/retry", throttle, controller.retry);

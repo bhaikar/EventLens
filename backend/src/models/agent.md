@@ -9,3 +9,7 @@ Event.ts stores an immutable User ObjectId reference, calendar date, lifecycle a
 ## Part 5 · Private photos
 
 Photo.ts maps each original and two derivatives to an event and owner. Preserve unique event/checksum reservations, explicit response fields and durable cleanup flags.
+
+## Part 6 · Background processing
+
+Photo tracks processing generations, claims, timings and dispatch. Preserve existing Ready records and unique per-event checksums. Change byte totals by replacement.

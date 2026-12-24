@@ -13,3 +13,7 @@ env.ts validates the invitation origin. session.ts prepares account, session and
 ## Part 5 · Private photos
 
 Validate storage settings without logging inputs. Prepare Photo indexes before accepting private requests. Keep credentials out of the client.
+
+## Part 6 · Background processing
+
+redis.ts validates queue settings. Producers have bounded commands and workers reconnect. Never log credentials or publish the Redis port.

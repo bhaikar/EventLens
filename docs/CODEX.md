@@ -27,8 +27,12 @@ Verify authenticated [event management](event-management.md), [ownership](event-
 
 Use local [SeaweedFS](object-storage.md), AWS SDK v3, [Sharp](image-processing.md), React Dropzone and bounded multipart uploads. Verify [owner-only access](photo-management.md), originals, derivatives, checksums, safe retries and cleanup, outages, restarts, two accounts, QR isolation, responsive gallery and [synthetic batches](bulk-uploads.md). Preserve existing volumes.
 
-**Stop here.** Part 6 introduces Redis, BullMQ and background workers only after explicit instructions.
+## Part 6 · Asynchronous processing
+
+Use [Redis](redis.md), [BullMQ](bullmq.md) and independent [workers](background-workers.md). Verify HTTP 202, [durable dispatch](asynchronous-processing.md), owner status, stalled jobs, retries, deletion races and [recovery](failure-recovery.md) on disposable services. Check both builds, integration tests, all five service health checks, browser workflows and [one versus two workers](performance-benchmarks.md).
+
+**Stop here.** Wait for explicit instructions before Part 7 guest sessions, consent and simulated discovery.
 
 ## Deferred
 
-Future work may involve Python with FastAPI, Redis with BullMQ, MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana, and GitHub Actions. These are planning notes only.
+Future work may involve Python with FastAPI, MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana, and GitHub Actions. These are planning notes only.

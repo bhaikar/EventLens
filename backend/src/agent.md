@@ -13,3 +13,7 @@ app.ts shares the MongoDB session middleware between accounts and events. Public
 ## Part 5 · Private photos
 
 Mount photos before the event router. Start cleanup on database connection and every 30 seconds. The guest endpoint must remain independent of photo services.
+
+## Part 6 · Background processing
+
+server.ts starts nonblocking dispatch, periodic reconciliation and cleanup. Preserve bounded shutdown and keep the worker entry point separate from HTTP.

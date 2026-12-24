@@ -41,3 +41,7 @@ docker compose exec -T mongo mongosh eventlens --quiet --eval "db.checks.deleteO
 ```
 
 The lookup should return the same ID. The final command removes only that exercise marker. An API ping proves the server answered. Reading back the marker verifies persistence across the restart. Organiser events persist in MongoDB. Only the root demo keeps events in the browser.
+
+## Part 6 · Processing records
+
+MongoDB remains authoritative for sessions and [photo state](asynchronous-processing.md). A compound Photo index supports reconciliation by upload and processing states, deletion flag, pending dispatch and creation time. A per-version conditional update claims work without a replica-set transaction. See [recovery](failure-recovery.md).

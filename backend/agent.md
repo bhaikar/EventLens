@@ -13,3 +13,7 @@ Run npm run check and npm run test:integration. PUBLIC_APP_URL sets the invitati
 ## Part 5 · Private photos
 
 setup.mjs generates ignored local storage credentials and preserves existing session settings. Keep the Docker build allowlist restrictive. Run check and test:integration with Node 24.
+
+## Part 6 · Background processing
+
+The API and worker share one build. Run setup to add missing Redis settings without replacing storage or session credentials. Run both check and test:integration after queue changes.

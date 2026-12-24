@@ -21,3 +21,7 @@ EventWorkspace loads owner data and actions. EventForm handles local validation 
 ## Part 5 · Private photos
 
 UploadQueue owns temporary browser URLs and bounded XHR transfers. PhotoGallery handles selection, preview, download and deletion. Check private image CORS, progress and error states.
+
+## Part 6 · Background processing
+
+UploadQueue polls bounded selections, PhotoGallery refreshes active albums and restores state on reload. Stop idle polling. Show transfer percentages only for network progress.

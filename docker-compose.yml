@@ -32,11 +32,59 @@ services:
       retries: 8
       start_period: 25s
 
+  redis:
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    env_file: ./backend/.env.redis
+    restart: unless-stopped
+    networks: [jobs]
+    volumes:
+      - queue_data:/data
+    command:
+      - sh
+      - -ec
+      - |
+        : "$${REDIS_PASSWORD:?}"
+        umask 077
+        printf 'requirepass %s\n' "$$REDIS_PASSWORD" > /tmp/redis.conf
+        chown redis:redis /tmp/redis.conf
+        exec docker-entrypoint.sh redis-server /tmp/redis.conf --appendonly yes --appendfsync everysec --maxmemory-policy noeviction --maxmemory 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  worker:
+    build: ./backend
+    command: ["node", "dist/workers/worker.js"]
+    env_file: ./backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/eventlens
+      SESSION_SECRET: ""
+    restart: unless-stopped
+    stop_grace_period: 130s
+    networks: [database, photos, jobs]
+    tmpfs:
+      - /tmp:size=384m,mode=1777
+    depends_on:
+      mongo:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "dist/workers/health.js"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 45s
+
   backend:
     build: ./backend
     env_file: ./backend/.env
     restart: unless-stopped
-    stop_grace_period: 15s
+    stop_grace_period: 130s
     ports:
       - "127.0.0.1:${PORT:-5000}:5000"
     environment:
@@ -48,7 +96,9 @@ services:
         condition: service_healthy
       storage:
         condition: service_healthy
-    networks: [default, database, photos]
+    networks: [default, database, photos, jobs]
+    tmpfs:
+      - /tmp:size=384m,mode=1777
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
@@ -57,11 +107,14 @@ services:
       start_period: 30s
 
 networks:
+  jobs:
+    internal: true
   photos:
     internal: true
   database:
     internal: true
 
 volumes:
+  queue_data:
   photo_data:
   mongo_data:

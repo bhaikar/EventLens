@@ -1,4 +1,4 @@
-# EventLens AI · Part 5
+# EventLens AI · Part 6
 
 Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. Manage private photos from an owned event. MongoDB holds metadata while a private SeaweedFS bucket holds originals and WebP derivatives. The original event editor remains a separate browser demo. Use fictional details.
 
@@ -19,6 +19,17 @@ Open [Create account](http://127.0.0.1:3000/register), then [Sign in](http://127
 The status indicators should change from checking to connected. Open [API health](http://127.0.0.1:5000/api/health), [MongoDB health](http://127.0.0.1:5000/api/health/db) and [API information](http://127.0.0.1:5000/api/v1) to see the JSON responses.
 
 Stop Next.js with Ctrl+C and the containers with `docker compose stop`. Restart with `docker compose up -d --wait` and `npm --prefix frontend run dev`. See [development](docs/development.md) for local Express, environment settings, tests, production builds and restart exercises.
+
+## Private photo workers
+
+The local stack runs Express, MongoDB, SeaweedFS, Redis and an independent Node worker. Uploads return HTTP 202 when the private original and pending work are saved. Leave the worker running for the gallery to reach Ready. Setup adds missing local Redis settings without rotating existing credentials.
+
+- [Part 6 verification report and learning exercises](docs/part-6-report.md)
+- [Follow a photo from selection to Ready](docs/asynchronous-processing.md)
+- [Redis](docs/redis.md) and [BullMQ](docs/bullmq.md)
+- [Inspect or scale workers](docs/background-workers.md)
+- [Recover interrupted work](docs/failure-recovery.md)
+- [Compare acknowledgement and completion times](docs/performance-benchmarks.md)
 
 ## Try the organiser dashboard
 
@@ -64,4 +75,4 @@ npm --prefix backend run test:integration
 docker compose config --quiet
 ```
 
-Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and removes its own disposable MongoDB and SeaweedFS containers. It exercises a database restart and an outage without using the Compose volume.
+Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and removes its own disposable MongoDB, Redis and SeaweedFS containers. It exercises a database restart and an outage without using the Compose volume.

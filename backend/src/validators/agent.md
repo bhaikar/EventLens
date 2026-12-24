@@ -9,3 +9,7 @@ event.validator.ts strictly allowlists creation, patches, actions and list queri
 ## Part 5 · Private photos
 
 photo.validator.ts limits pagination, sorting, status and bulk selection. Never accept storage keys or owner IDs.
+
+## Part 6 · Background processing
+
+Keep the six processing states in sync with the model and gallery. Validate owner-scoped selections before reading any photo state.

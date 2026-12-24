@@ -17,7 +17,7 @@ docker compose ps
 npm --prefix frontend run dev
 ```
 
-Open [registration](http://127.0.0.1:3000/register), [sign-in](http://127.0.0.1:3000/login) or the [local demo](http://127.0.0.1:3000/). The last command keeps the terminal busy. In this mode Docker builds and runs Express, MongoDB and private SeaweedFS. The backend install on your computer lets you run its tests. Setup preserves existing env values and adds missing storage settings. It also creates backend/.env.seaweed. See [storage commands](object-storage.md). Never print its contents. If upgrading an existing file without SESSION_SECRET, append a generated value locally from the root with this command. If the key exists, preserve it and update any remaining settings using [the example](../backend/.env.example). Set NODE_ENV=development for local HTTP.
+Open [registration](http://127.0.0.1:3000/register), [sign-in](http://127.0.0.1:3000/login) or the [local demo](http://127.0.0.1:3000/). The last command keeps the terminal busy. In this mode Docker builds and runs Express, MongoDB, SeaweedFS, Redis and a separate worker. The backend install on your computer lets you run its tests. Setup preserves existing env values and adds missing storage settings. It also creates backend/.env.seaweed and backend/.env.redis. See [storage commands](object-storage.md). Never print its contents. If upgrading an existing file without SESSION_SECRET, append a generated value locally from the root with this command. If the key exists, preserve it and update any remaining settings using [the example](../backend/.env.example). Set NODE_ENV=development for local HTTP.
 
 ```powershell
 node -e "const f=require('node:fs'),p='backend/.env';if(!/^SESSION_SECRET=/m.test(f.readFileSync(p,'utf8'))) f.appendFileSync(p,'\\nSESSION_SECRET='+require('node:crypto').randomBytes(48).toString('hex')+'\\n')"
@@ -96,4 +96,4 @@ The default PUBLIC_APP_URL follows FRONTEND_URL. For local development keep both
 
 ## Part 5 · Private photos
 
-Use the standard Compose setup for the gallery. Host-only Express cannot resolve the internal storage hostname. It needs a separately reachable private test endpoint to serve photos. Keep storage ports private. The photo integration suite starts its own disposable SeaweedFS container alongside MongoDB. Follow the [inspection guide](object-storage.md).
+Use the standard Compose setup for the gallery. Host-only Express cannot resolve the internal storage and Redis hostnames. It needs a separately reachable private test endpoint to serve photos. Keep storage ports private. The photo integration suite starts its own disposable SeaweedFS and Redis containers alongside MongoDB. See [worker commands](background-workers.md). Follow the [inspection guide](object-storage.md).

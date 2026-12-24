@@ -21,3 +21,7 @@ event-api.ts sends authenticated event requests with CSRF headers for writes. Pu
 ## Part 5 · Private photos
 
 photos.ts supplies metadata types and upload progress. Use credentialed requests to Express. Never save credentials, paths or photos to localStorage.
+
+## Part 6 · Background processing
+
+photos.ts expects 202 and exposes separate phases. event-api.ts combines cancellation with a request timeout for polling.

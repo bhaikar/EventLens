@@ -9,3 +9,7 @@ event.service.ts owns filters and statistics. guest.service.ts signs nonces and 
 ## Part 5 · Private photos
 
 Keep S3 access in storage.service.ts and Sharp processing in image.service.ts. photo.service.ts reserves original bytes, handles derived files and recovers interrupted writes and deletes. Test the failure paths with isolated storage.
+
+## Part 6 · Background processing
+
+Reserve originals in MongoDB before dispatch. Keep cleanup exclusive with retries. Use PID-scoped temporary directories and preserve active operations. Only one API owns cleanup.

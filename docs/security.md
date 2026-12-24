@@ -29,3 +29,7 @@ Apply [owner checks](event-ownership.md) to all private operations. Only the [pu
 ## Part 5 · Private photos
 
 All [photo operations](photo-management.md) check both authenticated ownership and the parent event. Photos use credentialed, no-store requests. Never expose storage endpoints, original metadata, credentials or signed URLs to guests. Only the upload accepts multipart with the same required origin and CSRF marker. Use synthetic data for tests.
+
+## Part 6 · Private processing
+
+Keep Redis authenticated, on the private jobs network, with no published port. Sessions remain in MongoDB. Workers do not serve HTTP. Jobs carry only validated IDs and processing version. Protect the ignored Redis environment file, local diagnostics and originals. A guest link cannot access status, storage or retry APIs.

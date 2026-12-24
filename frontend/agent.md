@@ -21,3 +21,7 @@ Keep guest routes out of request logs, block indexing and avoid caches in next.c
 ## Part 5 · Private photos
 
 React Dropzone feeds the authenticated request queue. Keep storage credentials out of NEXT_PUBLIC settings. Verify production build, preview decoding, download and bulk selection.
+
+## Part 6 · Background processing
+
+Uploading and processing are separate. Verify the owner gallery on a phone and desktop with workers stopped and restarted. Run npm run check.

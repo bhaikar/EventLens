@@ -69,3 +69,7 @@ Part 4 uses qr for local encoding and pngjs for PNG output. @types/pngjs supplie
 ## Part 5 · Private photos
 
 See the [private photo routes](photo-management.md) and [storage configuration](object-storage.md). Use [upload limits](bulk-uploads.md) for file size, concurrency and quota. Only the single-file endpoint accepts multipart.
+
+## Part 6 · Asynchronous photos
+
+See the [processing sequence](asynchronous-processing.md), [worker health and scaling](background-workers.md) and [recovery rules](failure-recovery.md). The owner status route returns counts without exposing the global queue.

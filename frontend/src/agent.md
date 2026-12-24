@@ -23,3 +23,7 @@ Authenticated events use lib/event-api.ts. Only the original demo uses storage. 
 ## Part 5 · Private photos
 
 Use the protected photos route, Workspace, PhotoGallery and UploadQueue. Do not share private media or storage keys with guest routes.
+
+## Part 6 · Background processing
+
+Only the private gallery polls photo state. Keep the root demo and guest metadata separate. Never put Redis connection details in the browser.

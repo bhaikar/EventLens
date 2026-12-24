@@ -71,3 +71,7 @@ Read [the API guide](backend.md), [database guide](database.md) and [runbook](de
 ## Part 5 · Private photos
 
 The [photo architecture](object-storage.md) adds a private storage network shared by Express and SeaweedFS. See the [upload sequence](bulk-uploads.md). MongoDB holds metadata and sessions. Guest responses never query private photo records.
+
+## Part 6 · Private workers
+
+The [processing diagram and sequence](asynchronous-processing.md) trace each accepted photo. The Node worker joins the jobs, database and photos networks and exposes no public port. API producers coordinate work through [BullMQ](bullmq.md) and [Redis](redis.md). The browser reads only the owning event through Express.
