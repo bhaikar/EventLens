@@ -51,3 +51,7 @@ The dashboard and event detail page use the same server-side account check. Each
 ## Part 5 · Private photos
 
 Gallery navigation and all byte streams require the organiser's session. An event invitation grants no gallery or download permissions.
+
+## Part 7 · Temporary guest access
+
+The [guest cookie](guest-sessions.md) authenticates a single event-scoped session. It cannot log in to the organiser dashboard. Guest data erasure and session termination leave the organiser cookie untouched.

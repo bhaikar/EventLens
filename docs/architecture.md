@@ -75,3 +75,7 @@ The [photo architecture](object-storage.md) adds a private storage network share
 ## Part 6 · Private workers
 
 The [processing diagram and sequence](asynchronous-processing.md) trace each accepted photo. The Node worker joins the jobs, database and photos networks and exposes no public port. API producers coordinate work through [BullMQ](bullmq.md) and [Redis](redis.md). The browser reads only the owning event through Express.
+
+## Part 7 · Guest portal
+
+See the [guest architecture](guest-portal.md), [embedded relationships](guest-sessions.md) and [discovery sequence](photo-discovery.md). The local provider renders fixed images. It does not use the organiser photo collection or bucket.

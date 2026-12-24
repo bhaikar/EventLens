@@ -1,0 +1,39 @@
+import { json, Router } from "express";
+import { rateLimit } from "express-rate-limit";
+import { protectWrites } from "../middleware/auth.middleware.ts";
+import { guestAuth, requireParticipation } from "../middleware/guestAuth.middleware.ts";
+import { HttpError } from "../middleware/http.ts";
+import { portalController } from "../controllers/portal.controller.ts";
+import type { GuestLinks } from "../services/guest.service.ts";
+import type { DiscoveryQueue } from "../queues/discovery.queue.ts";
+
+export function portalRoutes(origin: string, secure: boolean, links: GuestLinks, ping: () => Promise<boolean>, jobs?: DiscoveryQueue) {
+  const router = Router();
+  const controller = portalController(links, secure, jobs);
+  const throttle = (limit: number) => rateLimit({ limit, windowMs: 60000, legacyHeaders: false, standardHeaders: "draft-8",
+    message: { ok: false, error: "Please wait a minute and try again." } });
+  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-discovery"],
+    throttle(360), protectWrites(origin), json({ limit: "2kb" }), async (_req, res, next) => {
+      res.set({ "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, noarchive" });
+      if (!await ping()) throw new HttpError(503, "Guest service unavailable.");
+      next();
+    });
+  router.post("/guest-sessions/check", controller.check);
+  router.post("/guest-sessions", throttle(30), controller.create);
+  router.delete("/guest-sessions/me", controller.logout);
+  router.delete("/guest-sessions/data", controller.erase);
+  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-discovery"], guestAuth(!!jobs));
+  router.get("/guest-sessions/me", controller.me);
+  router.get("/guest-consent", controller.me);
+  router.post("/guest-consent", controller.consent);
+  router.post("/guest-consent/withdraw", controller.withdraw);
+  router.use(["/guest-gallery", "/guest-discovery"], requireParticipation);
+  router.post("/guest-discovery", throttle(30), controller.start);
+  router.get("/guest-discovery/:requestId", controller.status);
+  router.delete("/guest-discovery/:requestId", controller.cancel);
+  router.get("/guest-gallery", controller.gallery);
+  router.get("/guest-gallery/:matchId/:kind", controller.gallery);
+  router.delete("/guest-gallery/:matchId", controller.gallery);
+  router.post("/guest-gallery/:matchId/report", controller.gallery);
+  return router;
+}

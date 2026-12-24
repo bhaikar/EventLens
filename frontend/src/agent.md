@@ -27,3 +27,7 @@ Use the protected photos route, Workspace, PhotoGallery and UploadQueue. Do not 
 ## Part 6 · Background processing
 
 Only the private gallery polls photo state. Keep the root demo and guest metadata separate. Never put Redis connection details in the browser.
+
+## Part 7 · Guest portal
+
+Guest data belongs in the temporary guest session. Keep the demonstration separate from account cookie storage and the original local browser demo.

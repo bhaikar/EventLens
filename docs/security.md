@@ -33,3 +33,7 @@ All [photo operations](photo-management.md) check both authenticated ownership a
 ## Part 6 · Private processing
 
 Keep Redis authenticated, on the private jobs network, with no published port. Sessions remain in MongoDB. Workers do not serve HTTP. Jobs carry only validated IDs and processing version. Protect the ignored Redis environment file, local diagnostics and originals. A guest link cannot access status, storage or retry APIs.
+
+## Part 7 · Guest access
+
+Follow [guest authorisation](guest-authorisation.md). Only the synthetic catalog is eligible for mock matches. Revocation, version changes and deletion take effect server-side. Never treat demo participation as permission for biometric work.

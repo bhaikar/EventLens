@@ -25,3 +25,7 @@ photos.ts supplies metadata types and upload progress. Use credentialed requests
 ## Part 6 · Background processing
 
 photos.ts expects 202 and exposes separate phases. event-api.ts combines cancellation with a request timeout for polling.
+
+## Part 7 · Guest portal
+
+guest-api.ts uses credentials, no-store and a custom CSRF header. Keep invitation and guest cookies out of client storage and error messages.

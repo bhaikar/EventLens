@@ -1,3 +1,7 @@
 # Part 4 · [guestToken]
 
 page.tsx requests approved metadata from Express on every server render. GuestRefresh rechecks visible pages. Verify invalid, expired, revoked and offline states without displaying or logging tokens.
+
+## Part 7 · Guest portal
+
+Portal.tsx revalidates visible sessions, suspends hidden views, restores the selected gallery after refresh and provides privacy controls. Gallery.tsx uses authorised media and a keyboard-accessible dialog. Test removal and revocation at mobile widths.

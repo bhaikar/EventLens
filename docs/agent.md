@@ -29,3 +29,9 @@ Keep [object storage](object-storage.md), [photo management](photo-management.md
 Keep [Redis](redis.md), [BullMQ](bullmq.md), [workers](background-workers.md), [workflow](asynchronous-processing.md), [recovery](failure-recovery.md) and [measurements](performance-benchmarks.md) aligned with code. Separate historical figures from current runs.
 
 Review [Part 6 verification](part-6-report.md) alongside the benchmark when reporting results.
+
+## Part 7 · Guest portal
+
+Maintain [portal setup](guest-portal.md), [sessions](guest-sessions.md), [consent](consent-management.md), [mock discovery](photo-discovery.md), [authorisation](guest-authorisation.md) and [retention](privacy-and-retention.md). Distinguish the fictional demo from future purposes.
+
+Keep the [Part 7 report](part-7-report.md) consistent with the guest test results.

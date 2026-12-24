@@ -31,7 +31,11 @@ Use local [SeaweedFS](object-storage.md), AWS SDK v3, [Sharp](image-processing.m
 
 Use [Redis](redis.md), [BullMQ](bullmq.md) and independent [workers](background-workers.md). Verify HTTP 202, [durable dispatch](asynchronous-processing.md), owner status, stalled jobs, retries, deletion races and [recovery](failure-recovery.md) on disposable services. Check both builds, integration tests, all five service health checks, browser workflows and [one versus two workers](performance-benchmarks.md).
 
-**Stop here.** Wait for explicit instructions before Part 7 guest sessions, consent and simulated discovery.
+## Part 7 · Guest portal and simulated discovery
+
+Use the [guest guide](guest-portal.md). Verify independent sessions, explicit permission, decline, withdrawal, data deletion, event-scoped aggregate counts, revocation while viewing media, mock allowlists, queue recovery and protection of real photo routes. Run both package checks, isolated integration suites, Compose checks and browser workflows at 1440, 390 and 360 pixels. Keep production discovery off.
+
+**Stop here.** Wait for explicit instructions before Part 8. No biometric processing, camera access, AI evaluation or original guest downloads in this part.
 
 ## Deferred
 

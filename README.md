@@ -1,4 +1,4 @@
-# EventLens AI · Part 6
+# EventLens AI · Part 7
 
 Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. Manage private photos from an owned event. MongoDB holds metadata while a private SeaweedFS bucket holds originals and WebP derivatives. The original event editor remains a separate browser demo. Use fictional details.
 
@@ -19,6 +19,19 @@ Open [Create account](http://127.0.0.1:3000/register), then [Sign in](http://127
 The status indicators should change from checking to connected. Open [API health](http://127.0.0.1:5000/api/health), [MongoDB health](http://127.0.0.1:5000/api/health/db) and [API information](http://127.0.0.1:5000/api/v1) to see the JSON responses.
 
 Stop Next.js with Ctrl+C and the containers with `docker compose stop`. Restart with `docker compose up -d --wait` and `npm --prefix frontend run dev`. See [development](docs/development.md) for local Express, environment settings, tests, production builds and restart exercises.
+
+## Try the simulated guest portal
+
+After setup run the following commands in the project root.
+
+```sh
+npm --prefix backend run demo:enable
+docker compose up -d --build --wait
+```
+
+In the organiser dashboard choose **Create demo event**, publish the synthetic festival, generate its guest link and preview it. Only this dedicated development event supports fictional profiles and preset scenes. No camera or biometric information is used. Regular invitations still cannot open private photos. See [guest setup](docs/guest-portal.md), [how sessions work](docs/guest-sessions.md), [participation](docs/consent-management.md), [discovery](docs/photo-discovery.md), [guest API rules](docs/guest-authorisation.md) and [retention](docs/privacy-and-retention.md).
+
+[Part 7 test results and learning exercises](docs/part-7-report.md)
 
 ## Private photo workers
 

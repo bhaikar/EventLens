@@ -1,3 +1,5 @@
+import { discoveryWorker } from "./discovery.worker.ts";
+import { guestConfig } from "../config/guest.ts";
 import { Redis } from "ioredis";
 import { writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -16,12 +18,13 @@ async function main() {
   await mongoose.connect(process.env.MONGODB_URI!, { dbName: process.env.NODE_ENV === "test" ? "eventlens_photo_test" : "eventlens",
     serverSelectionTimeoutMS: 5000, heartbeatFrequencyMS: 1500 });
   const worker = photoWorker(c, storage);
+  const discovery = guestConfig().enabled ? discoveryWorker(c) : undefined;
   const client = new Redis(connection(c));
   client.on("error", () => log("heartbeat_connection_error"));
   let stopping = false;
   let checking = false;
   async function beat() {
-    if (checking || stopping || !worker.isRunning() || mongoose.connection.readyState !== 1) return;
+    if (checking || stopping || !worker.isRunning() || (discovery && !discovery.isRunning()) || mongoose.connection.readyState !== 1) return;
     checking = true;
     try {
       await client.ping();
@@ -37,7 +40,7 @@ async function main() {
     stopping = true;
     clearInterval(timer);
     setTimeout(() => process.exit(1), c.SHUTDOWN_TIMEOUT_MS).unref();
-    await worker.close();
+    await Promise.all([worker.close(), discovery?.close()]);
     client.disconnect();
     storage.close();
     await mongoose.disconnect();
@@ -51,7 +54,8 @@ async function main() {
     if (message === "shutdown") stop();
     if (message === "stats") process.send?.({ cpu: process.cpuUsage(), rss: process.memoryUsage.rss() });
   });
-  await worker.waitUntilReady();
+  await Promise.all([worker.waitUntilReady(), discovery?.waitUntilReady()]);
+  if (discovery) log("discovery_started");
   await beat();
   log("worker_started", { pid: process.pid });
 }

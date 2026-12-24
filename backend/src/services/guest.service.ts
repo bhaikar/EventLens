@@ -24,7 +24,18 @@ export function guestLinks(origin: string, secret: string) {
     throw new HttpError(409, "Publish the event and check guest access and expiry.");
   }
 
+  async function invitation(token: string) {
+    const invalid = () => new HttpError(404, "Guest link unavailable.");
+    const match = /^([A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{43})$/.exec(token);
+    if (!match || !timingSafeEqual(Buffer.from(match[2]!), Buffer.from(sign(match[1]!)))) throw invalid();
+    const event = await Event.findOne({ guestNonce: match[1], ...published(), guestAccessEnabled: true })
+      .select("+guestNonce");
+    if (!event) throw invalid();
+    return event;
+  }
+
   return {
+    invitation,
     async generate(where: OwnerFilter) {
       // One atomic replacement also revokes any previous code. Never race an archive.
       const event = await Event.findOneAndUpdate(
@@ -39,12 +50,7 @@ export function guestLinks(origin: string, secret: string) {
       return event ? url(event) : inactive(where);
     },
     async resolve(token: string) {
-      const invalid = () => new HttpError(404, "Guest link unavailable.");
-      const match = /^([A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{43})$/.exec(token);
-      if (!match || !timingSafeEqual(Buffer.from(match[2]!), Buffer.from(sign(match[1]!)))) throw invalid();
-      const event = await Event.findOne({ guestNonce: match[1], ...published(), guestAccessEnabled: true })
-        .select("name eventDate coverTheme showVenueToGuests venue -_id").lean();
-      if (!event) throw invalid();
+      const event = await invitation(token);
       return {
         name: event.name, eventDate: event.eventDate, coverTheme: event.coverTheme,
         access: "Active", ...(event.showVenueToGuests && { venue: event.venue }),

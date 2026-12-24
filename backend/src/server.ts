@@ -1,3 +1,5 @@
+import { guestConfig } from "./config/guest.ts";
+import { discoveryQueue } from "./queues/discovery.queue.ts";
 import { redisConfig, log } from "./config/redis.ts";
 import { photoQueue } from "./queues/photo.queue.ts";
 import { clearAbandoned } from "./services/temporary.ts";
@@ -14,10 +16,12 @@ import { photoService } from "./services/photo.service.ts";
 const config = readConfig(process.env);
 const auth = sessionConfig(process.env);
 const jobs = photoQueue(redisConfig(process.env));
+const discovery = guestConfig().enabled ? discoveryQueue(jobs.config) : undefined;
 const photos = photoService(objectStorage(storageConfig(process.env)), jobs);
 void clearAbandoned().catch(() => log("temporary_cleanup_deferred"));
-const app = createApp(config.origin, pingDatabase, auth, publicAppUrl(process.env.PUBLIC_APP_URL ?? config.origin), photos);
+const app = createApp(config.origin, pingDatabase, auth, publicAppUrl(process.env.PUBLIC_APP_URL ?? config.origin), photos, discovery);
 function dispatch() {
+  void discovery?.reconcile().catch(() => log("discovery_reconciliation_deferred"));
   void jobs.reconcile().catch(() => log("reconciliation_deferred"));
 }
 const reconcile = setInterval(dispatch, 10000);
@@ -66,7 +70,7 @@ function shutdown() {
   deadline.unref();
   server.close(async () => {
     try {
-      await jobs.close();
+      await Promise.all([jobs.close(), discovery?.close()]);
       photos.storage.close();
       await disconnectDatabase();
       console.info("Shutdown complete");

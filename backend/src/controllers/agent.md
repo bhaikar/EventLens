@@ -13,3 +13,7 @@ photo.controller.ts scopes each operation, parses one file to a unique temporary
 ## Part 6 · Background processing
 
 Return 202 for accepted uploads and retries. Validate up to 100 status IDs. Never report Ready from receipt of the HTTP body.
+
+## Part 7 · Guest portal
+
+portal.controller.ts accepts invitation tokens only for guest entry and checks. Guard state transitions with current consent and session predicates. Guest analytics return event-scoped counts only.

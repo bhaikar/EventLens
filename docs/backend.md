@@ -73,3 +73,7 @@ See the [private photo routes](photo-management.md) and [storage configuration](
 ## Part 6 · Asynchronous photos
 
 See the [processing sequence](asynchronous-processing.md), [worker health and scaling](background-workers.md) and [recovery rules](failure-recovery.md). The owner status route returns counts without exposing the global queue.
+
+## Part 7 · Guest API
+
+See [the endpoint table](guest-authorisation.md) for the dedicated guest controllers, protected synthetic images and owner-only aggregates.

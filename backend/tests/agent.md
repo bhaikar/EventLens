@@ -17,3 +17,7 @@ photos.integration.mjs starts disposable loopback SeaweedFS and MongoDB. Never r
 ## Part 6 · Background processing
 
 Use disposable Redis alongside disposable storage and MongoDB. Never kill a development process in crash tests. Run the optional benchmark with PHOTO_BENCH=1 and compare acknowledgement separately from Ready.
+
+## Part 7 · Guest portal
+
+Run guest.integration.mjs with disposable Redis and MongoDB. Cover withdrawal during active work, stale invitations, separate visitors and synthetic allowlists. Check guest cookies against real private media routes in the photo suite.

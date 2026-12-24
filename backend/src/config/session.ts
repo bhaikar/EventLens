@@ -1,3 +1,4 @@
+import { GuestSession } from "../models/GuestSession.ts";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import mongoose from "mongoose";
@@ -39,6 +40,7 @@ async function initialise(config: SessionConfig) {
   await User.createIndexes();
   await Event.createIndexes();
   await Photo.createIndexes();
+  await GuestSession.createIndexes();
   await db.collection("sessions").createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
   const store = MongoStore.create({
     client: mongoose.connection.getClient(),

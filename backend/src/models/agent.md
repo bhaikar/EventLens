@@ -13,3 +13,7 @@ Photo.ts maps each original and two derivatives to an event and owner. Preserve 
 ## Part 6 · Background processing
 
 Photo tracks processing generations, claims, timings and dispatch. Preserve existing Ready records and unique per-event checksums. Change byte totals by replacement.
+
+## Part 7 · Guest portal
+
+GuestSession embeds the consent decision, latest request and bounded synthetic matches for atomic withdrawal and shared TTL. Only authenticated demo creation may set Event.syntheticDemo.

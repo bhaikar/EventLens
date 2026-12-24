@@ -36,7 +36,7 @@ const defaults = template.replace("replace-with-random-redis-password", password
   .replace("replace-with-local-key", access).replace("replace-with-local-secret", secret);
 if (!existsSync(app)) writeFileSync(app, defaults, { flag: "wx", mode: 0o600 });
 else {
-  const missing = defaults.split(/\r?\n/).filter(line => (/^(REDIS_|PHOTO_QUEUE_|WORKER_|GLOBAL_CONCURRENCY|MAX_JOB_|JOB_BACKOFF_|MAX_PENDING_|QUEUE_RETENTION_|SHUTDOWN_)/.test(line) || (usingLocal && /^(STORAGE_|S3_|MAX_UPLOAD_|EVENT_QUOTA_)/.test(line)))
+  const missing = defaults.split(/\r?\n/).filter(line => (/^(GUEST_|REDIS_|PHOTO_QUEUE_|WORKER_|GLOBAL_CONCURRENCY|MAX_JOB_|JOB_BACKOFF_|MAX_PENDING_|QUEUE_RETENTION_|SHUTDOWN_)/.test(line) || (usingLocal && /^(STORAGE_|S3_|MAX_UPLOAD_|EVENT_QUOTA_)/.test(line)))
     && !(line.split("=")[0] in existing));
   if (missing.length) appendFileSync(app, "\n" + missing.join("\n") + "\n");
 }

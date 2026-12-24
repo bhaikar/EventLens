@@ -25,3 +25,7 @@ React Dropzone feeds the authenticated request queue. Keep storage credentials o
 ## Part 6 · Background processing
 
 Uploading and processing are separate. Verify the owner gallery on a phone and desktop with workers stopped and restarted. Run npm run check.
+
+## Part 7 · Guest portal
+
+Use the local demo event button only when enabled by the API. Check public and organiser experiences with independent browser contexts. Run check and verify 1440, 390 and 360 pixel layouts.

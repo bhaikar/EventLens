@@ -68,3 +68,7 @@ Search matches literal text in the name or venue regardless of case. Filters int
 ## Part 5 · Private photos
 
 Choose Manage photos for the [private gallery](photo-management.md). Deleting an event revokes access and schedules removal of its originals and derivatives.
+
+## Part 7 · Guest activity
+
+The [guest panel](privacy-and-retention.md) reports current session counts within retention. Only local opt-in enables the Create demo event action. Regular events cannot be edited into synthetic fixtures.

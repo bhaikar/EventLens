@@ -1,0 +1,95 @@
+.gp {
+  --navy: #171c3b; --soft: #f1f3ff; --blue: #3540c8;
+  width: min(1080px, 92%); margin: auto; color: var(--navy); padding-bottom: 52px;
+}
+.gp-main:focus { outline: none; }
+.gp-line, .gp-brand, .gp-tag, .gp .link, .gp-explain li, .gp-cover p, .gp-foot, .gp-note, .gp button {
+  display: flex; align-items: center; gap: 9px;
+}
+.gp-line { justify-content: space-between; }
+.gp-top { padding: 25px 0; }
+.gp-brand { font: 850 21px var(--display); letter-spacing: -.8px; }
+.gp-tag { background: #e7eaff; color: #3239b9; font-size: 13px; font-weight: 750; border-radius: 30px; padding: 8px 14px; }
+.gp .link { color: #353fb3; font-weight: 700; font-size: 14px; padding: 8px 0; min-height: 44px; }
+.gp .caution { color: #a02542; }
+.gp button { justify-content: center; transition: background .2s, transform .2s; }
+.gp button:active { transform: scale(.985); }
+.gp .primary, .gp .secondary { border-radius: 14px; font-size: 16px; font-weight: 750; padding: 14px 22px; min-height: 52px; }
+.gp .primary { background: var(--blue); color: white; }
+.gp .primary:hover { background: #222c9f; }
+.gp .secondary { border: 1px solid #cbd0eb; background: white; color: #3239ab; }
+.gp .primary:focus-visible, .gp button:focus-visible { outline: 3px solid #7267fa; outline-offset: 3px; }
+.gp-progress { display: flex; margin: 10px 0 25px; gap: 9px; }
+.gp-progress span { flex: 1; color: #62687c; font-size: 13px; font-weight: 650; }
+.gp-progress i { height: 4px; display: block; background: #dee1ed; border-radius: 3px; margin-bottom: 9px; }
+.gp-progress .done { color: var(--blue); }
+.gp-progress .done i { background: var(--blue); }
+.gp-welcome, .gp-sheet { border-radius: 26px; background: white; border: 1px solid #e1e3ef; box-shadow: 0 14px 48px #1b276109; }
+.gp-welcome { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.gp-cover { background: #302969; position: relative; isolation: isolate; display: flex; align-items: end; min-height: 520px; color: white; }
+.gp-cover > svg.cover, .gp-cover::after { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -2; border-radius: 0; }
+.gp-cover::after { content:""; z-index: -1; background: linear-gradient(0deg,#0a0928ef, #100a3055 44%,transparent 65%); }
+.gp-cover > div { padding: clamp(24px,4vw,46px); min-width: 0; }
+.gp-cover small { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+.gp h1, .gp h2 { font-family: var(--display); font-weight: 850; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; }
+.gp-cover h1 { font-size: clamp(36px,4vw,54px); margin: 10px 0 21px; }
+.gp-cover p { margin-top: 7px; font-size: 16px; overflow-wrap: anywhere; }
+.gp svg { flex-shrink: 0; }
+.gp-intro { padding: clamp(26px,4vw,54px); }
+.gp h2, .gp-sheet h1 { font-size: clamp(30px,3vw,42px); }
+.gp-intro p, .gp-sheet p { margin: 14px 0 22px; color: #505572; line-height: 1.6; }
+.gp-intro .primary { width: 100%; }
+.gp h3 { font: 800 18px var(--display); margin-top: 25px; }
+.gp-explain li { font-size: 15px; margin: 15px 0; gap: 13px; }
+.gp-explain svg { width: 20px; color: var(--blue); }
+.gp-note, .gp-toast { background: var(--soft); color: #41487b; padding: 16px; border-radius: 14px; font-size: 14px; }
+.gp-note { align-items: start; margin-top: 26px; }
+.gp-toast { margin-bottom: 20px; }
+.gp-foot { justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0; }
+.gp-sheet { max-width: 680px; margin: auto; padding: clamp(22px,4vw,44px); }
+.gp-sheet.wide { max-width: none; }
+.gp-sheet h1 { margin-top: 15px; }
+.gp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.gp-people { display: grid; margin: 24px 0; gap: 12px; }
+.gp-people legend { font-weight: 700; margin-bottom: 8px; }
+.gp-people label { display: flex; align-items: center; gap: 10px; padding: 15px; font-weight: 700; border: 1px solid #dfe2ef; border-radius: 14px; cursor: pointer; }
+.gp-people input { width: 18px; height: 18px; accent-color: var(--blue); }
+.gp-people label:has(:checked) { background: var(--soft); border-color: var(--blue); }
+.gp-people small { margin-left: auto; color: #555d7c; font-weight: 500; text-align: right; }
+.gp-check, .gp-spinner { display: grid; place-items: center; width: 52px; height: 52px; margin: 20px 0; border-radius: 50%; background: #d3faec; color: #0d7653; }
+.gp-spinner { background: none; border: 4px solid #e6e9fa; border-top-color: var(--accent); animation: gp-turn .9s linear infinite; }
+@keyframes gp-turn { to { transform: rotate(360deg); } }
+.gp-grid { display: grid; gap: 16px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.gp-grid article { border: 1px solid #e1e3ec; border-radius: 15px; overflow: hidden; }
+.gp-grid strong { display: block; padding: 12px 12px 0; }
+.gp-grid .gp-line { padding: 0 12px; }
+.gp-image { background: var(--soft); width: 100%; aspect-ratio: 4/3; }
+.gp-view[open] { display: grid; grid-template-rows: auto 1fr auto; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: #0c0d20; color: white; padding: 12px 4vw; margin: 0; }
+.gp-view img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.gp-view button { padding: 10px; min-height: 48px; }
+@media (max-width: 760px) {
+  .gp { width: min(94%,540px); }
+  .gp-welcome { grid-template-columns: 1fr; }
+  .gp-top { padding: 16px 4px; }
+  .gp-tag { font-size: 12px; padding: 7px 10px; gap: 5px; }
+  .gp-brand { font-size: 18px; gap: 6px; }
+  .gp-progress { margin: 3px 0 14px; gap: 5px; }
+  .gp-progress span:not([aria-current]) { font-size: 0; }
+  .gp-progress span[aria-current] { flex: 3; white-space: nowrap; text-align: center; font-size: 12px; }
+  .gp-cover { min-height: 325px; }
+  .gp-cover h1 { font-size: 33px; margin: 5px 0 12px; }
+  .gp-cover p { font-size: 14px; }
+  .gp-intro, .gp-sheet { padding: 20px; }
+  .gp-intro p, .gp-sheet p { font-size: 15px; }
+  .gp-foot { flex-direction: column; gap: 0; }
+  .gp-actions button, .gp-sheet .primary { width: 100%; }
+  .gp-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .gp-sheet.wide { padding: 13px; }
+  .gp-grid .gp-line { padding: 0 7px; gap: 4px; }
+  .gp-grid .link { font-size: 12px; gap: 3px; }
+  .gp-grid strong { font-size: 14px; padding: 9px 7px 0; }
+  .gp-view button { font-size: 13px; padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp *, .gp button { animation: none; transition: none; }
+}

@@ -17,3 +17,7 @@ Validate storage settings without logging inputs. Prepare Photo indexes before a
 ## Part 6 · Background processing
 
 redis.ts validates queue settings. Producers have bounded commands and workers reconnect. Never log credentials or publish the Redis port.
+
+## Part 7 · Guest portal
+
+guest.ts controls the development-only switch, session lifetime and purpose-specific notice. Build the GuestSession TTL and request indexes with the other application indexes.

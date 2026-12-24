@@ -71,3 +71,10 @@ Update this file at every checkpoint. Record what changed, what passed, what rem
 - Uploads return 202 after the original and durable processing state are saved. Versioned claims, retry limits, reconciliation and deletion checks protect repeated or interrupted jobs. The gallery polls scoped status until idle.
 - Verified both builds, 7 frontend and 7 backend tests, 40 integration tests plus the optional benchmark, five healthy services, two worker replicas and owner-only desktop and mobile Chromium workflows. See [the report](docs/part-6-report.md) and [benchmark](docs/performance-benchmarks.md).
 - One API owns cleanup. Physical devices, multiple API replicas and production capacity remain unverified. Stop here until Part 7 is explicitly requested.
+
+## Part 7 · Guest portal, participation and simulated galleries
+
+- Implemented event-scoped guest cookies, expiring embedded consent and discovery records, private synthetic WebPs, revocation, deletion and organiser aggregates. The existing worker runs a separate opt-in demo queue. No additional package dependencies.
+- Use [guest setup](docs/guest-portal.md) for a fictional festival. Keep the production gate closed. Mock assignments never include uploaded originals or private photos.
+- Verified both production builds, 7 frontend and 7 backend tests, 47 integration tests plus the optional 368-image regression benchmark, five healthy services, access revocation and Chromium at 1440, 390 and 360 pixels. See [the report](docs/part-7-report.md).
+- Physical devices, external providers and production deployment remain untested. Stop before Part 8. No AI, camera or biometrics were added.

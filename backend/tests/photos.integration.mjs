@@ -221,7 +221,11 @@ test("neither owner nor anonymous QR visitors can access another gallery", async
     const guest = new URL(url).pathname.replace("/e/", "/guest/");
     assert.deepEqual(Object.keys(await request(null, "GET", guest)).sort(), ["access", "coverTheme", "eventDate", "name"]);
     await request(null, "GET", guest + "/photos", {}, 404);
-    for (const [cookie, code] of [[visitor, 404], [null, 401]]) {
+    const admission = await raw(null, "POST", "/guest-sessions", { token: new URL(url).pathname.slice(3) });
+    assert.equal(admission.status, 201);
+    const guestCookie = admission.headers.get("set-cookie").split(";")[0];
+    await request(guestCookie, "GET", "/guest-gallery", {}, 403);
+    for (const [cookie, code] of [[visitor, 404], [null, 401], [guestCookie, 401]]) {
       for (const suffix of ["", "/processing-status", id, id + "/thumbnail", id + "/preview", id + "/download"]) {
         await request(cookie, "GET", path + suffix, {}, code);
       }

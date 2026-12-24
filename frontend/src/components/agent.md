@@ -25,3 +25,7 @@ UploadQueue owns temporary browser URLs and bounded XHR transfers. PhotoGallery 
 ## Part 6 · Background processing
 
 UploadQueue polls bounded selections, PhotoGallery refreshes active albums and restores state on reload. Stop idle polling. Show transfer percentages only for network progress.
+
+## Part 7 · Guest portal
+
+CreateDemo and GuestAnalytics are authenticated organiser controls. Never show raw guest records. Verify activity counts for the current event only.

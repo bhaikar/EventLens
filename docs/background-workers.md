@@ -33,3 +33,7 @@ For a separately configured host test environment, `npm --prefix backend run wor
 - [Graceful shutdown](https://docs.bullmq.io/guide/workers/graceful-shutdown) stops accepting new work and lets active work finish. SIGINT and SIGTERM close consumers, producers, storage clients and MongoDB. The default 30-second deadline bounds the wait. Compose allows 130 seconds for configurations up to 120 seconds. Interrupted work follows [recovery](failure-recovery.md).
 
 **Exercise** Stop only the worker, upload a synthetic image and inspect the queue counts. Start it again. Compare the Ready log with the gallery. Restore one worker after trying two.
+
+## Part 7 · Separate discovery consumer
+
+With the development demo enabled the same Node service starts a [separate queue consumer](photo-discovery.md) for synthetic profiles. Look for discovery_started in worker logs. Both consumers participate in heartbeat and shutdown.

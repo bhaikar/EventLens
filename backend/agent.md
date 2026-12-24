@@ -17,3 +17,7 @@ setup.mjs generates ignored local storage credentials and preserves existing ses
 ## Part 6 · Background processing
 
 The API and worker share one build. Run setup to add missing Redis settings without replacing storage or session credentials. Run both check and test:integration after queue changes.
+
+## Part 7 · Guest portal
+
+Run setup then demo:enable only for a local synthetic guest fixture. The API and worker share the opt-in flag. Preserve all other settings and secrets.

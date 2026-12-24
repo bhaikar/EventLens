@@ -1,6 +1,7 @@
-import { Aperture, CalendarDays, MapPin } from "lucide-react";
-import { Cover } from "@/components/Cover";
-import { apiBase, formatDay, type PublicEvent } from "@/lib/event-api";
+import { Aperture } from "lucide-react";
+import { Portal } from "./Portal";
+import "./portal.css";
+import { apiBase, type PublicEvent } from "@/lib/event-api";
 import { GuestRefresh } from "./GuestRefresh";
 
 export const dynamic = "force-dynamic";
@@ -23,21 +24,14 @@ async function loadGuest(token: string): Promise<PublicEvent | null | "offline">
 
 export default async function Page({ params }: { params: Promise<{ guestToken: string }> }) {
   const guest = await loadGuest((await params).guestToken);
+  if (guest && guest !== "offline") return <Portal event={guest}/>;
   return <main className="invitation">
     <div className="brand"><Aperture size={29} color="#3943d6"/>EventLens</div>
     <section>
-      {guest && guest !== "offline" ? <>
-        <Cover theme={guest.coverTheme}/>
-        <div>
-          <span className="ev-pill Published">Guest access · {guest.access}</span>
-          <h1>{guest.name}</h1>
-          <p><CalendarDays size={19}/>{formatDay(guest.eventDate)}</p>
-          {guest.venue && <p><MapPin size={19}/>{guest.venue}</p>}
-        </div>
-      </> : <div>
+      <div>
         <h1>{guest ? "Temporarily unavailable" : "Link unavailable"}</h1>
         <p>{guest ? "We couldn’t check guest access. Please try again." : "This invitation is invalid or no longer active. Ask the organiser for a new link."}</p>
-      </div>}
+      </div>
     </section>
     <GuestRefresh offline={guest === "offline"}/>
   </main>;

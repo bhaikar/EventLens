@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "demo:enable": "node enable-demo.mjs",
     "setup": "node setup.mjs",
     "test:integration": "node --test --test-concurrency=1 tests/*.integration.mjs",
     "dev": "node --env-file-if-exists=.env --watch src/server.ts",

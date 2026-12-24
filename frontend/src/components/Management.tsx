@@ -1,3 +1,4 @@
+import { GuestAnalytics } from "./GuestAnalytics";
 import { useEffect, useState, type ReactNode } from "react";
 import { CalendarDays, Copy, Download, ExternalLink, Link2, MapPin, QrCode, RefreshCw } from "lucide-react";
 import { eventRequest, formatDay, type ManagedEvent } from "@/lib/event-api";
@@ -99,6 +100,7 @@ export function Management(props: Controls) {
       <a className="primary" href={"/dashboard/events/" + event.id + "/photos"}>Manage photos</a>
     </section>
     <GuestTools {...props}/>
+    <GuestAnalytics eventId={event.id}/>
     <section className="ev-panel ev-line" id="settings">
       <div><h2>Settings</h2><p>Deleting this event permanently removes its photos, details and guest link.</p></div>
       {remove}

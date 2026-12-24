@@ -17,6 +17,7 @@ const schema = new Schema({
   guestAccessEnabled: { type: Boolean, default: false },
   guestLinkExpiresAt: { type: Date, default: null },
   showVenueToGuests: { type: Boolean, default: false },
+  syntheticDemo: { type: Boolean, default: false, immutable: true },
   guestNonce: { type: String, select: false },
 }, { timestamps: true, bufferCommands: false, autoIndex: false });
 

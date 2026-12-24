@@ -13,3 +13,7 @@ Keep S3 access in storage.service.ts and Sharp processing in image.service.ts. p
 ## Part 6 · Background processing
 
 Reserve originals in MongoDB before dispatch. Keep cleanup exclusive with retries. Use PID-scoped temporary directories and preserve active operations. Only one API owns cleanup.
+
+## Part 7 · Guest portal
+
+Share signed invitation validation between public metadata and guest admission. Compare cookie digests and current event nonce versions on protected reads. Never log either token.

@@ -21,3 +21,7 @@ management.css styles the event workspace and guest invitation. Check /dashboard
 ## Part 5 · Private photos
 
 Private photo pages require a server session. Keep their styles route-specific. Check both phone and desktop layouts.
+
+## Part 7 · Guest portal
+
+The guest experience stays under the signed e route. Preserve no-store and no-referrer. Never put guest identifiers in logs or browser storage.

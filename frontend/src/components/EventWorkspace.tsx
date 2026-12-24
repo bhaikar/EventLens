@@ -6,6 +6,7 @@ import { categories, eventRequest, formatDay, type Directory, type ManagedEvent 
 import { localDay } from "@/lib/events";
 import { Cover } from "./Cover";
 import { EventForm } from "./EventForm";
+import { CreateDemo } from "./GuestAnalytics";
 import { Management } from "./Management";
 
 const initialFilters = { search: "", category: "", status: "", period: "", sort: "newest", page: "1" };
@@ -118,7 +119,7 @@ export function EventWorkspace({ name, eventId }: { name: string; eventId?: stri
     }}/>}
     {eventId ? <a className="ev-back" href="/dashboard">← All events</a> : <>
       <div className="ev-heading ev-line">
-        <div><p>Welcome back, {name}</p><h1>Your events</h1></div>{create}
+        <div><p>Welcome back, {name}</p><h1>Your events</h1></div><div className="ev-buttons"><CreateDemo/>{create}</div>
       </div>
       <div className="metrics">{metrics.map(([key, label, Icon]) =>
         <div key={key}><span><Icon size={22}/></span><div>{label}<strong>{directory?.stats[key] ?? "–"}</strong></div></div>

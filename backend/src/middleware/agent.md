@@ -13,3 +13,7 @@ Reuse protectWrites and requireOrganiser on event routes. Log route patterns onl
 ## Part 5 · Private photos
 
 Only the photo upload route accepts multipart. Keep origin and CSRF checks for both multipart and JSON, plus the active organiser requirement.
+
+## Part 7 · Guest portal
+
+guestAuth.middleware.ts checks current event permissions, session expiration and invitation version. Require current participation for every result operation. Keep organiser authorisation separate.

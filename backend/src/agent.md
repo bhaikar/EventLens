@@ -17,3 +17,7 @@ Mount photos before the event router. Start cleanup on database connection and e
 ## Part 6 · Background processing
 
 server.ts starts nonblocking dispatch, periodic reconciliation and cleanup. Preserve bounded shutdown and keep the worker entry point separate from HTTP.
+
+## Part 7 · Guest portal
+
+Mount guest routes independently of organiser sessions. Reconcile both queues and close both producers on shutdown.

@@ -38,7 +38,7 @@ The private API requires an organiser session and owner match for **every** link
 | Expire | Fails at the server deadline. Changing an already expired deadline clears the old link. |
 | Delete | No event remains to match. |
 
-Invalid, expired or revoked invitations return the same API 404. Storage failure returns 503. Page and API use no-store and noindex. The visible page rechecks every 30 seconds and after returning to the tab. A new request is denied immediately after revocation. Already viewed information and screenshots cannot be recalled. Keep tokens out of logs, analytics and support messages. A URL may remain in browser history.
+Invalid, expired or revoked invitations return the same API 404. Storage failure returns 503. Page and API use no-store and noindex. The [portal](guest-portal.md) rechecks active access periodically and after returning to the tab. A new request is denied immediately after revocation. Already viewed information and screenshots cannot be recalled. Keep tokens out of logs, analytics and support messages. A URL may remain in browser history.
 
 ## Practice
 
@@ -47,3 +47,7 @@ Open an invitation in a private browser window with no account. Verify the venue
 ## Part 5 · Private photos
 
 Guest metadata deliberately excludes photo IDs, counts, storage credentials, media URLs and gallery access.
+
+## Part 7 · Guest continuation
+
+A valid invitation may start a temporary guest session. Only a locally enabled demo event can offer [synthetic discovery](photo-discovery.md). An invitation does not establish permission to access images.

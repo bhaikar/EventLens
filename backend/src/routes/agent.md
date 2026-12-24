@@ -17,3 +17,7 @@ photo.routes.ts registers private event-scoped photo routes and throttles upload
 ## Part 6 · Background processing
 
 Declare GET /processing-status before the photo ID route. Keep owner middleware and CSRF checks on all photo writes.
+
+## Part 7 · Guest portal
+
+Keep portal writes behind Origin, JSON and CSRF checks. Apply guest authentication and current consent to gallery and discovery operations. Protect fixture creation and guest analytics with organiser middleware.

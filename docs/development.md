@@ -97,3 +97,7 @@ The default PUBLIC_APP_URL follows FRONTEND_URL. For local development keep both
 ## Part 5 · Private photos
 
 Use the standard Compose setup for the gallery. Host-only Express cannot resolve the internal storage and Redis hostnames. It needs a separately reachable private test endpoint to serve photos. Keep storage ports private. The photo integration suite starts its own disposable SeaweedFS and Redis containers alongside MongoDB. See [worker commands](background-workers.md). Follow the [inspection guide](object-storage.md).
+
+## Part 7 · Optional local fixture
+
+After setup run npm --prefix backend run demo:enable and recreate services with docker compose up -d --build --wait. Use the authenticated Create demo event button. See the [guest runbook](guest-portal.md).
