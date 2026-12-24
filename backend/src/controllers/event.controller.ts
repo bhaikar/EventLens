@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { Photo } from "../models/Photo.ts";
 import { Event, organiserView } from "../models/Event.ts";
 import { found, listEvents, owned } from "../services/event.service.ts";
 import { createEvent, editEvent, listQuery, noFields } from "../validators/event.validator.ts";
@@ -48,6 +49,8 @@ export function transition(status: "Published" | "Archived"): RequestHandler {
 
 export const remove: RequestHandler = async (req, res) => {
   noFields.parse(req.body ?? {});
-  found(await Event.findOneAndDelete(owned(res.locals.organiser._id, req.params.eventId)));
+  const where = owned(res.locals.organiser._id, req.params.eventId);
+  found(await Event.findOneAndDelete(where));
+  await Photo.updateMany({ eventId: where._id, ownerId: where.ownerId }, { deletePending: true });
   res.json({ ok: true, data: { deleted: true } });
 };

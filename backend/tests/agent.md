@@ -9,3 +9,7 @@ Run npm run test:integration separately. [auth.integration.mjs](auth.integration
 ## Part 4 · Events
 
 events.integration.mjs uses two fictional organisers and its own Docker writable layer. The restart, outage and PNG tests must never use Compose storage. Run both suites with npm run test:integration.
+
+## Part 5 · Private photos
+
+photos.integration.mjs starts disposable loopback SeaweedFS and MongoDB. Never reuse application volumes. PHOTO_BENCH=1 includes the synthetic benchmark. Test all three object types after outages.

@@ -9,3 +9,7 @@
 ## Part 4 · Events
 
 Reuse protectWrites and requireOrganiser on event routes. Log route patterns only. Keep Zod errors generic for unrecognised fields and database failures safe.
+
+## Part 5 · Private photos
+
+Only the photo upload route accepts multipart. Keep origin and CSRF checks for both multipart and JSON, plus the active organiser requirement.

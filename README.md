@@ -1,6 +1,6 @@
-# EventLens AI · Part 4
+# EventLens AI · Part 5
 
-Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. The original event editor remains a separate browser demo. Use fictional details.
+Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. Manage private photos from an owned event. MongoDB holds metadata while a private SeaweedFS bucket holds originals and WebP derivatives. The original event editor remains a separate browser demo. Use fictional details.
 
 ## Start the project
 
@@ -24,13 +24,22 @@ Stop Next.js with Ctrl+C and the containers with `docker compose stop`. Restart 
 
 Choose **Create event** and save a fictional draft. Open **Manage**, publish, then generate a guest link. Preview it and download the QR PNG. Regenerate the link and refresh the old preview. The old invitation should be unavailable. Loopback links work only on this computer.
 
+## Try a private gallery
+
+Open **Manage → Manage photos**. Select synthetic JPEG, PNG or WebP files. Check the queue, open a preview, download an original and try uploading a duplicate. Only the owner can view these files. Guest invitations still show approved event details only.
+
+- [Storage setup and inspection](docs/object-storage.md)
+- [Photo schema and API](docs/photo-management.md)
+- [Upload flow and benchmarks](docs/bulk-uploads.md)
+- [Processing and image formats](docs/image-processing.md)
+
 ## Try the separate [local demo](http://127.0.0.1:3000/)
 
 1. Select **New event**, enter Lantern Night, tomorrow's date and Willow Hall, choose a cover and save.
 2. Refresh and search for Willow Hall. Edit the date to yesterday. Check **Past**. Today's events appear under **Upcoming**.
 3. Cancel deletion, then confirm it. Refresh again. Deleting every event leaves an empty list.
 
-Three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. Accounts never import this demo data. Photo uploads and matching are deferred.
+Three examples appear on first use. The list is stored in localStorage under `eventlens.events.v1`. Clearing site data removes your changes. Different browser profiles, ports and hostnames have separate lists. Use one tab when editing. Accounts never import this demo data. Private uploads require a signed-in organiser. Matching remains deferred.
 
 ## Learn the project
 
@@ -55,4 +64,4 @@ npm --prefix backend run test:integration
 docker compose config --quiet
 ```
 
-Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and removes its own disposable MongoDB containers. It exercises a database restart and an outage without using the Compose volume.
+Both npm checks run TypeScript, automated tests and a production build. The separate integration suite starts and removes its own disposable MongoDB and SeaweedFS containers. It exercises a database restart and an outage without using the Compose volume.

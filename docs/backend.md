@@ -65,3 +65,7 @@ Next.js bundles public settings into browser code. Restart the development serve
 Express provides routing and middleware, cors sets browser response headers and Mongoose manages database connections. TypeScript and the Node, Express and cors type declarations support development. Node supplies the test runner, HTTP client, env loader and watch mode. Argon2id handles password hashes, express-session manages cookies, connect-mongo stores sessions, Zod validates input, express-rate-limit throttles authentication and Helmet adds HTTP headers.
 
 Part 4 uses qr for local encoding and pngjs for PNG output. @types/pngjs supplies TypeScript declarations and jsQR independently verifies the downloaded destination during tests.
+
+## Part 5 · Private photos
+
+See the [private photo routes](photo-management.md) and [storage configuration](object-storage.md). Use [upload limits](bulk-uploads.md) for file size, concurrency and quota. Only the single-file endpoint accepts multipart.

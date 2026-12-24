@@ -19,3 +19,7 @@ Part 1 covers creating an event, refreshing, editing its date and confirming del
 ## Part 4 · Events
 
 See [event management](event-management.md), [ownership](event-ownership.md) and [guest QR](qr-generation.md). Keep public fields and private API contracts aligned with the tests. Stop before Part 5.
+
+## Part 5 · Private photos
+
+Keep [object storage](object-storage.md), [photo management](photo-management.md), [uploads](bulk-uploads.md) and [processing](image-processing.md) aligned with the implementation. Stop before Part 6.

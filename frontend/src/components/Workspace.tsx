@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoGallery } from "./PhotoGallery";
 import { EventWorkspace } from "./EventWorkspace";
 import { useEffect, useState, type FormEvent } from "react";
 import { Aperture, ArrowLeft, ChevronDown, LogOut, UserRound } from "lucide-react";
@@ -23,7 +24,7 @@ export function Unavailable() {
   </main>;
 }
 
-export function Workspace({ initial, profile = false, eventId }: { initial: Organiser; profile?: boolean; eventId?: string }) {
+export function Workspace({ initial, profile = false, eventId, photos = false }: { initial: Organiser; profile?: boolean; eventId?: string; photos?: boolean }) {
   const [user, setUser] = useState(initial);
   const [name, setName] = useState(initial.fullName);
   const [error, setError] = useState("");
@@ -108,7 +109,7 @@ export function Workspace({ initial, profile = false, eventId }: { initial: Orga
       </header>
       <main className="shell">
         {error && <p role="alert">{error}</p>}
-        {!profile ? <EventWorkspace name={user.fullName} eventId={eventId} /> : <section className="profile-card">
+        {photos && eventId ? <PhotoGallery eventId={eventId}/> : !profile ? <EventWorkspace name={user.fullName} eventId={eventId} /> : <section className="profile-card">
           <a href="/dashboard"><ArrowLeft size={16} />Dashboard</a>
           <h1>My profile</h1>
           <dl>

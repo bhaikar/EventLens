@@ -23,7 +23,11 @@ Use Node 24, Express, Mongoose, MongoDB, express-session, connect-mongo, Argon2i
 
 Verify authenticated [event management](event-management.md), [ownership](event-ownership.md), statistics, filtering, lifecycle and [QR invitations](qr-generation.md). Test two fictional organisers, PNG decoding, public field limits, expiry, revocation, restart and outage recovery. Keep the demo and existing volumes intact. Run both package checks, isolated integration tests, Compose validation, build, health checks and desktop and phone workflows.
 
-**Stop here.** Part 5 covers private object storage, bulk uploads and thumbnail generation only after explicit instructions.
+## Part 5 · Private photos and bulk uploads
+
+Use local [SeaweedFS](object-storage.md), AWS SDK v3, [Sharp](image-processing.md), React Dropzone and bounded multipart uploads. Verify [owner-only access](photo-management.md), originals, derivatives, checksums, safe retries and cleanup, outages, restarts, two accounts, QR isolation, responsive gallery and [synthetic batches](bulk-uploads.md). Preserve existing volumes.
+
+**Stop here.** Part 6 introduces Redis, BullMQ and background workers only after explicit instructions.
 
 ## Deferred
 

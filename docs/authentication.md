@@ -47,3 +47,7 @@ Read [security](security.md) and [API responses](backend.md) next.
 ## From authentication to events
 
 The dashboard and event detail page use the same server-side account check. Each private API request checks the session again and scopes its MongoDB operation to that organiser. Read [event ownership](event-ownership.md) for the second step. Guest previews deliberately omit the account cookie from the metadata request.
+
+## Part 5 · Private photos
+
+Gallery navigation and all byte streams require the organiser's session. An event invitation grants no gallery or download permissions.

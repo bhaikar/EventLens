@@ -5,3 +5,7 @@
 ## Part 4 · Events
 
 event.validator.ts strictly allowlists creation, patches, actions and list queries. Never accept owner, lifecycle or token fields on detail edits. Check invalid dates and unrecognised keys.
+
+## Part 5 · Private photos
+
+photo.validator.ts limits pagination, sorting, status and bulk selection. Never accept storage keys or owner IDs.

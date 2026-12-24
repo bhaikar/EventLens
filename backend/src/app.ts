@@ -7,9 +7,11 @@ import { guestLinks } from "./services/guest.service.ts";
 import { eventRoutes } from "./routes/event.routes.ts";
 import { authRoutes } from "./routes/auth.routes.ts";
 import { handleError, logRequest, notFound } from "./middleware/http.ts";
+import { photoRoutes } from "./routes/photo.routes.ts";
+import type { Photos } from "./services/photo.service.ts";
 import { apiRoutes } from "./routes/api.ts";
 
-export function createApp(origin: string, ping: () => Promise<boolean>, config?: SessionConfig, publicUrl = origin) {
+export function createApp(origin: string, ping: () => Promise<boolean>, config?: SessionConfig, publicUrl = origin, photos?: Photos) {
   const app = express();
   app.disable("x-powered-by");
   app.use(logRequest);
@@ -26,6 +28,7 @@ export function createApp(origin: string, ping: () => Promise<boolean>, config?:
     const session = sessions(config, ping);
     const guest = guestController(guestLinks(publicUrl, config.secret), ping);
     app.use("/api/v1/auth", authRoutes(origin, config, session));
+    if (photos) app.use("/api/v1/events/:eventId/photos", photoRoutes(origin, session, photos));
     app.use("/api/v1/events", eventRoutes(origin, session, guest));
     app.get("/api/v1/guest/:guestToken", guest.metadata);
   }

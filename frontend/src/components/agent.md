@@ -17,3 +17,7 @@ New events receive an ID. Edits keep the original ID. The editor calls the dashb
 ## Part 4 · Events
 
 EventWorkspace loads owner data and actions. EventForm handles local validation and unsaved changes. Management controls publication, sharing, preview and download. Test both view modes and revoked invitations.
+
+## Part 5 · Private photos
+
+UploadQueue owns temporary browser URLs and bounded XHR transfers. PhotoGallery handles selection, preview, download and deletion. Check private image CORS, progress and error states.

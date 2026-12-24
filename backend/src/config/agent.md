@@ -9,3 +9,7 @@
 ## Part 4 · Events
 
 env.ts validates the invitation origin. session.ts prepares account, session and event indexes together. Preserve the original session secret and database volume.
+
+## Part 5 · Private photos
+
+Validate storage settings without logging inputs. Prepare Photo indexes before accepting private requests. Keep credentials out of the client.

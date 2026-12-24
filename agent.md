@@ -55,3 +55,12 @@ Update this file at every checkpoint. Record what changed, what passed, what rem
 - Both package checks and builds passed. Seven frontend tests, seven backend tests and eighteen integration tests passed, including isolation in both directions, restart, outage recovery and PNG decoding. Compose configuration, rebuilt services and both health endpoints passed.
 - Chromium at 1440 × 960 and 390 × 844 covered login, form, filters, management, anonymous preview, revocation, PNG download, profile navigation, logout and demo. Removed temporary browser fixtures. Preserved the existing volume.
 - Loopback invitations were tested on the development host. Physical phone scanning, external hosting and other browsers remain unverified. Stop here until the user requests Part 5.
+
+## Part 5 · Private photo storage and bulk uploads
+
+- Added pinned SeaweedFS with a private photos network, photo_data and generated local credentials. Preserved MongoDB's volume. Only Express handles storage credentials and keys.
+- Added Photo metadata, upload reservations, byte quotas, streaming multipart, checksum deduplication, Sharp derivatives, private media routes and retryable cleanup. See [photo management](docs/photo-management.md) and [storage](docs/object-storage.md).
+- The organiser gallery uses bounded requests and reports transfer and processing separately. Guest invitations remain metadata-only. See [upload benchmarks](docs/bulk-uploads.md) and [processing](docs/image-processing.md).
+- Passed both package checks and production builds, 7 frontend and 7 backend tests, 29 integration tests plus the optional 160-image benchmark. Verified outage recovery, restarts, anonymous and cross-owner denials, byte preservation, deletion and cleanup. Compose validated and all three services were healthy.
+- Chromium verified desktop and mobile layouts, selection, drop, duplicate reporting, sorting, filtering, refresh, preview navigation, original download, single and bulk deletion. Removed fictional fixtures. No external storage providers, real event photos, physical devices or production loads tested.
+- Stop before Part 6. Redis, BullMQ and background processing require the next explicit request.

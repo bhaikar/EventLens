@@ -64,3 +64,7 @@ Search matches literal text in the name or venue regardless of case. Filters int
 1. Create Lantern Night and a second event on today's date. Filter by Today, then Draft. Compare the card count with the total.
 2. Edit Willow Hall to Lantern Hall. Refresh and search for Willow. Clear filters, publish the event and check that guest access stays off.
 3. Follow the [ownership exercise](event-ownership.md) and [QR exercise](qr-generation.md) before deleting the practice event.
+
+## Part 5 · Private photos
+
+Choose Manage photos for the [private gallery](photo-management.md). Deleting an event revokes access and schedules removal of its originals and derivatives.

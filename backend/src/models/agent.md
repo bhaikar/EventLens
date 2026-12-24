@@ -5,3 +5,7 @@
 ## Part 4 · Events
 
 Event.ts stores an immutable User ObjectId reference, calendar date, lifecycle and optional guest nonce. Preserve owner-first indexes, hidden nonce, timestamps and explicit organiser projections.
+
+## Part 5 · Private photos
+
+Photo.ts maps each original and two derivatives to an event and owner. Preserve unique event/checksum reservations, explicit response fields and durable cleanup flags.

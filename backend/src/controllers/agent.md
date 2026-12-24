@@ -5,3 +5,7 @@
 ## Part 4 · Events
 
 event.controller.ts checks owner filters on every private write. guest.controller.ts separates authenticated link and PNG actions from public metadata. Test expired deadlines and inaccessible IDs.
+
+## Part 5 · Private photos
+
+photo.controller.ts scopes each operation, parses one file to a unique temporary directory and streams owner-only responses. Event deletion marks associated records for cleanup.

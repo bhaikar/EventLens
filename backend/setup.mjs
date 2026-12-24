@@ -1,13 +1,36 @@
 import { randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 
 const template = readFileSync(new URL(".env.example", import.meta.url), "utf8");
-try {
-  writeFileSync(new URL(".env", import.meta.url),
-    template.replace("replace-with-random-secret", randomBytes(48).toString("hex")),
-    { flag: "wx", mode: 0o600 });
-  console.info("Created backend/.env with a new local session secret.");
-} catch (error) {
-  if (error.code !== "EEXIST") throw error;
-  console.info("Existing backend/.env preserved. Check the required settings in .env.example.");
+const app = new URL(".env", import.meta.url);
+const local = new URL(".env.seaweed", import.meta.url);
+const existing = existsSync(app) ? parseEnv(readFileSync(app, "utf8")) : {};
+const weed = existsSync(local) ? parseEnv(readFileSync(local, "utf8")) : {};
+const usingLocal = (existing.STORAGE_PROVIDER ?? "seaweedfs") === "seaweedfs";
+const access = weed.AWS_ACCESS_KEY_ID || (usingLocal && existing.S3_ACCESS_KEY_ID) || randomBytes(16).toString("hex");
+const secret = weed.AWS_SECRET_ACCESS_KEY || (usingLocal && existing.S3_SECRET_ACCESS_KEY) || randomBytes(32).toString("hex");
+const bucket = weed.S3_BUCKET || (usingLocal && existing.S3_BUCKET_NAME) || "eventlens-photos";
+if (usingLocal && ((existing.S3_ACCESS_KEY_ID && existing.S3_ACCESS_KEY_ID !== access) ||
+    (existing.S3_SECRET_ACCESS_KEY && existing.S3_SECRET_ACCESS_KEY !== secret) ||
+    (existing.S3_BUCKET_NAME && existing.S3_BUCKET_NAME !== bucket))) {
+  throw new Error("Local storage settings disagree. Preserve the original credentials.");
 }
+if (!/^[\w-]{16,}$/.test(access) || !/^[\w-]{32,}$/.test(secret) ||
+    secret.startsWith("replace-") || !/^[a-z0-9.-]+$/.test(bucket)) {
+  throw new Error("Invalid local storage settings.");
+}
+if (!existsSync(local)) {
+  const admin = randomBytes(32).toString("hex");
+  writeFileSync(local, `AWS_ACCESS_KEY_ID=${access}\nAWS_SECRET_ACCESS_KEY=${secret}\nS3_BUCKET=${bucket}\nWEED_ADMIN_PASSWORD=${admin}\n`,
+    { flag: "wx", mode: 0o600 });
+}
+const defaults = template.replace("replace-with-random-secret", randomBytes(48).toString("hex"))
+  .replace("replace-with-local-key", access).replace("replace-with-local-secret", secret);
+if (!existsSync(app)) writeFileSync(app, defaults, { flag: "wx", mode: 0o600 });
+else if (usingLocal) {
+  const missing = defaults.split(/\r?\n/).filter(line => /^(STORAGE_|S3_|MAX_UPLOAD_|EVENT_QUOTA_)/.test(line)
+    && !(line.split("=")[0] in existing));
+  if (missing.length) appendFileSync(app, "\n" + missing.join("\n") + "\n");
+}
+console.info("Local storage configured. Existing application values preserved.");

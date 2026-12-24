@@ -9,3 +9,7 @@
 ## Part 4 · Events
 
 event.routes.ts protects CRUD, publication, guest controls and QR downloads. The only public guest read is mounted separately in app.ts. Verify anonymous and cross-owner failures.
+
+## Part 5 · Private photos
+
+photo.routes.ts registers private event-scoped photo routes and throttles uploads and retries. Check anonymous, QR visitor and cross-owner denials.

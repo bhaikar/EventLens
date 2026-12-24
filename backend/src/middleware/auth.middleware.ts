@@ -10,13 +10,13 @@ declare global {
   }
 }
 
-export function protectWrites(origin: string): RequestHandler {
+export function protectWrites(origin: string, type: "application/json" | "multipart/form-data" = "application/json"): RequestHandler {
   return (req, _res, next) => {
     if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
       if (req.get("Origin") !== origin || req.get("X-EventLens-Request") !== "1") {
         throw new HttpError(403, "Request origin or CSRF header rejected.");
       }
-      if (!req.is("application/json")) throw new HttpError(415, "Send JSON.");
+      if (!req.is(type)) throw new HttpError(415, "Send " + type + ".");
     }
     next();
   };

@@ -67,3 +67,7 @@ Next.js serves the React dashboard. TypeScript checks contracts during developme
 Compose creates a shared private network where the service name `mongo` resolves to the database container. Only the API also joins the default network and publishes a loopback port in the standard configuration. The browser cannot use the Docker service name. A health check indicates availability only. Account access is checked separately by Express on every protected operation.
 
 Read [the API guide](backend.md), [database guide](database.md) and [runbook](development.md) for the implementation and exercises.
+
+## Part 5 · Private photos
+
+The [photo architecture](object-storage.md) adds a private storage network shared by Express and SeaweedFS. See the [upload sequence](bulk-uploads.md). MongoDB holds metadata and sessions. Guest responses never query private photo records.

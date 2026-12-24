@@ -77,7 +77,7 @@ export function EventWorkspace({ name, eventId }: { name: string; eventId?: stri
   }
 
   async function action(event: ManagedEvent, label: string, suffix: string, method = "POST") {
-    const warning = label === "Delete" ? "This permanently deletes the event and its guest link."
+    const warning = label === "Delete" ? "This permanently deletes the event, its photos and its guest link."
       : ["Archive", "Regenerate link", "Disable access"].includes(label) ? "The current link and QR code will stop working."
       : label === "Publish" ? "Guest access stays off until you generate a link." : "Anyone with the link can see the guest page.";
     if (busy || !window.confirm(label + " “" + event.name + "”? " + warning)) return;

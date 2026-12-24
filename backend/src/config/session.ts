@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import type { RequestHandler } from "express";
 import { User } from "../models/User.ts";
 import { Event } from "../models/Event.ts";
+import { Photo } from "../models/Photo.ts";
 import { HttpError } from "../middleware/http.ts";
 
 declare module "express-session" {
@@ -37,6 +38,7 @@ async function initialise(config: SessionConfig) {
   // Establish account, event and expiry indexes before accepting the first session.
   await User.createIndexes();
   await Event.createIndexes();
+  await Photo.createIndexes();
   await db.collection("sessions").createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
   const store = MongoStore.create({
     client: mongoose.connection.getClient(),

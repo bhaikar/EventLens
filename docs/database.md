@@ -6,11 +6,12 @@ A MongoDB database holds collections. Collections hold documents with named fiel
 { "_id": "demo-marker", "purpose": "restart check" }
 ```
 
-Mongoose is the object document mapper. It manages the connection and defines how documents are validated and queried. The API selects `eventlens`. Health checks use a real ping. The application uses three collections.
+Mongoose is the object document mapper. It manages the connection and defines how documents are validated and queried. The API selects `eventlens`. Health checks use a real ping. The application uses four collections.
 
 | Collection | Stored fields and indexes |
 | --- | --- |
 | users | MongoDB ObjectId _id, fullName, normalised unique indexed email, passwordHash, role (organiser), isActive, createdAt, updatedAt and lastLoginAt. The last login is empty before the first successful sign-in. |
+| photos | Owner and event references, private object keys, checksum, dimensions, byte counts, states, cleanup flags and timestamps. See [photo management](photo-management.md). |
 | events | ObjectId _id, immutable ownerId reference, details, lifecycle, private sharing settings, optional unique nonce and timestamps. See the [schema and index diagram](event-ownership.md). |
 | sessions | Session ID as _id, serialised cookie settings, userId and absolute expiresAt inside session, plus an expires date with a TTL index. The store may also record lastModified. |
 

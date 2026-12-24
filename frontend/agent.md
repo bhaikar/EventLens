@@ -17,3 +17,7 @@ Keep the local demo at /. Organiser routes use Next.js server checks and the sam
 ## Part 4 · Events
 
 Keep guest routes out of request logs, block indexing and avoid caches in next.config.ts. Check both authenticated and anonymous views with npm run check and a browser.
+
+## Part 5 · Private photos
+
+React Dropzone feeds the authenticated request queue. Keep storage credentials out of NEXT_PUBLIC settings. Verify production build, preview decoding, download and bulk selection.

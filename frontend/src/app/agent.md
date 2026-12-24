@@ -17,3 +17,7 @@ Keep the saved list intact when filtering. Save changes before updating state so
 ## Part 4 · Events
 
 management.css styles the event workspace and guest invitation. Check /dashboard, /dashboard/events/[eventId] and /e/[guestToken] independently of /.
+
+## Part 5 · Private photos
+
+Private photo pages require a server session. Keep their styles route-specific. Check both phone and desktop layouts.

@@ -17,3 +17,7 @@ Today belongs to Upcoming. Seed the three examples only when the storage key is 
 ## Part 4 · Events
 
 event-api.ts sends authenticated event requests with CSRF headers for writes. Public reads run on the Next server. Authenticated Today is separate from Upcoming. Keep dates independent of local time zone offsets.
+
+## Part 5 · Private photos
+
+photos.ts supplies metadata types and upload progress. Use credentialed requests to Express. Never save credentials, paths or photos to localStorage.

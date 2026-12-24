@@ -9,3 +9,7 @@ The server requires a validated session secret. Mount auth only after credential
 ## Part 4 · Events
 
 app.ts shares the MongoDB session middleware between accounts and events. Public guest metadata deliberately skips the account session. Check CORS for DELETE and no-store on all API responses.
+
+## Part 5 · Private photos
+
+Mount photos before the event router. Start cleanup on database connection and every 30 seconds. The guest endpoint must remain independent of photo services.

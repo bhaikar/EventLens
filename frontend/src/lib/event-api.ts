@@ -36,7 +36,7 @@ export function formatDay(day: string) {
 
 export const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000").replace(/\/+$/, "");
 
-export async function eventRequest<T>(suffix: string, method = "GET", fields?: Partial<EventFields>): Promise<T> {
+export async function eventRequest<T>(suffix: string, method = "GET", fields?: Partial<EventFields> | { ids: string[] }): Promise<T> {
   const read = method === "GET";
   let response: Response;
   try {

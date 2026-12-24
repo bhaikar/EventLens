@@ -94,9 +94,13 @@ export function Management(props: Controls) {
         <div className="ev-buttons">{edit}{lifecycle}</div>
       </div>
     </section>
+    <section className="ev-panel ev-line" style={{ marginTop: 20, flexWrap: "wrap" }}>
+      <div><h2>Photos</h2><p>Only you can view and manage these photos.</p></div>
+      <a className="primary" href={"/dashboard/events/" + event.id + "/photos"}>Manage photos</a>
+    </section>
     <GuestTools {...props}/>
     <section className="ev-panel ev-line" id="settings">
-      <div><h2>Settings</h2><p>Deleting this event permanently removes its details and guest link.</p></div>
+      <div><h2>Settings</h2><p>Deleting this event permanently removes its photos, details and guest link.</p></div>
       {remove}
     </section>
   </>;

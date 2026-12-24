@@ -9,3 +9,7 @@ Run npm run setup to create an ignored .env without overwriting it. Run npm run 
 ## Part 4 · Events
 
 Run npm run check and npm run test:integration. PUBLIC_APP_URL sets the invitation origin. Keep qr and pngjs on the server and jsQR in tests.
+
+## Part 5 · Private photos
+
+setup.mjs generates ignored local storage credentials and preserves existing session settings. Keep the Docker build allowlist restrictive. Run check and test:integration with Node 24.

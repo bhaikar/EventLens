@@ -54,3 +54,7 @@ Each index costs disk space and extra writes. Arbitrary substring searches and n
 ## Try it
 
 Create two fictional accounts in separate browser profiles. Create a private draft as Alice. Open its **Manage** URL as Bob. Expect “Event not found” and no change in Bob's statistics. Try a made-up 24-digit ID. Compare the responses. Run `npm --prefix backend run test:integration` to see the same rule tested for updates, deletion, lifecycle, QR and link operations in both directions.
+
+## Part 5 · Private photos
+
+Every [photo record](photo-management.md) references its parent event and owner. Each request checks the event first and then scopes the photo query by both references.

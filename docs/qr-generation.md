@@ -43,3 +43,7 @@ Invalid, expired or revoked invitations return the same API 404. Storage failure
 ## Practice
 
 Open an invitation in a private browser window with no account. Verify the venue is hidden, then opt in and refresh. Regenerate the link and refresh the original tab. Expect “Link unavailable”. Preview the replacement and archive the event. Try both links again. Finally, republish and verify that sharing still requires a new link.
+
+## Part 5 · Private photos
+
+Guest metadata deliberately excludes photo IDs, counts, storage credentials, media URLs and gallery access.

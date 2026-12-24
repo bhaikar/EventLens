@@ -19,3 +19,7 @@ The editor submits a validated record to the dashboard. The dashboard saves the 
 ## Part 4 · Events
 
 Authenticated events use lib/event-api.ts. Only the original demo uses storage. Reuse Cover and calendar helpers across the two paths. Check desktop and mobile layouts.
+
+## Part 5 · Private photos
+
+Use the protected photos route, Workspace, PhotoGallery and UploadQueue. Do not share private media or storage keys with guest routes.

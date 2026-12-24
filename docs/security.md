@@ -25,3 +25,7 @@ The demo is public within the browser profile. Signed-in pages never read its re
 ## Event boundaries
 
 Apply [owner checks](event-ownership.md) to all private operations. Only the [public metadata endpoint](qr-generation.md) accepts a guest token. It never authenticates a user or grants photo access. Avoid request URLs in logs, including development tools and any future proxy. No-store, no-referrer and noindex limit disclosure. Anyone with an active invitation can share it. Revoke it if disclosed.
+
+## Part 5 · Private photos
+
+All [photo operations](photo-management.md) check both authenticated ownership and the parent event. Photos use credentialed, no-store requests. Never expose storage endpoints, original metadata, credentials or signed URLs to guests. Only the upload accepts multipart with the same required origin and CSRF marker. Use synthetic data for tests.
