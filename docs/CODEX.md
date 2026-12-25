@@ -2,6 +2,10 @@
 
 Read [the project rules](../AGENTS.md), [checkpoint guide](../agent.md) and [README](../README.md) before editing. Work on one explicitly requested part. Stop at its acceptance criteria and explain one concrete data flow.
 
+## All milestones · Device constraints
+
+Apply [resource management](resource-management.md) and the [two-device plan](distributed-architecture.md) to every subsequent milestone. Inspect memory before changes and during builds. Run heavy checks sequentially. Keep one worker, one active photo job, two uploads, Redis at 256 MiB and routine synthetic batches of 5–10. Keep inference off. Reserve large benchmarks, model downloads and inference for the second device after approval. Keep the laptop usable offline with the isolated mock.
+
 ## Part 1 · Local organiser dashboard
 
 The Next.js App Router, TypeScript and Tailwind dashboard saves fictional events in localStorage. Preserve search, covers, date filters and edit/delete behavior. Verify at desktop and phone widths. A saved card survives refresh, editing its date changes its filter and confirmed deletion persists.

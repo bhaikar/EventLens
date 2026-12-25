@@ -1,5 +1,7 @@
 # Part 7 · The guest portal
 
+Follow the [laptop profile](resource-management.md). Build changed images sequentially with docker compose build backend followed by docker compose build worker before startup.
+
 The signed event invitation at /e/[guestToken] opens without an organiser account. It shows the cover, event name, date, optional venue and invitation availability. A regular invitation gives event information and a route to manual assistance. Only a purpose-built local demonstration event can offer simulated personal results.
 
 ## Set up a synthetic festival
@@ -10,7 +12,9 @@ Use Node 24 and Docker Desktop. From the repository root, install each package w
 npm --prefix backend run setup
 npm --prefix backend run demo:enable
 docker compose config --quiet
-docker compose up -d --build --wait
+docker compose build backend
+docker compose build worker
+docker compose up -d --scale worker=1 --wait
 docker compose ps
 npm --prefix frontend run dev
 ```

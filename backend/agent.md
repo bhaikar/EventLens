@@ -21,3 +21,7 @@ The API and worker share one build. Run setup to add missing Redis settings with
 ## Part 7 · Guest portal
 
 Run setup then demo:enable only for a local synthetic guest fixture. The API and worker share the opt-in flag. Preserve all other settings and secrets.
+
+## Part 7 · Laptop settings
+
+Follow [resource management](../docs/resource-management.md). Keep the setup template conservative, preserve existing environment values on upgrade and never share credentials. Limit local checks to one at a time. Keep mock discovery independent of any second machine.

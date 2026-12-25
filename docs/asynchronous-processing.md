@@ -16,7 +16,7 @@ flowchart LR
 
 ## Follow one photo
 
-Imagine Maya uploads Alpine.jpg to an event she owns. The gallery sends up to three separate files concurrently. The percentage shows bytes transferred to Express. At 100% the server may still be checking or saving the file.
+Imagine Maya uploads Alpine.jpg to an event she owns. The gallery sends up to two separate files concurrently. The percentage shows bytes transferred to Express. At 100% the server may still be checking or saving the file.
 
 ```mermaid
 sequenceDiagram

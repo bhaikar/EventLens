@@ -2,6 +2,10 @@
 
 Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. Manage private photos from an owned event. MongoDB holds metadata while a private SeaweedFS bucket holds originals and WebP derivatives. The original event editor remains a separate browser demo. Use fictional details.
 
+## Development machines
+
+Apply [resource management](docs/resource-management.md) and the [two-device plan](docs/distributed-architecture.md) to every subsequent milestone. Inspect memory before changes and during builds. Run heavy checks sequentially. Keep one worker, one active photo job, two uploads, Redis at 256 MiB and routine synthetic batches of 5–10. Keep inference off. Reserve large benchmarks, model downloads and inference for the second device after approval. Keep the laptop usable offline with the isolated mock.
+
 ## Start the project
 
 Install Node.js 24, npm and Docker with Compose v2. Start the Docker engine. In the project root run the following.
@@ -10,7 +14,9 @@ Install Node.js 24, npm and Docker with Compose v2. Start the Docker engine. In 
 npm --prefix frontend ci
 npm --prefix backend ci
 npm --prefix backend run setup
-docker compose up -d --build --wait
+docker compose build backend
+docker compose build worker
+docker compose up -d --scale worker=1 --wait
 npm --prefix frontend run dev
 ```
 
@@ -26,7 +32,7 @@ After setup run the following commands in the project root.
 
 ```sh
 npm --prefix backend run demo:enable
-docker compose up -d --build --wait
+docker compose up -d --scale worker=1 --wait
 ```
 
 In the organiser dashboard choose **Create demo event**, publish the synthetic festival, generate its guest link and preview it. Only this dedicated development event supports fictional profiles and preset scenes. No camera or biometric information is used. Regular invitations still cannot open private photos. See [guest setup](docs/guest-portal.md), [how sessions work](docs/guest-sessions.md), [participation](docs/consent-management.md), [discovery](docs/photo-discovery.md), [guest API rules](docs/guest-authorisation.md) and [retention](docs/privacy-and-retention.md).

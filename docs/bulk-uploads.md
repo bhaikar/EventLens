@@ -11,7 +11,7 @@ sequenceDiagram
   participant Store as SeaweedFS
   participant Worker as Photo worker
   Organiser->>UI: Select 10 files
-  loop Up to 3 active requests
+  loop Up to 2 active requests
     UI->>API: Multipart POST with one photo
     API->>DB: Read session and check event ownership
     API->>API: Bound stream, validate, decode and hash
@@ -30,13 +30,13 @@ sequenceDiagram
 
 The browser wraps one file in FormData under the name photo. It adds a boundary so [Multer](https://expressjs.com/en/resources/middleware/multer.html) can identify the file inside a multipart/form-data body. This is different from S3 multipart uploads, which split a single large object into parts. The API checks the origin, CSRF marker, session and event before accepting file bytes into a randomly named temporary directory. Multer streams to disk. The SDK streams files from disk. Only a bounded number enter validation and processing.
 
-The queue uses real XMLHttpRequest upload progress. A transfer reaching 100% means the browser sent the request body. The API confirms the stored original with 202. The [worker](background-workers.md) separately generates the derivatives. Each browser queue runs up to three requests at once. The single API also limits total active jobs and returns 429 when busy. An organiser can make up to 240 upload or retry requests per minute. Slow networks and server processing can cause timeouts. Cancel queued items or abort an active transfer. Work already committed by the server may still appear after refreshing.
+The queue uses real XMLHttpRequest upload progress. A transfer reaching 100% means the browser sent the request body. The API confirms the stored original with 202. The [worker](background-workers.md) separately generates the derivatives. Each browser queue runs up to two requests at once. The single API also limits total active jobs and returns 429 when busy. An organiser can make up to 240 upload or retry requests per minute. Slow networks and server processing can cause timeouts. Cancel queued items or abort an active transfer. Work already committed by the server may still appear after refreshing.
 
 A SHA-256 checksum is a fingerprint of the original bytes. The unique MongoDB index on (eventId, checksum) rejects concurrent duplicates with 409. A renamed copy is still a duplicate. Different bytes with the same filename can coexist. A failed transfer can be resubmitted. If an original is saved but processing fails, use **Retry processing** in the gallery.
 
 ## Limits and tests
 
-In backend/.env the defaults are MAX_UPLOAD_SIZE_MB=25, MAX_UPLOAD_BATCH=100, MAX_UPLOAD_CONCURRENCY=3 and EVENT_QUOTA_MB=5120. Size settings use 1,048,576 bytes per unit. The quota includes original reservations. Derivative storage is reported separately. The browser limits each selection. Each server request accepts one photo. Run the benchmarks with Docker available from the project root.
+In backend/.env the defaults are MAX_UPLOAD_SIZE_MB=25, MAX_UPLOAD_BATCH=100, MAX_UPLOAD_CONCURRENCY=2 and EVENT_QUOTA_MB=5120. Size settings use 1,048,576 bytes per unit. The quota includes original reservations. Derivative storage is reported separately. The browser limits each selection. Each server request accepts one photo. Use 5–10 synthetic files on the laptop. Reserve the following optional benchmark for the second device with Docker available.
 
 ```powershell
 $env:PHOTO_BENCH = "1"

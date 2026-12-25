@@ -2,6 +2,8 @@
 
 ## Standing workflow
 
+- Apply [resource management](docs/resource-management.md) and the [two-device plan](docs/distributed-architecture.md) to every subsequent milestone. Inspect memory before changes and during builds. Run heavy checks sequentially. Keep one worker, one active photo job, two uploads, Redis at 256 MiB and routine synthetic batches of 5–10. Keep inference off. Reserve large benchmarks, model downloads and inference for the second device after approval. Keep the laptop usable offline with the isolated mock.
+
 - Work on one requested part at a time. Stop at its acceptance criteria in docs/CODEX.md and wait for explicit instructions before starting the next part. Roadmap entries are plans only.
 - Before editing, read the root [agent.md](agent.md) and each applicable folder's agent.md. Create an agent.md in every new project folder. Exclude Git internals, installed dependencies, caches and generated output.
 - At every checkpoint, update the root agent.md with the part, changes, checks and remaining work. Update the agent.md of each affected folder in the same commit, including changes to its responsibilities, interfaces or checks.

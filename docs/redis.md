@@ -9,7 +9,7 @@ The [Compose definition](../docker-compose.yml) pins Redis 8.12.2 Alpine by dige
 | REDIS_HOST / REDIS_PORT / REDIS_DB | redis / 6379 / 0 | Compose service, internal port and logical database |
 | REDIS_PASSWORD | Generated locally | Authenticated commands including the health check |
 | PHOTO_QUEUE_NAME | eventlens-photos | Shared queue name |
-| WORKER_CONCURRENCY / GLOBAL_CONCURRENCY | 2 / 4 | Per process and across the queue |
+| WORKER_CONCURRENCY / GLOBAL_CONCURRENCY | 1 / 1 | Laptop profile per process and across the queue |
 | MAX_JOB_ATTEMPTS / JOB_BACKOFF_DELAY_MS | 4 / 2000 | Total tries and first retry delay |
 | MAX_PENDING_PHOTOS | 500 | Unfinished photo admission limit |
 | QUEUE_RETENTION_HOURS | 24 | Age target for finished jobs |

@@ -1,5 +1,7 @@
 # Development guide
 
+Follow the [laptop profile](resource-management.md). Build changed images sequentially with docker compose build backend followed by docker compose build worker before startup.
+
 Use Node.js 24, npm and Docker Compose v2 with a running Docker engine. The commands below use PowerShell from the project root unless specified otherwise. Use fictional event details only.
 
 ## Standard setup
@@ -12,7 +14,9 @@ npm --prefix frontend ci
 npm --prefix backend ci
 npm --prefix backend run setup
 docker compose config --quiet
-docker compose up -d --build --wait
+docker compose build backend
+docker compose build worker
+docker compose up -d --scale worker=1 --wait
 docker compose ps
 npm --prefix frontend run dev
 ```
@@ -62,7 +66,7 @@ docker compose up -d --wait
 npm --prefix frontend run dev
 ```
 
-To restart already running containers, use `docker compose restart`. When the backend code or settings change, use `docker compose up -d --build --wait` to refresh the image and configuration. Avoid volume deletion commands.
+To restart already running containers, use `docker compose restart`. After code changes, rebuild both images sequentially as above. To apply images or settings, use `docker compose up -d --scale worker=1 --wait`. Avoid volume deletion commands.
 
 ## Run Express on the host instead
 
@@ -79,7 +83,7 @@ In a separate terminal run `npm --prefix frontend run dev`. To test the producti
 
 ```powershell
 docker compose -f docker-compose.yml -f docker-compose.local.yml stop mongo
-docker compose up -d --build --wait
+docker compose up -d --scale worker=1 --wait
 ```
 
 ## Change addresses
@@ -92,7 +96,7 @@ If only the database indicator fails, check `docker compose ps` and the backend 
 
 ## Guest links
 
-The default PUBLIC_APP_URL follows FRONTEND_URL. For local development keep both at http://127.0.0.1:3000. After changing a backend env setting, run `docker compose up -d --build --wait` and generate a new PNG. Use [the QR exercise](qr-generation.md) to verify revocation. Do not paste actual guest URLs into bug reports.
+The default PUBLIC_APP_URL follows FRONTEND_URL. For local development keep both at http://127.0.0.1:3000. After changing a backend env setting, run `docker compose up -d --scale worker=1 --wait` and generate a new PNG. Use [the QR exercise](qr-generation.md) to verify revocation. Do not paste actual guest URLs into bug reports.
 
 ## Part 5 · Private photos
 
@@ -100,4 +104,4 @@ Use the standard Compose setup for the gallery. Host-only Express cannot resolve
 
 ## Part 7 · Optional local fixture
 
-After setup run npm --prefix backend run demo:enable and recreate services with docker compose up -d --build --wait. Use the authenticated Create demo event button. See the [guest runbook](guest-portal.md).
+After setup run npm --prefix backend run demo:enable and recreate services with docker compose up -d --scale worker=1 --wait. Use the authenticated Create demo event button. See the [guest runbook](guest-portal.md).

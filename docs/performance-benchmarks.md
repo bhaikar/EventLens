@@ -1,5 +1,7 @@
 # Part 6 local performance
 
+Historical settings only. Reserve this workload for the second machine. Follow the [laptop profile](resource-management.md) for routine checks.
+
 ## How to reproduce
 
 With Node 24, dependencies and Docker available, run the following in PowerShell at the repository root.

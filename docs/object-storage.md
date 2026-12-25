@@ -23,7 +23,9 @@ npm --prefix backend ci
 npm --prefix frontend ci
 npm --prefix backend run setup
 docker compose config --quiet
-docker compose up -d --build --wait
+docker compose build backend
+docker compose build worker
+docker compose up -d --scale worker=1 --wait
 docker compose ps
 npm --prefix frontend run dev
 ```

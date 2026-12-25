@@ -10,7 +10,7 @@ A deterministic ID prevents most duplicate enqueues while the job exists. BullMQ
 
 ## Capacity and retries
 
-Backpressure limits incoming work when processing falls behind. The browser sends up to three simultaneous files. A single API bounds upload slots, rate-limits writes per organiser and counts unfinished records. The default owner cap is half the backlog rounded up, leaving room for others. A full backlog returns 429. This gives admission limits and FIFO scheduling, without guaranteed equal execution time. [Global concurrency](https://docs.bullmq.io/guide/queues/global-concurrency) limits aggregate work even as more workers start.
+Backpressure limits incoming work when processing falls behind. The browser sends up to two simultaneous files. A single API bounds upload slots, rate-limits writes per organiser and counts unfinished records. The default owner cap is half the backlog rounded up, leaving room for others. A full backlog returns 429. This gives admission limits and FIFO scheduling, without guaranteed equal execution time. [Global concurrency](https://docs.bullmq.io/guide/queues/global-concurrency) limits aggregate work even as more workers start.
 
 [Exponential backoff](https://docs.bullmq.io/guide/retrying-failing-jobs) doubles the delay after each temporary failure. With four total attempts, delays are roughly 2, 4 and 8 seconds. A permanently invalid job or corrupt original stops early. Each finished set retains up to 1,000 entries with a default 24-hour age limit. BullMQ prunes lazily when more jobs finish. MongoDB retains the gallery state independently.
 

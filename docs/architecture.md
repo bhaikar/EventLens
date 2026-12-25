@@ -79,3 +79,7 @@ The [processing diagram and sequence](asynchronous-processing.md) trace each acc
 ## Part 7 · Guest portal
 
 See the [guest architecture](guest-portal.md), [embedded relationships](guest-sessions.md) and [discovery sequence](photo-discovery.md). The local provider renders fixed images. It does not use the organiser photo collection or bucket.
+
+## Two-device development
+
+See [resource management](resource-management.md) for the laptop configuration and [distributed architecture](distributed-architecture.md) for the future private service boundary. All current routes and mock results work without a second computer.

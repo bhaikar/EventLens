@@ -78,3 +78,7 @@ Update this file at every checkpoint. Record what changed, what passed, what rem
 - Use [guest setup](docs/guest-portal.md) for a fictional festival. Keep the production gate closed. Mock assignments never include uploaded originals or private photos.
 - Verified both production builds, 7 frontend and 7 backend tests, 47 integration tests plus the optional 368-image regression benchmark, five healthy services, access revocation and Chromium at 1440, 390 and 360 pixels. See [the report](docs/part-7-report.md).
 - Physical devices, external providers and production deployment remain untested. Stop before Part 8. No AI, camera or biometrics were added.
+
+## Part 7 · Two-device development checkpoint
+
+Updated the ignored laptop settings and setup example to one photo worker slot, one queue-wide slot and two uploads. Added resource and distributed architecture guides for future milestones. Node 24 validated settings and 14 unit tests passed sequentially. Compose configuration passed. Docker was stopped under memory pressure, so live limits, service health and integration flows were not rechecked. No application code or data changes. Stop before Part 8.

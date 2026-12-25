@@ -35,3 +35,7 @@ Review [Part 6 verification](part-6-report.md) alongside the benchmark when repo
 Maintain [portal setup](guest-portal.md), [sessions](guest-sessions.md), [consent](consent-management.md), [mock discovery](photo-discovery.md), [authorisation](guest-authorisation.md) and [retention](privacy-and-retention.md). Distinguish the fictional demo from future purposes.
 
 Keep the [Part 7 report](part-7-report.md) consistent with the guest test results.
+
+## Part 7 · Development resources
+
+Maintain [resource management](resource-management.md) and [distributed architecture](distributed-architecture.md) across milestones. Keep historical measurements labelled and proposed remote settings distinct from implemented configuration.
