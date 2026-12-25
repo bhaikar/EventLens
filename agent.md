@@ -86,3 +86,7 @@ Updated the ignored laptop settings and setup example to one photo worker slot, 
 ## Part 7 · Account handover
 
 Added [restart instructions and a copy-ready prompt](HANDOVER.md) plus a [technical map](docs/technical-handover.md). Documentation-only checkpoint with local link and diff checks. Live service checks remain outstanding after tuning. Await explicit Part 8 instructions.
+
+## Part 7 · Windows run guide
+
+Added [run.md](run.md) for daily startup, sequential setup, the guest demo and safe shutdown. Verified Node 24 selection, npm script lookup and Compose configuration. No live startup or application changes in this documentation checkpoint. Part 8 remains pending.
