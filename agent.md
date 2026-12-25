@@ -82,3 +82,7 @@ Update this file at every checkpoint. Record what changed, what passed, what rem
 ## Part 7 · Two-device development checkpoint
 
 Updated the ignored laptop settings and setup example to one photo worker slot, one queue-wide slot and two uploads. Added resource and distributed architecture guides for future milestones. Node 24 validated settings and 14 unit tests passed sequentially. Compose configuration passed. Docker was stopped under memory pressure, so live limits, service health and integration flows were not rechecked. No application code or data changes. Stop before Part 8.
+
+## Part 7 · Account handover
+
+Added [restart instructions and a copy-ready prompt](HANDOVER.md) plus a [technical map](docs/technical-handover.md). Documentation-only checkpoint with local link and diff checks. Live service checks remain outstanding after tuning. Await explicit Part 8 instructions.

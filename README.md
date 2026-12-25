@@ -1,5 +1,7 @@
 # EventLens AI · Part 7
 
+Continuing from another account? Start with the [project handover](HANDOVER.md).
+
 Organisers can register, sign in and update their profile. The signed-in dashboard saves each organiser's events in MongoDB. Owners can publish events and share revocable QR invitations. Manage private photos from an owned event. MongoDB holds metadata while a private SeaweedFS bucket holds originals and WebP derivatives. The original event editor remains a separate browser demo. Use fictional details.
 
 ## Development machines

@@ -36,6 +36,8 @@ Maintain [portal setup](guest-portal.md), [sessions](guest-sessions.md), [consen
 
 Keep the [Part 7 report](part-7-report.md) consistent with the guest test results.
 
+Keep the [technical handover](technical-handover.md) and [account handover](../HANDOVER.md) aligned with verified checkpoints, device constraints and the current stopping point. Exclude secrets and machine-specific credentials.
+
 ## Part 7 · Development resources
 
 Maintain [resource management](resource-management.md) and [distributed architecture](distributed-architecture.md) across milestones. Keep historical measurements labelled and proposed remote settings distinct from implemented configuration.
