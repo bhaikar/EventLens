@@ -1,5 +1,7 @@
 # Run EventLens AI locally on Windows
 
+[Optional Python service](docs/python-service.md) for Part 8.1. Normal startup remains unchanged.
+
 Use PowerShell in the project root. Docker Desktop runs the API, MongoDB, SeaweedFS, Redis and one worker. Next.js runs in your terminal. Part 7 works without a second computer or an AI model.
 
 ## Daily startup on this laptop

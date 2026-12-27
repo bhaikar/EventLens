@@ -21,3 +21,7 @@ server.ts starts nonblocking dispatch, periodic reconciliation and cleanup. Pres
 ## Part 7 · Guest portal
 
 Mount guest routes independently of organiser sessions. Reconcile both queues and close both producers on shutdown.
+
+## Part 8.1
+
+Only services/ai.service.ts reads the optional client settings on explicit construction. No Python dependency in Express startup.

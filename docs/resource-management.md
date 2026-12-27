@@ -61,3 +61,7 @@ Preserve mongo_data, photo_data and queue_data. Never remove volumes to reclaim 
 Run relevant lightweight tests first. For code changes run the frontend check, then the backend check, then required integration checks. Monitor memory between and during commands. Keep PHOTO_BENCH unset. The full integration suite uses disposable containers and includes an explicit two-worker reliability case. Reserve that case for a capable machine when necessary and report anything skipped. Avoid overlapping builds, benchmarks, extra replicas, large downloads and GPU work. The [previous measurements](performance-benchmarks.md) describe an earlier configuration.
 
 **Exercise** Select five synthetic gradients in a private organiser gallery. Inspect the list response for limits.concurrency equal to 2. Observe at most two uploads at once and one active photo job. Separately try the six-image Mira fixture in the [guest portal](guest-portal.md) with the second device disconnected.
+
+## Part 8.1
+
+Use the [optional Python service](python-service.md) only for contract exercises. One process, no GPU, 0.5 CPU and 192 MiB maximum in Compose. Check free RAM first and stop it afterward.

@@ -39,8 +39,12 @@ Use [Redis](redis.md), [BullMQ](bullmq.md) and independent [workers](background-
 
 Use the [guest guide](guest-portal.md). Verify independent sessions, explicit permission, decline, withdrawal, data deletion, event-scoped aggregate counts, revocation while viewing media, mock allowlists, queue recovery and protection of real photo routes. Run both package checks, isolated integration suites, Compose checks and browser workflows at 1440, 390 and 360 pixels. Keep production discovery off.
 
-**Stop here.** Wait for explicit instructions before Part 8. No biometric processing, camera access, AI evaluation or original guest downloads in this part.
+No biometric processing, camera access, AI evaluation or original guest downloads in this part.
+
+## Part 8.1 - Python foundation
+
+Verify the [synthetic contract](ai-service-contract.md), [typed Node client](fastapi-foundation.md), private optional Compose profile and [host tests](python-service.md). Keep Part 7 usable with Python offline. Stop before Part 8.2.
 
 ## Deferred
 
-Future work may involve Python with FastAPI, MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana, and GitHub Actions. These are planning notes only.
+Future work may involve MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana, and GitHub Actions. These are planning notes only.

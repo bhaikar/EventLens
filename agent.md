@@ -90,3 +90,7 @@ Added [restart instructions and a copy-ready prompt](HANDOVER.md) plus a [techni
 ## Part 7 · Windows run guide
 
 Added [run.md](run.md) for daily startup, sequential setup, the guest demo and safe shutdown. Verified Node 24 selection, npm script lookup and Compose configuration. No live startup or application changes in this documentation checkpoint. Part 8 remains pending.
+
+## Part 8.1
+
+Optional FastAPI validator and isolated Node client added. Python 16, backend 10 and frontend 7 tests passed, both builds passed, live loopback and offline checks passed. Compose validated with and without ai. Docker runtime and database integration pending because Docker Desktop was offline. Stop before Part 8.2.

@@ -49,3 +49,7 @@ For code changes, run `npm --prefix frontend run check`, then `npm --prefix back
 - Verify live laptop limits when there is adequate memory. Physical phones, production loads and external providers remain unverified.
 - [Two-device design](distributed-architecture.md) describes future server-only settings. The second machine's specifications are unknown. No FastAPI service, inference engine, camera or remote model integration exists. The laptop works with the isolated mock alone.
 - Part 8 is only a proposed evaluation of model licensing, Python service boundaries, controlled experiments and privacy. Await explicit scope. Guest originals and ZIP downloads remain deferred. Do not start another milestone during handover.
+
+## Part 8.1
+
+See [the new foundation](fastapi-foundation.md) and [run guide](python-service.md). The Part 7 baseline above remains independent. Stop before Part 8.2.

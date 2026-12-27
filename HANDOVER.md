@@ -1,13 +1,13 @@
 # EventLens AI · Start here
 
-**Parts 1–7 are complete. Part 8 has not started.** Changing accounts is a handover only. Wait for the owner's explicit next task before starting a milestone. This file is a snapshot. Check newer commits and instructions before acting.
+**Current checkpoint is Part 8.1 on part-8-1-fastapi.** [Optional Python service](docs/python-service.md) for Part 8.1. Normal startup remains unchanged. Stop before Part 8.2. The remaining snapshot documents the Part 7 baseline. Changing accounts is a handover only. Wait for the owner's explicit next task before starting a milestone. This file is a snapshot. Check newer commits and instructions before acting.
 
 ## Copy into the new Codex account
 
 ```text
 Continue EventLens AI in the existing workspace D:\PROJECT\WED\event photo discovery.
 Repository https://github.com/bhaikar/EventLens.git
-Handover branch part-7-guest-portal
+Handover branch part-8-1-fastapi
 
 Read HANDOVER.md, AGENTS.md, agent.md, README.md, docs/CODEX.md,
 docs/resource-management.md and docs/distributed-architecture.md.
@@ -15,7 +15,7 @@ Follow the project reading list and applicable folder agent.md files before edit
 Inspect Git status, branch, recent history and available RAM. Preserve local work,
 ignored credentials and all Docker volumes. Do not print secrets. Summarise
 the current state and anything unverified. Wait for my next milestone request.
-Do not start Part 8, run heavy checks or start services just for this handover.
+Do not start Part 8.2, run heavy checks or start services just for this handover.
 ```
 
 ## Recover the correct checkout

@@ -17,3 +17,7 @@ Reserve originals in MongoDB before dispatch. Keep cleanup exclusive with retrie
 ## Part 7 · Guest portal
 
 Share signed invitation validation between public metadata and guest admission. Compare cookie digests and current event nonce versions on protected reads. Never log either token.
+
+## Part 8.1
+
+ai.service.ts restricts destinations, credentials and fixture shapes. Keep timeouts and safe results covered by tests/ai.test.mjs.

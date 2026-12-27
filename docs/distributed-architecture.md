@@ -1,12 +1,12 @@
 # Two-device architecture
 
-Part 7 is self-contained. The second machine's specifications are unknown. Verify its RAM, CPU, GPU, VRAM, drivers, storage and private connectivity before choosing any acceleration or model. This document reserves a future interface only.
+Part 7 is self-contained. The second machine's specifications are unknown. Verify its RAM, CPU, GPU, VRAM, drivers, storage and private connectivity before choosing any acceleration or model. Part 8.1 runs a local mock contract only.
 
 | Current Windows laptop | Second device after explicit approval |
 | --- | --- |
 | Next.js, Express, MongoDB, private SeaweedFS, Redis and one Node worker | Independent compute service for approved inference and image workloads |
 | Organiser and guest experiences, consent, private galleries, synthetic fixtures | Detection, embeddings and similarity experiments with approved inputs |
-| API contracts, future FastAPI foundation, mock integration, downloads and deployment configuration as milestones allow | Supported GPU acceleration, large-scale processing and heavy benchmarks |
+| API contracts, optional FastAPI foundation, mock integration, downloads and deployment configuration as milestones allow | Supported GPU acceleration, large-scale processing and heavy benchmarks |
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ Mira accepts the demo notice. Express records a request in MongoDB and queues it
 
 ## Proposed server-only settings
 
-These names are reserved. Part 7 does not read them or start a Python service. Adding them to an environment file today cannot activate inference.
+The [Part 8.1 contract](ai-service-contract.md) defines the active local settings. The table below describes a possible later remote deployment only.
 
 | Future variable | Proposed meaning |
 | --- | --- |

@@ -25,3 +25,7 @@ Run setup then demo:enable only for a local synthetic guest fixture. The API and
 ## Part 7 · Laptop settings
 
 Follow [resource management](../docs/resource-management.md). Keep the setup template conservative, preserve existing environment values on upgrade and never share credentials. Limit local checks to one at a time. Keep mock discovery independent of any second machine.
+
+## Part 8.1
+
+The AI client is opt-in only. Keep it outside startup and the Part 7 workflow. Run npm run check.

@@ -21,3 +21,7 @@ Use disposable Redis alongside disposable storage and MongoDB. Never kill a deve
 ## Part 7 · Guest portal
 
 Run guest.integration.mjs with disposable Redis and MongoDB. Cover withdrawal during active work, stale invitations, separate visitors and synthetic allowlists. Check guest cookies against real private media routes in the photo suite.
+
+## Part 8.1
+
+ai.test.mjs tests the optional client with isolated fetch mocks. Run npm test in backend. Live verification is documented in docs/python-service.md.

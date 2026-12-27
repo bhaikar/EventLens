@@ -1,4 +1,6 @@
-# EventLens AI · Part 7
+# EventLens AI · Part 8.1
+
+[Optional Python service](docs/python-service.md) for Part 8.1. Normal startup remains unchanged.
 
 [Run EventLens on Windows](run.md) for daily startup, first-time setup and troubleshooting.
 

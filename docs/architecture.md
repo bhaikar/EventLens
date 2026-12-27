@@ -83,3 +83,7 @@ See the [guest architecture](guest-portal.md), [embedded relationships](guest-se
 ## Two-device development
 
 See [resource management](resource-management.md) for the laptop configuration and [distributed architecture](distributed-architecture.md) for the future private service boundary. All current routes and mock results work without a second computer.
+
+## Part 8.1
+
+The [optional validator](fastapi-foundation.md) uses a separate internal bridge shared with the backend. No guest or worker calls it.

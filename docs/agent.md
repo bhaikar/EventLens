@@ -41,3 +41,7 @@ Keep the [technical handover](technical-handover.md) and [account handover](../H
 ## Part 7 · Development resources
 
 Maintain [resource management](resource-management.md) and [distributed architecture](distributed-architecture.md) across milestones. Keep historical measurements labelled and proposed remote settings distinct from implemented configuration.
+
+## Part 8.1
+
+Keep python-service.md, fastapi-foundation.md and ai-service-contract.md aligned with client settings and the optional ai profile. Verify links and commands.
