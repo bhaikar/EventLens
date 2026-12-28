@@ -1,6 +1,6 @@
 # Part 8.1 internal HTTP contract
 
-Responses use JSON and no-store. Probes need no authentication on the private network.
+See also [Part 8.2 simulation](service-communication.md) for the new protected POST endpoint. Responses use JSON and no-store. Probes need no authentication on the private network.
 
 | Request | Success | Failure |
 | --- | --- | --- |
@@ -23,9 +23,9 @@ Errors contain only a code such as `{"error":"invalid_fixture"}`. Expect 401 una
 
 | Variable | Allowed values |
 | --- | --- |
-| AI_SERVICE_URL | Node only. Default http://127.0.0.1:8000 or http://ai-service:8000 inside Compose |
+| AI_SERVICE_URL | Node only. Default http://127.0.0.1:8000, alternate http://127.0.0.1:18082 or http://ai-service:8000 inside Compose |
 | AI_SERVICE_AUTH_TOKEN | 32 random bytes encoded as 64 hex characters. Required for readiness and protected calls. Rotate both processes together. |
-| AI_PROVIDER | mock only |
+| AI_PROVIDER | Python accepts mock or fastapi_mock. Node selection uses local_mock by default or fastapi_mock |
 | AI_INFERENCE_ENABLED | false only |
 | AI_REQUEST_TIMEOUT_MS | 100–10000, default 2000 |
 | AI_MAX_REQUEST_BYTES | Python only, 128–4096, default 1024 including whitespace |

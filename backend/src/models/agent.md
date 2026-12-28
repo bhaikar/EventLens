@@ -17,3 +17,7 @@ Photo tracks processing generations, claims, timings and dispatch. Preserve exis
 ## Part 7 · Guest portal
 
 GuestSession embeds the consent decision, latest request and bounded synthetic matches for atomic withdrawal and shared TTL. Only authenticated demo creation may set Event.syntheticDemo.
+
+## Part 8.2
+
+GuestSession discovery embeds the pinned provider and claim count. Preserve older mock records as local and retain consent filters.

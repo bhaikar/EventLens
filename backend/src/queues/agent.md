@@ -5,3 +5,7 @@ Keep payloads strictly limited to photo ID, event ID and generation. Validate ID
 ## Part 7 · Guest portal
 
 Discovery uses a separate BullMQ queue with opaque request keys. Reconcile unfinished work from unexpired consenting guest sessions. Remove terminal jobs and never queue profiles or images.
+
+## Part 8.2
+
+Use the shared three-attempt limit with opaque keys and reconciliation. Preserve the existing queue payload.

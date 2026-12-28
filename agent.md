@@ -94,3 +94,7 @@ Added [run.md](run.md) for daily startup, sequential setup, the guest demo and s
 ## Part 8.1
 
 Optional FastAPI validator and isolated Node client added. Python 16, backend 10 and frontend 7 tests passed, both builds passed, live loopback and offline checks passed. Compose validated with and without ai. Docker runtime and database integration pending because Docker Desktop was offline. Stop before Part 8.2.
+
+## Part 8.2
+
+Optional worker FastAPI mock, synthetic v1 contract, correlated client, guarded attempts, guest retry and cancellation messages. Frontend 7, backend 22 and Python 28 tests passed and both builds passed. Native Node to Uvicorn verified all profiles and offline failure. Compose validated both modes. Docker runtime, database integrations and browser checks pending. Stop here.

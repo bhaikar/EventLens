@@ -1,3 +1,4 @@
+import { providerName } from "../providers/simulation.ts";
 import { randomUUID } from "node:crypto";
 import type { RequestHandler, Response } from "express";
 import { z } from "zod";
@@ -93,7 +94,7 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     const updated = await GuestSession.findOneAndUpdate({
       ...scope(guest), ...permitted(), "consent._id": guest.consent._id,
       $or: [{ discovery: null }, { "discovery.status": { $in: ["Failed", "Cancelled"] } }],
-    }, { $set: { discovery: { key, persona: name, expiresAt: guest.consent.expiresAt } } }, { returnDocument: "after" });
+    }, { $set: { discovery: { key, persona: name, provider: providerName(), expiresAt: guest.consent.expiresAt } } }, { returnDocument: "after" });
     if (!updated) throw new HttpError(409, "A request already exists. Refresh to view it.");
     void jobs.dispatch(key);
     ok(res.status(202), safeSession(updated, true));
@@ -120,7 +121,7 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
   const gallery: RequestHandler = async (req, res) => {
     const { guest } = res.locals;
     const d = guest.discovery;
-    if (!jobs || !d || d.provider !== "mock" || d.status !== "Completed" || +d.expiresAt <= Date.now()) throw missing();
+    if (!jobs || !d || !["mock", "local_mock", "fastapi_mock"].includes(d.provider) || d.status !== "Completed" || +d.expiresAt <= Date.now()) throw missing();
     const items = jobs.provider.matches(d);
     const id = typeof req.params.matchId === "string" ? req.params.matchId : undefined;
     if (!id) return ok(res, { items });

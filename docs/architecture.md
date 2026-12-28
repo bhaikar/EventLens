@@ -86,4 +86,4 @@ See [resource management](resource-management.md) for the laptop configuration a
 
 ## Part 8.1
 
-The [optional validator](fastapi-foundation.md) uses a separate internal bridge shared with the backend. No guest or worker calls it.
+The [optional validator](fastapi-foundation.md) uses a separate internal bridge shared with the backend. Part 8.2 adds a [worker-only simulation call](mock-discovery-workflow.md) on that bridge. The browser never calls Python.

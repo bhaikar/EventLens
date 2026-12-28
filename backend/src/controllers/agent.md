@@ -17,3 +17,7 @@ Return 202 for accepted uploads and retries. Validate up to 100 status IDs. Neve
 ## Part 7 · Guest portal
 
 portal.controller.ts accepts invitation tokens only for guest entry and checks. Guard state transitions with current consent and session predicates. Guest analytics return event-scoped counts only.
+
+## Part 8.2
+
+Pin the provider on creation. Only allow known synthetic providers in the authorised gallery. Test cancellation and isolation.

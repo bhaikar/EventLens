@@ -5,3 +5,7 @@ Public invitations require no login. Keep guest paths out of request logs, index
 ## Part 7 · Guest portal
 
 Only approved invitation metadata is public. Require a valid event-scoped session and current participation for simulated results.
+
+## Part 8.2
+
+Preserve the event-scoped invitation boundary and retry after failure.

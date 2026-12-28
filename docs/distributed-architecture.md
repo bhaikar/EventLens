@@ -1,6 +1,6 @@
 # Two-device architecture
 
-Part 7 is self-contained. The second machine's specifications are unknown. Verify its RAM, CPU, GPU, VRAM, drivers, storage and private connectivity before choosing any acceleration or model. Part 8.1 runs a local mock contract only.
+Part 7 is self-contained. The second machine's specifications are unknown. Verify its RAM, CPU, GPU, VRAM, drivers, storage and private connectivity before choosing any acceleration or model. Part 8.2 can run [synthetic discovery](ai-provider-integration.md) on the same laptop through local code or the private FastAPI bridge.
 
 | Current Windows laptop | Second device after explicit approval |
 | --- | --- |

@@ -29,3 +29,7 @@ Follow [resource management](../docs/resource-management.md). Keep the setup tem
 ## Part 8.1
 
 The AI client is opt-in only. Keep it outside startup and the Part 7 workflow. Run npm run check.
+
+## Part 8.2
+
+Keep local_mock as default. Select fastapi_mock explicitly on API and worker. Run check and tests/python.smoke.mjs using the provider guide.

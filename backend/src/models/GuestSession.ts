@@ -21,7 +21,8 @@ const photoMatch = new Schema({
 const discoveryRequest = new Schema({
   key: { type: String, required: true },
   persona: { type: String, enum: ["Mira", "Leo", "Noor"], required: true },
-  provider: { type: String, default: "mock" },
+  provider: { type: String, default: "local_mock" },
+  attempts: { type: Number, default: 0 },
   status: { type: String, enum: ["Pending", "Queued", "Processing", "Completed", "Failed", "Cancelled"], default: "Pending" },
   startedAt: Date, completedAt: Date, errorReason: String,
   expiresAt: { type: Date, required: true },

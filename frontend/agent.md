@@ -29,3 +29,7 @@ Uploading and processing are separate. Verify the owner gallery on a phone and d
 ## Part 7 · Guest portal
 
 Use the local demo event button only when enabled by the API. Check public and organiser experiences with independent browser contexts. Run check and verify 1440, 390 and 360 pixel layouts.
+
+## Part 8.2
+
+Keep one simulated guest interface for both providers. Verify retry, cancellation and refresh.

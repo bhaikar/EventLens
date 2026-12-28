@@ -52,4 +52,4 @@ For code changes, run `npm --prefix frontend run check`, then `npm --prefix back
 
 ## Part 8.1
 
-See [the new foundation](fastapi-foundation.md) and [run guide](python-service.md). The Part 7 baseline above remains independent. Stop before Part 8.2.
+See [the new foundation](fastapi-foundation.md) and [run guide](python-service.md). The Part 7 baseline above remains independent. Part 8.2 adds [optional mock integration](ai-provider-integration.md). Stop pending a new brief.

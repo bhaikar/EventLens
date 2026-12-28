@@ -25,3 +25,7 @@ Run guest.integration.mjs with disposable Redis and MongoDB. Cover withdrawal du
 ## Part 8.1
 
 ai.test.mjs tests the optional client with isolated fetch mocks. Run npm test in backend. Live verification is documented in docs/python-service.md.
+
+## Part 8.2
+
+Use providers.test.mjs and discovery.test.mjs for contracts and worker state. Run python.smoke.mjs with native FastAPI, then --offline. Docker integration remains separate.

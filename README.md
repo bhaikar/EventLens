@@ -1,6 +1,6 @@
-# EventLens AI · Part 8.1
+# EventLens AI · Part 8.2
 
-[Optional Python service](docs/python-service.md) for Part 8.1. Normal startup remains unchanged.
+[Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default.
 
 [Run EventLens on Windows](run.md) for daily startup, first-time setup and troubleshooting.
 

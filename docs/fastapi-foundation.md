@@ -13,7 +13,7 @@ flowchart LR
   E --> W[Existing Node mock worker]
 ```
 
-An Express service can import `createAiClient` from `backend/src/services/ai.service.ts` and await `client.health()` or `client.validate(input)`. No public proxy or startup hook calls it. The worker still checks event and consent scope independently. Python has no database credentials, photo routes or gallery permissions.
+An Express service can import `createAiClient` from `backend/src/services/ai.service.ts` and await `client.health()` or `client.validate(input)`. In [Part 8.2](mock-discovery-workflow.md) the worker can explicitly select FastAPI for synthetic simulation. The original validation route stays separate. Python has no database credentials, photo routes or gallery permissions.
 
 For example, `demo-fixture-1` passes the allowlist. The mock echoes the identifiers with a validation status. Node checks the response with Zod. The token authenticates the caller service only. It cannot grant guest access. The client's AbortSignal limits connection and response time. Python also bounds body reading and provider execution. No automatic retries occur.
 

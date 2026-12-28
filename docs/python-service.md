@@ -1,6 +1,6 @@
 # Run the optional Python service on Windows
 
-The normal [EventLens startup](../run.md) needs no Python. Use this for the separate Part 8.1 exercise. Start in the repository root in PowerShell with Python 3.12 and Node 24. The virtual environment keeps packages separate from other Python projects.
+The normal [EventLens startup](../run.md) needs no Python. See [Part 8.2 provider switching](ai-provider-integration.md) for worker integration. If port 8000 is occupied, use 18082 consistently in host startup, URLs and probes. Start in the repository root in PowerShell with Python 3.12 and Node 24. The virtual environment keeps packages separate from other Python projects.
 
 ## First setup
 

@@ -31,3 +31,7 @@ Only the private gallery polls photo state. Keep the root demo and guest metadat
 ## Part 7 · Guest portal
 
 Guest data belongs in the temporary guest session. Keep the demonstration separate from account cookie storage and the original local browser demo.
+
+## Part 8.2
+
+No service secrets or direct Python requests. Use existing guest endpoints for simulated status and retry.

@@ -3,10 +3,11 @@ import { connection, log, type QueueConfig } from "../config/redis.ts";
 import { GuestSession, permitted } from "../models/GuestSession.ts";
 import { MockDiscoveryProvider, type PhotoDiscoveryProvider } from "../providers/MockDiscoveryProvider.ts";
 
+export const discoveryAttempts = 3;
 export const discoveryName = (c: QueueConfig) => c.PHOTO_QUEUE_NAME + "-discovery";
 export function discoveryQueue(config: QueueConfig, provider: PhotoDiscoveryProvider = new MockDiscoveryProvider()) {
   const queue = new Queue(discoveryName(config), { connection: connection(config),
-    defaultJobOptions: { attempts: 3, backoff: { type: "exponential", delay: 1000 },
+    defaultJobOptions: { attempts: discoveryAttempts, backoff: { type: "exponential", delay: 1000 },
       removeOnComplete: true, removeOnFail: true, stackTraceLimit: 0 } });
   queue.on("error", () => log("discovery_queue_unavailable"));
   async function dispatch(key: string) {

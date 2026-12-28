@@ -64,4 +64,4 @@ Run relevant lightweight tests first. For code changes run the frontend check, t
 
 ## Part 8.1
 
-Use the [optional Python service](python-service.md) only for contract exercises. One process, no GPU, 0.5 CPU and 192 MiB maximum in Compose. Check free RAM first and stop it afterward.
+Use the [optional Python service](python-service.md) only for contract exercises and opt-in mock discovery. One process, no GPU, 0.5 CPU and 192 MiB maximum in Compose. Check free RAM first and stop it afterward.

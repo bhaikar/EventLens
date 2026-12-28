@@ -1,6 +1,6 @@
 # Run EventLens AI locally on Windows
 
-[Optional Python service](docs/python-service.md) for Part 8.1. Normal startup remains unchanged.
+[Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default.
 
 Use PowerShell in the project root. Docker Desktop runs the API, MongoDB, SeaweedFS, Redis and one worker. Next.js runs in your terminal. Part 7 works without a second computer or an AI model.
 

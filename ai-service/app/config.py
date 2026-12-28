@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, SecretStr, ValidationError, field_validat
 
 class Settings(BaseModel):
     token: SecretStr
-    provider: Literal["mock"] = "mock"
+    provider: Literal["mock", "fastapi_mock"] = "mock"
     inference: Literal["false"] = "false"
     timeout_ms: int = Field(default=2000, ge=100, le=10000)
     max_bytes: int = Field(default=1024, ge=128, le=4096)

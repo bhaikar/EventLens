@@ -25,3 +25,7 @@ Mount guest routes independently of organiser sessions. Reconcile both queues an
 ## Part 8.1
 
 Only services/ai.service.ts reads the optional client settings on explicit construction. No Python dependency in Express startup.
+
+## Part 8.2
+
+Keep the provider pinned to each request and authorise results in Node. Never pass guest state to the service.

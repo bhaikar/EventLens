@@ -45,3 +45,7 @@ Maintain [resource management](resource-management.md) and [distributed architec
 ## Part 8.1
 
 Keep python-service.md, fastapi-foundation.md and ai-service-contract.md aligned with client settings and the optional ai profile. Verify links and commands.
+
+## Part 8.2
+
+Maintain ai-provider-integration.md, mock-discovery-workflow.md, service-communication.md and ai-failure-handling.md together with the two implementations.

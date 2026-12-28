@@ -1,5 +1,7 @@
 # Simulated discovery
 
+See [Part 8.2 provider selection](ai-provider-integration.md).
+
 A provider is a component that implements a small contract. The rest of the application can ask for matches, inspect status, render an authorised image, cancel work or clear results without knowing how a provider decides what to return.
 
 [MockDiscoveryProvider](../backend/src/providers/MockDiscoveryProvider.ts) uses a lookup table. Mira receives six fixed balloon scenes, Leo receives three and Noor receives none. Match handles are new random UUIDs for each request. Each scene appears at most once in the predefined list. The synthetic [fixtures](../backend/src/providers/fixtures.ts) render locally through Sharp at 400 or 1200 pixels wide. Fixed SVG shapes and colours produce WebP illustrations. The provider does not import the private Photo model, a bucket client or any camera API. It cannot select ordinary uploads. No confidence score or similarity calculation exists.
@@ -32,7 +34,7 @@ sequenceDiagram
 
 The [queue](../backend/src/queues/discovery.queue.ts) uses the photo queue name with a separate -discovery suffix. Jobs carry only an opaque request key. MongoDB stores the obligation first. If dispatch fails, the API checks unfinished records on startup and every ten seconds. Redis jobs use the request key as their ID and are removed on completion or terminal failure. A completed, expired, cancelled or withdrawn request cannot be claimed. A duplicate delivery cannot append duplicate matches or count completion twice.
 
-The [consumer](../backend/src/workers/discovery.worker.ts) shares the existing worker process with the photo consumer and has its own queue and concurrency of two. Its lifetime and health are tied to that process. The queue retries infrastructure errors. A provider error records a safe Failed state and the guest can retry. Cancelled or Failed work can be replaced. A successful zero-result gallery is a completed request. Guests can end their session and start another to explore another persona.
+The [consumer](../backend/src/workers/discovery.worker.ts) shares the existing worker process with the photo consumer and has its own queue and concurrency of one. Its lifetime and health are tied to that process. The queue retries infrastructure errors. After [bounded retries](ai-failure-handling.md), a provider error records a safe Failed state and the guest can retry. Cancelled or Failed work can be replaced. A successful zero-result gallery is a completed request. Guests can end their session and start another to explore another persona.
 
 Pending, Queued and Processing trigger short checks. Very fast jobs can skip visible intermediate screens. The portal stops rapid checks at terminal status and continues access revalidation on visible pages. No random delay or invented percentage is used.
 

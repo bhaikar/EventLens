@@ -21,3 +21,7 @@ Share signed invitation validation between public metadata and guest admission. 
 ## Part 8.1
 
 ai.service.ts restricts destinations, credentials and fixture shapes. Keep timeouts and safe results covered by tests/ai.test.mjs.
+
+## Part 8.2
+
+ai.service.ts validates readiness and simulation responses, correlation and fixture lists. Test malformed responses, credentials and offline errors.

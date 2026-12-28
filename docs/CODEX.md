@@ -43,7 +43,11 @@ No biometric processing, camera access, AI evaluation or original guest download
 
 ## Part 8.1 - Python foundation
 
-Verify the [synthetic contract](ai-service-contract.md), [typed Node client](fastapi-foundation.md), private optional Compose profile and [host tests](python-service.md). Keep Part 7 usable with Python offline. Stop before Part 8.2.
+Verify the [synthetic contract](ai-service-contract.md), [typed Node client](fastapi-foundation.md), private optional Compose profile and [host tests](python-service.md). Keep Part 7 usable with Python offline. Only proceed to Part 8.2 when requested.
+
+## Part 8.2 - Mock integration
+
+Verify [both synthetic providers](ai-provider-integration.md), [consent and queue flow](mock-discovery-workflow.md), [correlation](service-communication.md) and [bounded retries](ai-failure-handling.md). Keep inference disabled and Python optional. Stop here pending a new brief.
 
 ## Deferred
 

@@ -1,11 +1,12 @@
 import asyncio
 import secrets
+from collections.abc import Awaitable, Callable
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from ..config import Settings
-from ..schemas.discovery import DiscoveryRequest, DiscoveryResponse
+from ..schemas.discovery import DiscoveryRequest, DiscoveryResponse, SimulationRequest, SimulationResponse
 from ..services.provider import DiscoveryProvider
 
 router = APIRouter()
@@ -13,6 +14,17 @@ router = APIRouter()
 
 @router.post("/api/v1/discovery/validate")
 async def validate(request: Request) -> DiscoveryResponse:
+    return await process(request, DiscoveryRequest, lambda provider, data: provider.validate(data))
+
+
+@router.post("/api/v1/discovery/simulate")
+async def simulate(request: Request) -> SimulationResponse:
+    return await process(request, SimulationRequest, lambda provider, data: provider.simulate(data))
+
+
+async def process[T: BaseModel, R: BaseModel](
+    request: Request, schema: type[T], run: Callable[[DiscoveryProvider, T], Awaitable[R]]
+) -> R:
     settings: Settings | None = request.app.state.settings
     provider: DiscoveryProvider | None = request.app.state.provider
     if settings is None or provider is None:
@@ -38,9 +50,9 @@ async def validate(request: Request) -> DiscoveryResponse:
                     raise HTTPException(413, "body_too_large")
                 body.extend(chunk)
             try:
-                data = DiscoveryRequest.model_validate_json(body)
+                data = schema.model_validate_json(body)
             except ValidationError:
                 raise HTTPException(422, "invalid_fixture") from None
-            return await provider.validate(data)
+            return await run(provider, data)
     except TimeoutError:
         raise HTTPException(504, "request_timeout") from None

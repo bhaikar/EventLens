@@ -24,6 +24,7 @@ const password = random();
 const docker = (...args) => execFileSync("docker", args, { encoding: "utf8", timeout: 120000,
   env: { ...process.env, REDIS_PASSWORD: password } }).trim();
 const port = (id, num) => docker("port", id, num + "/tcp").split(":").at(-1);
+process.env.AI_PROVIDER = "local_mock";
 const provider = new MockDiscoveryProvider();
 let mongo, redis, jobs, worker, settings, server, base, alice, bob, a, b;
 
@@ -219,7 +220,7 @@ test("failed provider can retry, interrupted work can be cancelled and withdrawa
     provider.start = async () => { throw Error("fixture error"); };
     await submit(g);
     await terminal(g, "Failed");
-    provider.start = async () => { await release.promise; return start.call(provider, "Mira"); };
+    provider.start = async input => { await release.promise; return start.call(provider, input); };
     await submit(g);
     const active = await terminal(g, "Processing");
     await call(g, "DELETE", "/guest-discovery/" + active.id);

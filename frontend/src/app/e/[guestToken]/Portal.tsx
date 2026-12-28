@@ -63,6 +63,7 @@ export function Portal({ event }: { event: PublicEvent }) {
           setScreen("welcome");
         } else if (!visit || s?.consent !== session?.consent || s?.discovery?.status !== request?.status) {
           setItems(undefined);
+          if (s?.discovery?.status === "Failed") setProfile(s.discovery.persona);
           setScreen(!visit && window.location.hash === "#gallery" && s?.discovery?.status === "Completed" ? "gallery" : stage(s));
         } else if (screen === "gallery" && s?.discovery?.status === "Completed" &&
           (items?.length !== s.discovery.count || request?.id !== s.discovery.id)) {
@@ -210,7 +211,8 @@ export function Portal({ event }: { event: PublicEvent }) {
           {progress && request ? <div role="status"><div className="gp-spinner"/><h1>{progress}</h1><p>We’ll check your simulated results automatically. You can return to this invitation later.</p>
             <button className="secondary" disabled={busy} onClick={() => act("discovery/" + request.id, {}, "DELETE")}>Cancel discovery</button></div> : <>
             <h1>Choose a demo guest</h1>
-            {request?.status === "Failed" && <p role="alert">Discovery was interrupted. Please try again.</p>}
+            {request?.status === "Failed" && <p role="alert">Simulated discovery is temporarily unavailable. Please retry.</p>}
+            {request?.status === "Cancelled" && <p role="status">Discovery cancelled. You can start again.</p>}
             <p>Pick a fictional profile to see its predefined results. No images are compared.</p>
             <fieldset className="gp-people"><legend>Fictional profiles</legend>
               {["Mira", "Leo", "Noor"].map((name, i) => <label key={name}><input type="radio" name="profile" value={name}
