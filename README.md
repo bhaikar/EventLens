@@ -1,4 +1,6 @@
-# EventLens AI · Part 8.2
+# EventLens AI · Part 9.1
+
+[Individual guest demo downloads](docs/guest-downloads.md) are available for approved synthetic gallery matches only.
 
 [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default.
 
@@ -62,7 +64,7 @@ Choose **Create event** and save a fictional draft. Open **Manage**, publish, th
 
 ## Try a private gallery
 
-Open **Manage → Manage photos**. Select synthetic JPEG, PNG or WebP files. Check the queue, open a preview, download an original and try uploading a duplicate. Only the owner can view these files. Guest invitations still show approved event details only.
+Open **Manage → Manage photos**. Select synthetic JPEG, PNG or WebP files. Check the queue, open a preview, download an original and try uploading a duplicate. Only the owner can view these files. Regular guest invitations show approved event details. The opt-in demonstration can also provide synthetic posters.
 
 - [Storage setup and inspection](docs/object-storage.md)
 - [Photo schema and API](docs/photo-management.md)

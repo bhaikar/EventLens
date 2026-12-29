@@ -1,13 +1,13 @@
 # EventLens AI · Start here
 
-**Current checkpoint is Part 8.2 on part-8-2-mock-integration.** [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default. Stop here pending a new brief. The Part 7 snapshot below is historical.
+**Current checkpoint is Part 9.1 on part-9-1-guest-downloads.** [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default. Stop here pending a new brief. The Part 7 snapshot below is historical.
 
 ## Copy into the new Codex account
 
 ```text
 Continue EventLens AI in the existing workspace D:\PROJECT\WED\event photo discovery.
 Repository https://github.com/bhaikar/EventLens.git
-Handover branch part-8-2-mock-integration
+Handover branch part-9-1-guest-downloads
 
 Read HANDOVER.md, AGENTS.md, agent.md, README.md, docs/CODEX.md,
 docs/resource-management.md and docs/distributed-architecture.md.
@@ -27,7 +27,7 @@ git status --short --branch
 git log -4 --oneline
 git branch -vv
 git rev-parse HEAD
-git ls-remote origin refs/heads/part-8-2-mock-integration
+git ls-remote origin refs/heads/part-9-1-guest-downloads
 Get-CimInstance Win32_OperatingSystem | Format-Table FreePhysicalMemory,TotalVisibleMemorySize
 node -v
 ```
@@ -35,10 +35,14 @@ node -v
 Only for a new location with no checkout, clone the handover branch explicitly into an unused directory.
 
 ```powershell
-git clone --branch part-8-2-mock-integration https://github.com/bhaikar/EventLens.git EventLens
+git clone --branch part-9-1-guest-downloads https://github.com/bhaikar/EventLens.git EventLens
 ```
 
 A clone contains source and guides. Local environment files, installed packages, screenshots, browser state and database or object-storage volumes stay on the original device. GitHub access may need separate authentication. Never paste credentials into chat.
+
+## Part 9.1 verification
+
+[Individual guest demo downloads](docs/guest-downloads.md) work from the card and viewer. All 70 unit and HTTP tests and both production builds passed. Chromium downloaded and compared real WebPs at 1440, 390 and 360 using in-memory records. Docker-backed regression remains unconfirmed. Keep Parts 8.3–8.7 postponed and wait before 9.2.
 
 ## Part 8.2 verification
 

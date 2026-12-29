@@ -33,3 +33,7 @@ Use providers.test.mjs and discovery.test.mjs for contracts and worker state. Ru
 ### Part 8.2 verification
 
 Cover revoked invitations at dispatch and provider mismatches. The native smoke script runs discover through FastAPI and checks the proposed MongoDB update in memory, including offline retry.
+
+## Part 9.1
+
+guestDownload.test.mjs uses real HTTP and Sharp with stubbed database methods. guest.integration.mjs checks the separate download endpoint against disposable MongoDB and Redis. Retain the old gallery route denial.

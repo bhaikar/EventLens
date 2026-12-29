@@ -29,3 +29,7 @@ The guest experience stays under the signed e route. Preserve no-store and no-re
 ## Part 8.2
 
 Keep provider switching server-side. Verify guest state transitions on phone and desktop.
+
+## Part 9.1
+
+Guest download controls belong only to the authorised gallery. Verify refresh and revocation.

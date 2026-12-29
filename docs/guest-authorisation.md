@@ -16,6 +16,7 @@ All paths below start at /api/v1. Write requests use JSON, the configured Origin
 | POST | /guest-consent/withdraw | Withdraw and remove results |
 | POST | /guest-discovery | Start the selected fictional profile |
 | GET / DELETE | /guest-discovery/:requestId | Read status or cancel unfinished work |
+| GET | /guest-photos/:matchId/download | [One synthetic WebP attachment](guest-downloads.md) |
 | GET | /guest-gallery | Authorised synthetic matches only |
 | GET | /guest-gallery/:matchId/thumbnail | Render the small WebP |
 | GET | /guest-gallery/:matchId/preview | Render the large WebP |

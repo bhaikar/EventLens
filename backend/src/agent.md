@@ -33,3 +33,7 @@ Keep the provider pinned to each request and authorise results in Node. Never pa
 ### Part 8.2 verification
 
 Initial and reconciled dispatch share the same eligibility checks. Keep worker checks independent because authorisation can change during queueing.
+
+## Part 9.1
+
+Route guest downloads through shared media authorisation and the bounded WebP service. Keep organiser originals separate.

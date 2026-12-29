@@ -1,3 +1,4 @@
+import { demoDownload } from "../services/guestDownload.service.ts";
 import { providerName } from "../providers/simulation.ts";
 import { randomUUID } from "node:crypto";
 import type { RequestHandler, Response } from "express";
@@ -118,17 +119,24 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     ok(res, safeSession(updated, true));
   };
 
-  const gallery: RequestHandler = async (req, res) => {
+  const gallery = (download: boolean): RequestHandler => async (req, res) => {
     const { guest } = res.locals;
     const d = guest.discovery;
     if (!jobs || !d || !["mock", "local_mock", "fastapi_mock"].includes(d.provider) || d.status !== "Completed" || +d.expiresAt <= Date.now()) throw missing();
     const items = jobs.provider.matches(d);
     const id = typeof req.params.matchId === "string" ? req.params.matchId : undefined;
+    if (download && (!z.uuidv4().safeParse(id).success || Object.keys(req.query).length ||
+        req.headers["transfer-encoding"] || Number(req.headers["content-length"] ?? 0) !== 0)) {
+      throw new HttpError(400, "Invalid download request.");
+    }
     if (!id) return ok(res, { items });
     if (!items.some(item => item.id === id)) throw missing();
+    const fixture = d.matches.find(match => match.key === id)?.fixture;
     const filter = () => ({ ...scope(guest), ...permitted(), "discovery.key": d.key,
+      "consent._id": guest.consent._id, invitationVersion: guest.invitationVersion,
+      "discovery.persona": d.persona, "discovery.provider": d.provider,
       "discovery.status": "Completed" as const, "discovery.expiresAt": { $gt: new Date() },
-      "discovery.matches": { $elemMatch: { key: id, status: "Available" as const } } });
+      "discovery.matches": { $elemMatch: { key: id, fixture, status: "Available" as const } } });
     if (req.method === "DELETE" || req.method === "POST") {
       noFields.parse(req.body);
       const report = req.method === "POST";
@@ -139,11 +147,12 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
       return ok(res, { removed: true, reported: report });
     }
     const kind = req.params.kind;
-    if (kind !== "thumbnail" && kind !== "preview") throw missing();
-    const image = await jobs.provider.image(d, id, kind === "preview");
+    if (!download && kind !== "thumbnail" && kind !== "preview") throw missing();
+    const image = await jobs.provider.image(d, id, download || kind === "preview");
     if (!image || !await GuestSession.exists(filter()) || !(await currentEvent(guest))?.syntheticDemo) throw missing();
+    if (download) return demoDownload(res, image, d.matches.findIndex(match => match.key === id) + 1);
     res.set({ "Cross-Origin-Resource-Policy": "same-site", "Cache-Control": "private, no-store" }).type("webp").send(image);
   };
   return { check: enter(false), create: enter(true), me, logout: end(false), erase: end(true),
-    consent, withdraw, start, status, cancel, gallery };
+    consent, withdraw, start, status, cancel, gallery: gallery(false), download: gallery(true) };
 }

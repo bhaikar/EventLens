@@ -102,3 +102,7 @@ Optional worker FastAPI mock, synthetic v1 contract, correlated client, guarded 
 ### Part 8.2 verification
 
 Rechecked invitation validity and eligibility before dispatch and recovery. Fixed stale handover branch commands. Frontend 7, backend 24 and Python 28 tests passed, both builds passed and both Compose profiles validated. Live worker to FastAPI and offline retry passed with stubbed persistence. Docker runtime, real queue/database integration and browser checks remain pending. Stop after Part 8.2.
+
+## Part 9.1
+
+Added individual synthetic guest downloads and independent limits. Frontend 7, backend 35, Python 28 tests and both builds passed. Browser card and viewer downloads verified at 1440, 390 and 360 with in-memory records. Docker-backed verification remains pending. Stop before 9.2.

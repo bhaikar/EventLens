@@ -35,3 +35,7 @@ Guest data belongs in the temporary guest session. Keep the demonstration separa
 ## Part 8.2
 
 No service secrets or direct Python requests. Use existing guest endpoints for simulated status and retry.
+
+## Part 9.1
+
+Use credentialed guest fetch with current context for demo attachments. Never persist session data or claim a completed save.

@@ -33,3 +33,7 @@ Use the local demo event button only when enabled by the API. Check public and o
 ## Part 8.2
 
 Keep one simulated guest interface for both providers. Verify retry, cancellation and refresh.
+
+## Part 9.1
+
+Keep demo downloads limited to a single card or viewer action. Check keyboard, narrow widths and errors. No bulk or original downloads.

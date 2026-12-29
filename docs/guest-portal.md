@@ -25,7 +25,7 @@ npm --prefix frontend run dev
 4. Choose **Find My Photos**, read the notice and choose whether to participate. Try Mira for six scenes, Leo for three or Noor for an empty collection. The demo uses a fixed synthetic image catalog in code. No photograph import or credentials are required to initialise it.
 5. Open a preview. Use Left, Right and Escape on a keyboard. Reporting hides that match and increases the report count. Removing hides it without reporting. Open **Privacy centre** for withdrawal and deletion. Use **End guest session** on shared devices.
 
-The setup command preserves existing settings. demo:enable explicitly sets GUEST_DEMO_ENABLED=true only in a local development environment. To disable it set the flag to false in the ignored backend/.env and rerun the Compose command. The application rejects demo activation in production. No camera, AI model, biometric data, upload, download endpoint or paid service is used for guest discovery.
+The setup command preserves existing settings. demo:enable explicitly sets GUEST_DEMO_ENABLED=true only in a local development environment. To disable it set the flag to false in the ignored backend/.env and rerun the Compose command. The application rejects demo activation in production. No camera, AI model, biometric data, upload or paid service is used for guest discovery.
 
 ## Architecture
 
@@ -60,3 +60,7 @@ docker compose exec -T worker node dist/workers/health.js
 The [integration tests](../backend/tests/guest.integration.mjs) use disposable containers. The Compose worker hosts both consumers when enabled. One worker service means one lifecycle and heartbeat. Use the [worker guide](background-workers.md) for inspection. See [sessions](guest-sessions.md), [consent](consent-management.md), [discovery](photo-discovery.md), [access rules](guest-authorisation.md) and [retention](privacy-and-retention.md).
 
 **Exercise** Open the same invitation in two independent browser profiles. Decline in one and participate in the other. Check the organiser's Guest activity summary. Count sessions rather than people.
+
+## Part 9.1
+
+Use Download on a card or in its full-screen viewer. See [private guest attachments](guest-downloads.md) for the limits and how to verify the file.

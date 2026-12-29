@@ -21,3 +21,7 @@ portal.controller.ts accepts invitation tokens only for guest entry and checks. 
 ## Part 8.2
 
 Pin the provider on creation. Only allow known synthetic providers in the authorised gallery. Test cancellation and isolation.
+
+## Part 9.1
+
+Use the shared gallery handler to verify consent, exact fixture and live event after rendering. No URL, path, object key or ownership input.

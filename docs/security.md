@@ -37,3 +37,7 @@ Keep Redis authenticated, on the private jobs network, with no published port. S
 ## Part 7 · Guest access
 
 Follow [guest authorisation](guest-authorisation.md). Only the synthetic catalog is eligible for mock matches. Revocation, version changes and deletion take effect server-side. Never treat demo participation as permission for biometric work.
+
+## Part 9.1 · Private guest attachments
+
+[Individual downloads](guest-downloads.md) require current invitation, participation and a completed, available session match. Verify permissions again after rendering and send private no-store WebP attachments only. Rate limits apply to IP and guest session. Revocation prevents further requests but cannot erase saved copies. Never log secrets, raw identifiers or file contents.

@@ -167,6 +167,7 @@ test("two events and independent guests cannot exchange matches, media, requests
     const { image, request } = ids[i];
     for (const other of guests.filter(item => item !== g)) {
       await call(other, "GET", image + "/preview", {}, 404);
+      await call(other, "GET", image.replace("guest-gallery", "guest-photos") + "/download", {}, 404);
       await call(other, "POST", image + "/report", {}, 404);
       await call(other, "GET", "/guest-discovery/" + request, {}, 404);
     }
@@ -176,7 +177,11 @@ test("two events and independent guests cannot exchange matches, media, requests
       assert.equal(meta.width, width);
     }
     await call(g, "GET", image + "/download", {}, 404);
+    const download = image.replace("guest-gallery", "guest-photos") + "/download";
+    await call(null, "GET", download, {}, 401);
+    assert.deepEqual(await call(g, "GET", download), await call(g, "GET", image + "/preview"));
     await call(g, "POST", image + "/report");
+    await call(g, "GET", download, {}, 404);
     await call(g, "GET", image + "/thumbnail", {}, 404);
     const next = "/guest-gallery/" + (await gallery(g)).items[0].id;
     await call(g, "DELETE", next);

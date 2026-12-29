@@ -25,3 +25,7 @@ ai.service.ts restricts destinations, credentials and fixture shapes. Keep timeo
 ## Part 8.2
 
 ai.service.ts validates readiness and simulation responses, correlation and fixture lists. Test malformed responses, credentials and offline errors.
+
+## Part 9.1
+
+guestDownload.service.ts handles bounded demo WebPs, private attachment headers, stream cleanup and safe outcome logs. Never pass organiser bytes here.

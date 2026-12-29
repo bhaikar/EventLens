@@ -53,3 +53,7 @@ Maintain ai-provider-integration.md, mock-discovery-workflow.md, service-communi
 ### Part 8.2 verification
 
 Document the pre-dispatch checks and distinguish worker HTTP smoke tests from Docker-backed integration tests.
+
+## Part 9.1
+
+Maintain guest-downloads.md alongside guest-authorisation.md. Distinguish byte integrity in browser tests from real MongoDB and Redis verification.

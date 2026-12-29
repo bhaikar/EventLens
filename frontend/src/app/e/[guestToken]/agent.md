@@ -9,3 +9,7 @@ Portal.tsx revalidates visible sessions, suspends hidden views, restores the sel
 ## Part 8.2
 
 Show cancellation and service failures, restore the failed persona and retain simulated-only messaging. Verify 1440, 390 and 360 widths.
+
+## Part 9.1
+
+Gallery.tsx shares one pending transfer across cards and dialog. Test Enter activation and failure messages. Keep URLs temporary and report browser initiation only.

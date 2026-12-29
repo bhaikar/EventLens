@@ -21,3 +21,7 @@ Declare GET /processing-status before the photo ID route. Keep owner middleware 
 ## Part 7 · Guest portal
 
 Keep portal writes behind Origin, JSON and CSRF checks. Apply guest authentication and current consent to gallery and discovery operations. Protect fixture creation and guest analytics with organiser middleware.
+
+## Part 9.1
+
+Apply IP and authenticated session rate limits to guest-photos downloads. Preserve guestAuth and requireParticipation. Never mount on the organiser router.

@@ -37,3 +37,7 @@ Keep local_mock as default. Select fastapi_mock explicitly on API and worker. Ru
 ### Part 8.2 verification
 
 Recheck session and live invitation before restoring missing jobs. The native worker smoke test uses real HTTP and stubbed persistence. Run backend check and both smoke modes.
+
+## Part 9.1
+
+Protect GET /api/v1/guest-photos/:matchId/download through the portal router. Keep storage and external providers out of delivery. Run guestDownload.test.mjs and the disposable guest suite.

@@ -1,5 +1,7 @@
 # Run EventLens AI locally on Windows
 
+[Individual guest demo downloads](docs/guest-downloads.md) use the existing API. Follow [demo setup](docs/guest-portal.md), open the gallery and choose Download on a card or in the viewer. Rebuild changed backend code with `docker compose build backend` then `docker compose up -d --wait backend` when Docker and RAM permit. No Python service is needed to download stored results.
+
 [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default.
 
 Use PowerShell in the project root. Docker Desktop runs the API, MongoDB, SeaweedFS, Redis and one worker. Next.js runs in your terminal. Part 7 works without a second computer or an AI model.

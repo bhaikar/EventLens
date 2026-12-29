@@ -64,7 +64,7 @@
 .gp-grid strong { display: block; padding: 12px 12px 0; }
 .gp-grid .gp-line { padding: 0 12px; }
 .gp-image { background: var(--soft); width: 100%; aspect-ratio: 4/3; }
-.gp-view[open] { display: grid; grid-template-rows: auto 1fr auto; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: #0c0d20; color: white; padding: 12px 4vw; margin: 0; }
+.gp-view[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: #0c0d20; color: white; padding: 12px 4vw; margin: 0; }
 .gp-view img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .gp-view button { padding: 10px; min-height: 48px; }
 @media (max-width: 760px) {
@@ -93,3 +93,9 @@
 @media (prefers-reduced-motion: reduce) {
   .gp *, .gp button { animation: none; transition: none; }
 }
+
+.gp-download { padding: 0 10px; }
+.gp-download small { display: block; font-size: 13px; line-height: 1.4; }
+.gp .gp-download button.link { width: 100%; min-height: 44px; justify-content: center; border-radius: 10px; margin-top: 8px; color: #4531a5; background: #efedff; }
+.gp-view .gp-download { text-align: center; max-width: 360px; width: 100%; margin: 0 auto; }
+.gp-view .gp-download small { color: white; }

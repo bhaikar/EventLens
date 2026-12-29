@@ -9,3 +9,7 @@ Only approved invitation metadata is public. Require a valid event-scoped sessio
 ## Part 8.2
 
 Preserve the event-scoped invitation boundary and retry after failure.
+
+## Part 9.1
+
+Keep the existing invitation shell. Recheck stored matches at the API on every download.

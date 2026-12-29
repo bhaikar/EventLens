@@ -47,7 +47,11 @@ Verify the [synthetic contract](ai-service-contract.md), [typed Node client](fas
 
 ## Part 8.2 - Mock integration
 
-Verify [both synthetic providers](ai-provider-integration.md), [consent and queue flow](mock-discovery-workflow.md), [correlation](service-communication.md) and [bounded retries](ai-failure-handling.md). Keep inference disabled and Python optional. Stop here pending a new brief.
+Verify [both synthetic providers](ai-provider-integration.md), [consent and queue flow](mock-discovery-workflow.md), [correlation](service-communication.md) and [bounded retries](ai-failure-handling.md). Keep inference disabled and Python optional. Parts 8.3–8.7 are postponed.
+
+## Part 9.1 - Individual synthetic guest downloads
+
+Verify the [download lifecycle](guest-downloads.md), ownership and revocation checks, private WebP response, rate limits, interrupted stream cleanup and keyboard controls at desktop and phone widths. Do not expose originals or introduce history or bulk transfer. Stop before Part 9.2.
 
 ## Deferred
 

@@ -229,7 +229,7 @@ export function Portal({ event }: { event: PublicEvent }) {
           {!!request.count && <button className="primary" onClick={() => setScreen("gallery")}>Open demo gallery<Images size={18}/></button>}
         </section>}
         {screen === "gallery" && <section className="gp-sheet wide">
-          {items ? <Gallery items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
+          {items && session ? <Gallery context={session.context} items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
         </section>}
         {screen === "help" && <section className="gp-sheet">{back}<h1>Ask the event team</h1>
           <p>Visit the welcome desk or contact the organiser through your original invitation. Mention the time, location and activity so they can help you manually.</p>
