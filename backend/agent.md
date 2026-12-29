@@ -33,3 +33,7 @@ The AI client is opt-in only. Keep it outside startup and the Part 7 workflow. R
 ## Part 8.2
 
 Keep local_mock as default. Select fastapi_mock explicitly on API and worker. Run check and tests/python.smoke.mjs using the provider guide.
+
+### Part 8.2 verification
+
+Recheck session and live invitation before restoring missing jobs. The native worker smoke test uses real HTTP and stubbed persistence. Run backend check and both smoke modes.

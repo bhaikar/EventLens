@@ -29,3 +29,7 @@ Only services/ai.service.ts reads the optional client settings on explicit const
 ## Part 8.2
 
 Keep the provider pinned to each request and authorise results in Node. Never pass guest state to the service.
+
+### Part 8.2 verification
+
+Initial and reconciled dispatch share the same eligibility checks. Keep worker checks independent because authorisation can change during queueing.

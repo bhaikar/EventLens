@@ -29,3 +29,7 @@ ai.test.mjs tests the optional client with isolated fetch mocks. Run npm test in
 ## Part 8.2
 
 Use providers.test.mjs and discovery.test.mjs for contracts and worker state. Run python.smoke.mjs with native FastAPI, then --offline. Docker integration remains separate.
+
+### Part 8.2 verification
+
+Cover revoked invitations at dispatch and provider mismatches. The native smoke script runs discover through FastAPI and checks the proposed MongoDB update in memory, including offline retry.

@@ -9,3 +9,7 @@ Discovery uses a separate BullMQ queue with opaque request keys. Reconcile unfin
 ## Part 8.2
 
 Use the shared three-attempt limit with opaque keys and reconciliation. Preserve the existing queue payload.
+
+### Part 8.2 verification
+
+Use enqueueDiscovery for both initial delivery and reconciliation. Only enqueue an opaque key after checking the current invitation, demo flag, active consent and unfinished request. Test rotation and withdrawal before dispatch.

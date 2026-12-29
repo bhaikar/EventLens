@@ -1,3 +1,4 @@
+import { enqueueDiscovery } from "../src/queues/discovery.queue.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -71,3 +72,41 @@ for (const [name, invalidate] of Object.entries({
     assert.equal(state.completed, 0);
   });
 }
+
+test("dispatch checks the invitation and session before sending only the request key", async t => {
+  const key = randomUUID();
+  const event = { guestNonce: randomUUID(), guestAccessEnabled: true, status: "Published", syntheticDemo: true };
+  const guest = { invitationVersion: digest(event.guestNonce) };
+  const queue = { add: t.mock.fn() };
+  const write = t.mock.method(GuestSession, "updateOne", async () => ({}));
+  t.mock.method(GuestSession, "findOne", async filter => {
+    assert.equal(filter["discovery.key"], key);
+    assert.equal(filter["consent.status"], "Accepted");
+    assert.ok(filter["discovery.expiresAt"].$gt instanceof Date);
+    assert.ok(filter.expiresAt.$gt instanceof Date);
+    return guest;
+  });
+  t.mock.method(Event, "findById", () => ({ select: () => event }));
+  const eligible = t.mock.method(GuestSession, "exists", async () => false);
+
+  await enqueueDiscovery(queue, key);
+  assert.equal(queue.add.mock.callCount(), 0);
+  eligible.mock.mockImplementation(async () => true);
+  await enqueueDiscovery(queue, key);
+  assert.deepEqual(queue.add.mock.calls[0].arguments, ["DEMO_DISCOVERY", { key }, { jobId: key }]);
+
+  event.guestNonce = randomUUID();
+  await enqueueDiscovery(queue, key);
+  assert.equal(queue.add.mock.callCount(), 1);
+  assert.deepEqual(write.mock.calls.at(-1).arguments[1], { $unset: { discovery: 1 } });
+});
+
+test("the worker refuses a mismatched provider even when local fixtures are available", async t => {
+  const { state, provider, run } = setup(t);
+  provider.name = "fastapi_mock";
+  const start = t.mock.method(provider, "start");
+  await run();
+  assert.equal(start.mock.callCount(), 0);
+  assert.equal(state.status, "Failed");
+  assert.equal(state.completed, 0);
+});

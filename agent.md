@@ -98,3 +98,7 @@ Optional FastAPI validator and isolated Node client added. Python 16, backend 10
 ## Part 8.2
 
 Optional worker FastAPI mock, synthetic v1 contract, correlated client, guarded attempts, guest retry and cancellation messages. Frontend 7, backend 22 and Python 28 tests passed and both builds passed. Native Node to Uvicorn verified all profiles and offline failure. Compose validated both modes. Docker runtime, database integrations and browser checks pending. Stop here.
+
+### Part 8.2 verification
+
+Rechecked invitation validity and eligibility before dispatch and recovery. Fixed stale handover branch commands. Frontend 7, backend 24 and Python 28 tests passed, both builds passed and both Compose profiles validated. Live worker to FastAPI and offline retry passed with stubbed persistence. Docker runtime, real queue/database integration and browser checks remain pending. Stop after Part 8.2.

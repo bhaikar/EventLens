@@ -5,7 +5,7 @@
 | Python stopped, network refused, 5xx or deadline | Worker returns the request to Queued for a bounded retry. Restore Python and use Retry discovery after terminal failure. |
 | Bad URL, missing token, 401 or invalid mode | Fail closed. Correct settings on both sides and recreate affected processes. |
 | Wrong request, event, fixture, schema or invalid JSON | No matches are committed. Check both contract versions and retry after correction. |
-| Redis unavailable | The request remains in MongoDB. The API reconciles unfinished requests when the queue recovers. |
+| Redis unavailable | The request remains in MongoDB. The API checks the live demo invitation and session before dispatching or restoring a missing job. A rotated invitation invalidates unfinished work even if Redis lost the original job. |
 | Worker restart or duplicate | A unique job key and conditional completion prevent duplicate publication. The latest claim supersedes earlier work. |
 | Withdrawal, cancellation, expired session, rotated or disabled invitation, archive or deletion | Stop publication when detected. Guest endpoints check live permission again before serving media. |
 

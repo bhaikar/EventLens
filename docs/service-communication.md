@@ -17,3 +17,5 @@ TypeScript checks the caller at build time. Zod checks network values at runtime
 The [original validation API](ai-service-contract.md) still supports its smaller fixture vocabulary. GET /health reports process liveness and GET /ready checks configuration and provider initialization. Neither grants access. Redirects are disabled. Use only loopback or the private bridge. The Python container has no storage or database network. Keep service tokens out of logs, Git and the frontend.
 
 **Exercise** Run `node backend/tests/python.smoke.mjs` with the [native settings](ai-provider-integration.md). Explain why the demo event label cannot serve as proof of guest access.
+
+The native smoke command also runs the discovery worker with database methods replaced in memory. It checks the staged match write with Python running and the retry state with Python stopped. Redis delivery and real MongoDB writes require the separate Docker tests.

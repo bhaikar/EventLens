@@ -49,3 +49,7 @@ Keep python-service.md, fastapi-foundation.md and ai-service-contract.md aligned
 ## Part 8.2
 
 Maintain ai-provider-integration.md, mock-discovery-workflow.md, service-communication.md and ai-failure-handling.md together with the two implementations.
+
+### Part 8.2 verification
+
+Document the pre-dispatch checks and distinguish worker HTTP smoke tests from Docker-backed integration tests.

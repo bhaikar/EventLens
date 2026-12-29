@@ -27,7 +27,7 @@ git status --short --branch
 git log -4 --oneline
 git branch -vv
 git rev-parse HEAD
-git ls-remote origin refs/heads/part-7-guest-portal
+git ls-remote origin refs/heads/part-8-2-mock-integration
 Get-CimInstance Win32_OperatingSystem | Format-Table FreePhysicalMemory,TotalVisibleMemorySize
 node -v
 ```
@@ -35,12 +35,16 @@ node -v
 Only for a new location with no checkout, clone the handover branch explicitly into an unused directory.
 
 ```powershell
-git clone --branch part-7-guest-portal https://github.com/bhaikar/EventLens.git EventLens
+git clone --branch part-8-2-mock-integration https://github.com/bhaikar/EventLens.git EventLens
 ```
 
 A clone contains source and guides. Local environment files, installed packages, screenshots, browser state and database or object-storage volumes stay on the original device. GitHub access may need separate authentication. Never paste credentials into chat.
 
-## Verified baseline
+## Part 8.2 verification
+
+Both builds, 59 automated tests and both Compose configurations passed. The real worker reached native FastAPI and requested a retry with Python offline using stubbed persistence. Docker engine, database-backed integration and browser verification are pending. See [service communication](docs/service-communication.md).
+
+## Historical verification
 
 | Commit | Evidence |
 | --- | --- |
