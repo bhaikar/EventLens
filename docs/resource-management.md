@@ -65,3 +65,7 @@ Run relevant lightweight tests first. For code changes run the frontend check, t
 ## Part 8.1
 
 Use the [optional Python service](python-service.md) only for contract exercises and opt-in mock discovery. One process, no GPU, 0.5 CPU and 192 MiB maximum in Compose. Check free RAM first and stop it afterward.
+
+## Part 9.2 · Guest ZIPs
+
+Keep [ZIP generation](bulk-downloads.md) at one concurrent archive, 10 or fewer synthetic photos, 5 MiB source and 5 MiB plus 16 KiB output. The browser enforces the same hard ceiling. Keep photo worker and Redis settings unchanged.

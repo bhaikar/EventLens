@@ -106,3 +106,7 @@ Rechecked invitation validity and eligibility before dispatch and recovery. Fixe
 ## Part 9.1
 
 Added individual synthetic guest downloads and independent limits. Frontend 7, backend 35, Python 28 tests and both builds passed. Browser card and viewer downloads verified at 1440, 390 and 360 with in-memory records. Docker-backed verification remains pending. Stop before 9.2.
+
+## Part 9.2
+
+Added bounded ZIP streaming and guest selection. Frontend 7, backend 49 and Python 28 tests passed, both builds and Compose configurations passed. Chromium verified extracted downloads at 1440, 390 and 360 using in-memory records. Real database integration pending because Docker was unavailable. Stop before 9.3.

@@ -37,3 +37,7 @@ Cover revoked invitations at dispatch and provider mismatches. The native smoke 
 ## Part 9.1
 
 guestDownload.test.mjs uses real HTTP and Sharp with stubbed database methods. guest.integration.mjs checks the separate download endpoint against disposable MongoDB and Redis. Retain the old gallery route denial.
+
+## Part 9.2
+
+guestZip.test.mjs uses stubbed persistence with real HTTP. zipReader.mjs uses Python zipfile for independent extraction. Run guest.integration.mjs with disposable Docker services separately.

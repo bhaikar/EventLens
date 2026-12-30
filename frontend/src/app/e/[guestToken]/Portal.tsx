@@ -19,6 +19,7 @@ function stage(s: GuestSession | null): Screen {
 export function Portal({ event }: { event: PublicEvent }) {
   const [visit, setVisit] = useState<Visit>();
   const [screen, setScreen] = useState<Screen>("welcome");
+  const [maxZipPhotos, setMaxZipPhotos] = useState(10);
   const [items, setItems] = useState<Match[]>();
   const [profile, setProfile] = useState("Mira");
   const [busy, setBusy] = useState(false);
@@ -67,8 +68,9 @@ export function Portal({ event }: { event: PublicEvent }) {
           setScreen(!visit && window.location.hash === "#gallery" && s?.discovery?.status === "Completed" ? "gallery" : stage(s));
         } else if (screen === "gallery" && s?.discovery?.status === "Completed" &&
           (items?.length !== s.discovery.count || request?.id !== s.discovery.id)) {
-          const data = await guestRequest<{ items: Match[] }>("gallery", "GET", {}, s.context);
+          const data = await guestRequest<{ items: Match[]; maxZipPhotos: number }>("gallery", "GET", {}, s.context);
           if (!live || action.current) return;
+          setMaxZipPhotos(data.maxZipPhotos);
           setItems(data.items);
         }
         setVisit(fresh);
@@ -229,7 +231,7 @@ export function Portal({ event }: { event: PublicEvent }) {
           {!!request.count && <button className="primary" onClick={() => setScreen("gallery")}>Open demo gallery<Images size={18}/></button>}
         </section>}
         {screen === "gallery" && <section className="gp-sheet wide">
-          {items && session ? <Gallery context={session.context} items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
+          {items && session ? <Gallery key={session.context} maxZipPhotos={maxZipPhotos} context={session.context} items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
         </section>}
         {screen === "help" && <section className="gp-sheet">{back}<h1>Ask the event team</h1>
           <p>Visit the welcome desk or contact the organiser through your original invitation. Mention the time, location and activity so they can help you manually.</p>

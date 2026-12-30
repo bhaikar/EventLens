@@ -25,3 +25,7 @@ Pin the provider on creation. Only allow known synthetic providers in the author
 ## Part 9.1
 
 Use the shared gallery handler to verify consent, exact fixture and live event after rendering. No URL, path, object key or ownership input.
+
+## Part 9.2
+
+Use the same session, discovery and match filter for previews, individual downloads and every ZIP entry. Reject mixed selections before streaming.

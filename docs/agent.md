@@ -57,3 +57,7 @@ Document the pre-dispatch checks and distinguish worker HTTP smoke tests from Do
 ## Part 9.1
 
 Maintain guest-downloads.md alongside guest-authorisation.md. Distinguish byte integrity in browser tests from real MongoDB and Redis verification.
+
+## Part 9.2
+
+Keep bulk-downloads.md aligned with the route, caps, timeout and browser checks. Separate HTTP substitutes from real database verification.

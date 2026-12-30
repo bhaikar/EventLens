@@ -41,3 +41,7 @@ Recheck session and live invitation before restoring missing jobs. The native wo
 ## Part 9.1
 
 Protect GET /api/v1/guest-photos/:matchId/download through the portal router. Keep storage and external providers out of delivery. Run guestDownload.test.mjs and the disposable guest suite.
+
+## Part 9.2
+
+Install pinned fflate via npm ci. Keep ZIP streaming sequential. The independent extraction test uses Python 3.12 on Windows. Run npm run check.

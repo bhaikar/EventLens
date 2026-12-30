@@ -33,3 +33,7 @@ Keep provider switching server-side. Verify guest state transitions on phone and
 ## Part 9.1
 
 Guest download controls belong only to the authorised gallery. Verify refresh and revocation.
+
+## Part 9.2
+
+Keep bulk controls within the guest gallery. Verify empty and changed sessions.

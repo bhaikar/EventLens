@@ -29,3 +29,7 @@ ai.service.ts validates readiness and simulation responses, correlation and fixt
 ## Part 9.1
 
 guestDownload.service.ts handles bounded demo WebPs, private attachment headers, stream cleanup and safe outcome logs. Never pass organiser bytes here.
+
+## Part 9.2
+
+guestZip.service.ts writes STORE entries sequentially with drain checks, byte caps and cancellation. Test early JSON and late stream aborts. Preserve shared image validation.

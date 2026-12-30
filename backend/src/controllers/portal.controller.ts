@@ -1,3 +1,4 @@
+import { selectedIds, zipSender, zipSettings } from "../services/guestZip.service.ts";
 import { demoDownload } from "../services/guestDownload.service.ts";
 import { providerName } from "../providers/simulation.ts";
 import { randomUUID } from "node:crypto";
@@ -19,7 +20,8 @@ const scope = (guest: Guest) => ({ _id: guest._id, eventId: guest.eventId, ...ac
 const changed = () => new HttpError(409, "Participation changed. Refresh to continue.");
 const ok = (res: Response, data: unknown) => { res.json({ ok: true, data }); };
 
-export function portalController(links: GuestLinks, secure: boolean, jobs?: DiscoveryQueue) {
+export function portalController(links: GuestLinks, secure: boolean, jobs?: DiscoveryQueue, limits = zipSettings.parse(process.env)) {
+  const sendZip = zipSender(limits);
   const settings = guestConfig();
   const flags = { httpOnly: true, sameSite: "lax" as const, secure, path: "/api/v1" };
 
@@ -119,28 +121,41 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     ok(res, safeSession(updated, true));
   };
 
-  const gallery = (download: boolean): RequestHandler => async (req, res) => {
+  const gallery = (mode: "gallery" | "download" | "zip"): RequestHandler => async (req, res) => {
     const { guest } = res.locals;
     const d = guest.discovery;
     if (!jobs || !d || !["mock", "local_mock", "fastapi_mock"].includes(d.provider) || d.status !== "Completed" || +d.expiresAt <= Date.now()) throw missing();
     const items = jobs.provider.matches(d);
+    const download = mode === "download";
     const id = typeof req.params.matchId === "string" ? req.params.matchId : undefined;
     if (download && (!z.uuidv4().safeParse(id).success || Object.keys(req.query).length ||
         req.headers["transfer-encoding"] || Number(req.headers["content-length"] ?? 0) !== 0)) {
       throw new HttpError(400, "Invalid download request.");
     }
-    if (!id) return ok(res, { items });
-    if (!items.some(item => item.id === id)) throw missing();
-    const fixture = d.matches.find(match => match.key === id)?.fixture;
-    const filter = () => ({ ...scope(guest), ...permitted(), "discovery.key": d.key,
+    const filter = (id: string) => ({ ...scope(guest), ...permitted(), "discovery.key": d.key,
       "consent._id": guest.consent._id, invitationVersion: guest.invitationVersion,
       "discovery.persona": d.persona, "discovery.provider": d.provider,
       "discovery.status": "Completed" as const, "discovery.expiresAt": { $gt: new Date() },
-      "discovery.matches": { $elemMatch: { key: id, fixture, status: "Available" as const } } });
+      "discovery.matches": { $elemMatch: { key: id, fixture: d.matches.find(m => m.key === id)?.fixture, status: "Available" as const } } });
+    if (mode === "zip") {
+      if (Object.keys(req.query).length) throw new HttpError(400, "Invalid selection.");
+      const ids = selectedIds(req.body, limits.GUEST_ZIP_MAX_PHOTOS);
+      if (!ids.every(key => items.some(item => item.id === key))) throw missing();
+      return sendZip(res, {
+        ids,
+        async verify(keys) {
+          if (!(await currentEvent(guest))?.syntheticDemo) throw missing();
+          if (!await GuestSession.exists({ $and: keys.map(filter) })) throw missing();
+        },
+        render: key => jobs.provider.image(d, key, true),
+      });
+    }
+    if (!id) return ok(res, { items, maxZipPhotos: limits.GUEST_ZIP_MAX_PHOTOS });
+    if (!items.some(item => item.id === id)) throw missing();
     if (req.method === "DELETE" || req.method === "POST") {
       noFields.parse(req.body);
       const report = req.method === "POST";
-      const result = await GuestSession.updateOne(filter(), {
+      const result = await GuestSession.updateOne(filter(id), {
         $set: { "discovery.matches.$.status": report ? "Reported" : "Removed" }, ...(report && { $inc: { reports: 1 } }),
       });
       if (!result.modifiedCount) throw missing();
@@ -149,10 +164,10 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     const kind = req.params.kind;
     if (!download && kind !== "thumbnail" && kind !== "preview") throw missing();
     const image = await jobs.provider.image(d, id, download || kind === "preview");
-    if (!image || !await GuestSession.exists(filter()) || !(await currentEvent(guest))?.syntheticDemo) throw missing();
+    if (!image || !await GuestSession.exists(filter(id)) || !(await currentEvent(guest))?.syntheticDemo) throw missing();
     if (download) return demoDownload(res, image, d.matches.findIndex(match => match.key === id) + 1);
     res.set({ "Cross-Origin-Resource-Policy": "same-site", "Cache-Control": "private, no-store" }).type("webp").send(image);
   };
   return { check: enter(false), create: enter(true), me, logout: end(false), erase: end(true),
-    consent, withdraw, start, status, cancel, gallery: gallery(false), download: gallery(true) };
+    consent, withdraw, start, status, cancel, gallery: gallery("gallery"), download: gallery("download"), archive: gallery("zip") };
 }

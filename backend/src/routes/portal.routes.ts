@@ -1,3 +1,4 @@
+import { observeZip, zipSettings } from "../services/guestZip.service.ts";
 import { z } from "zod";
 import { observeDownload } from "../services/guestDownload.service.ts";
 import { json, Router } from "express";
@@ -11,9 +12,12 @@ import type { DiscoveryQueue } from "../queues/discovery.queue.ts";
 
 export function portalRoutes(origin: string, secure: boolean, links: GuestLinks, ping: () => Promise<boolean>, jobs?: DiscoveryQueue) {
   const router = Router();
-  const controller = portalController(links, secure, jobs);
+  const settings = zipSettings.parse(process.env);
+  const controller = portalController(links, secure, jobs, settings);
   const throttle = (limit: number) => rateLimit({ limit, windowMs: 60000, legacyHeaders: false, standardHeaders: "draft-8",
     message: { ok: false, error: "Please wait a minute and try again." } });
+  const archive = "/guest-photos/download-zip";
+  router.post(archive, observeZip, throttle(settings.GUEST_ZIP_IP_LIMIT));
   const download = "/guest-photos/:matchId/download";
   const limit = z.coerce.number().int().min(1).max(10000);
   router.get(download, observeDownload, throttle(limit.parse(process.env.GUEST_DOWNLOAD_IP_LIMIT ?? 60)));
@@ -37,6 +41,11 @@ export function portalRoutes(origin: string, secure: boolean, links: GuestLinks,
   router.get("/guest-discovery/:requestId", controller.status);
   router.delete("/guest-discovery/:requestId", controller.cancel);
   router.get("/guest-gallery", controller.gallery);
+  router.post(archive, rateLimit({
+    limit: settings.GUEST_ZIP_SESSION_LIMIT, windowMs: 60000, standardHeaders: "draft-8", legacyHeaders: false,
+    keyGenerator: (_req, res) => res.locals.guest._id.toString(),
+    message: { ok: false, error: "Please wait a minute before requesting another ZIP." },
+  }), controller.archive);
   router.get(download, rateLimit({
     limit: limit.parse(process.env.GUEST_DOWNLOAD_SESSION_LIMIT ?? 12),
     windowMs: 60000, standardHeaders: "draft-8", legacyHeaders: false,

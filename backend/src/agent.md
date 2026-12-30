@@ -37,3 +37,7 @@ Initial and reconciled dispatch share the same eligibility checks. Keep worker c
 ## Part 9.1
 
 Route guest downloads through shared media authorisation and the bounded WebP service. Keep organiser originals separate.
+
+## Part 9.2
+
+Guest ZIP downloads share the live match filter. Preserve per-entry revalidation, CSRF and synthetic-only rendering.

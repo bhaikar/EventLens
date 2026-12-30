@@ -1,4 +1,6 @@
-# EventLens AI · Part 9.1
+# EventLens AI · Part 9.2
+
+[Guest ZIP downloads](docs/bulk-downloads.md) allow guests to select approved demo photos and save one bounded archive.
 
 [Individual guest demo downloads](docs/guest-downloads.md) are available for approved synthetic gallery matches only.
 

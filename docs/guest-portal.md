@@ -64,3 +64,7 @@ The [integration tests](../backend/tests/guest.integration.mjs) use disposable c
 ## Part 9.1
 
 Use Download on a card or in its full-screen viewer. See [private guest attachments](guest-downloads.md) for the limits and how to verify the file.
+
+## Part 9.2 · Guest ZIPs
+
+Choose Select photos to mark demo matches and request a [ZIP](bulk-downloads.md). A changed session clears selection. Individual downloads remain available.

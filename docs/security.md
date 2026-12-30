@@ -41,3 +41,7 @@ Follow [guest authorisation](guest-authorisation.md). Only the synthetic catalog
 ## Part 9.1 · Private guest attachments
 
 [Individual downloads](guest-downloads.md) require current invitation, participation and a completed, available session match. Verify permissions again after rendering and send private no-store WebP attachments only. Rate limits apply to IP and guest session. Revocation prevents further requests but cannot erase saved copies. Never log secrets, raw identifiers or file contents.
+
+## Part 9.2 · Guest ZIPs
+
+[ZIP delivery](bulk-downloads.md) requires the configured origin, CSRF header, live invitation and active participation. Reject the entire selection if any item is inaccessible. Recheck while rendering and abort incomplete output on revocation. Already delivered bytes cannot be recalled.

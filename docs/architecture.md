@@ -91,3 +91,7 @@ The [optional validator](fastapi-foundation.md) uses a separate internal bridge 
 ## Part 9.1 · Guest download path
 
 The [download sequence](guest-downloads.md) reuses the authorised gallery and local synthetic renderer. MongoDB supplies match permissions. Express pipelines one bounded WebP directly to the authenticated browser. No Python, Redis job or object-store read is required once results exist.
+
+## Part 9.2 · Guest ZIPs
+
+The [ZIP sequence](bulk-downloads.md) uses the existing portal, MongoDB checks and Sharp renderer. Express streams numbered STORE entries directly with fflate, without an archive job or database changes.

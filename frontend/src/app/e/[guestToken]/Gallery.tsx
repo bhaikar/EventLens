@@ -1,3 +1,4 @@
+import { requestZip, saveAttachment, ZipError } from "./zip";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Download, Flag, X } from "lucide-react";
 import { guestBase, type Match } from "@/lib/guest-api";
@@ -9,7 +10,7 @@ function Picture({ item, preview = false }: { item: Match; preview?: boolean }) 
     crossOrigin="use-credentials" loading={preview ? "eager" : "lazy"} alt={item.title} onError={() => setError(true)}/>;
 }
 
-export function Gallery({ items, remove, busy, home, context }: { context: string; items: Match[]; busy: boolean; home: () => void;
+export function Gallery({ items, remove, busy, home, context, maxZipPhotos }: { maxZipPhotos: number; context: string; items: Match[]; busy: boolean; home: () => void;
   remove: (item: Match, report: boolean) => void }) {
   const [selected, setSelected] = useState<string>();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -22,6 +23,45 @@ export function Gallery({ items, remove, busy, home, context }: { context: strin
   const [pending, setPending] = useState<string>();
   const [notice, setNotice] = useState<{ id: string; message: string; retry?: boolean }>();
   useEffect(() => () => transfer.current?.abort(), [context]);
+
+  const [selecting, setSelecting] = useState(false);
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [zipNotice, setZipNotice] = useState("");
+  const [zipError, setZipError] = useState(false);
+  const picked = items.filter(row => chosen.includes(row.id)).map(row => row.id);
+  const preparing = pending === "zip";
+  const locked = busy || !!pending;
+  useEffect(() => {
+    setChosen(previous => previous.filter(id => items.some(row => row.id === id)));
+  }, [items]);
+
+  function choose(ids: string[]) {
+    setChosen(ids);
+    setZipNotice("");
+    setZipError(false);
+  }
+
+  async function downloadSelected() {
+    if (transfer.current || busy || !picked.length || picked.length > maxZipPhotos) return;
+    const controller = new AbortController();
+    transfer.current = controller;
+    setPending("zip");
+    setZipError(false);
+    setZipNotice("Preparing your download…");
+    try {
+      const file = await requestZip(picked, context, controller.signal);
+      if (controller.signal.aborted) throw new Error();
+      saveAttachment(file, "EventLens-Demo-Photos.zip");
+      setZipNotice("Download starting. Check your browser’s downloads.");
+    } catch (error) {
+      setZipError(!controller.signal.aborted);
+      setZipNotice(controller.signal.aborted ? "Download cancelled." :
+        error instanceof ZipError ? error.message : "Download interrupted. Please retry.");
+    } finally {
+      transfer.current = null;
+      setPending(undefined);
+    }
+  }
 
   async function download(photo: Match) {
     if (transfer.current || busy) return;
@@ -53,15 +93,7 @@ export function Gallery({ items, remove, busy, home, context }: { context: strin
       const file = await response.blob();
       if (controller.signal.aborted) return;
       if (file.size !== length) throw Error("Incomplete download");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(file);
-      link.download = name;
-      document.body.append(link);
-      try { link.click(); }
-      finally {
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-      }
+      saveAttachment(file, name);
       setNotice({ id: photo.id, message: "Download requested. Check your browser’s downloads." });
     } catch {
       if (!controller.signal.aborted) setNotice({ id: photo.id, message: "Download interrupted. Check your connection.", retry: true });
@@ -87,14 +119,39 @@ export function Gallery({ items, remove, busy, home, context }: { context: strin
     <button className="link" onClick={home}><ArrowLeft size={17}/>Back to event</button>
     <h1>My demo gallery</h1>
     <p>{items.length} simulated {items.length === 1 ? "match" : "matches"} · Synthetic illustrations only</p>
+    {items.length > 0 && !selecting && <button className="secondary gp-select" disabled={locked}
+      onClick={() => setSelecting(true)}>Select photos</button>}
+    {selecting && <section className="gp-selection" aria-label="Download selected demo photos">
+      <div className="gp-line">
+        <strong aria-live="polite">{picked.length} {picked.length === 1 ? "photo" : "photos"} selected</strong>
+        <button className="link" disabled={preparing} onClick={() => { choose([]); setSelecting(false); }}>Exit selection</button>
+      </div>
+      <div className="gp-choices">
+        <button className="link" disabled={locked || !items.length || picked.length === Math.min(items.length, maxZipPhotos)}
+          onClick={() => choose(items.slice(0, maxZipPhotos).map(row => row.id))}>Select all{items.length > maxZipPhotos ? " (first " + maxZipPhotos + ")" : ""}</button>
+        <button className="link" disabled={locked || !picked.length} onClick={() => choose([])}>Clear selection</button>
+        {preparing ? <button className="secondary" onClick={() => transfer.current?.abort()}>Cancel download</button> :
+          <button className="primary" disabled={locked || !picked.length} onClick={downloadSelected}>
+            <Download size={17} aria-hidden="true"/>{zipError ? "Retry ZIP download" : "Download selected (ZIP)"}
+          </button>}
+      </div>
+      {items.length > maxZipPhotos && <small>Choose up to {maxZipPhotos} photos per archive.</small>}
+      <div role={zipError ? "alert" : "status"}>{zipNotice}</div>
+    </section>}
     {!items.length && <p role="status">No matches remain in this gallery.</p>}
-    <div className="gp-grid">{items.map(row => <article key={row.id}>
-      <button className="gp-image" aria-label={"Preview " + row.title} onClick={() => setSelected(row.id)}><Picture item={row}/></button>
+    <div className="gp-grid">{items.map(row => <article key={row.id} className={picked.includes(row.id) ? "gp-picked" : undefined}>
+      {selecting && <label className="gp-check">
+        <input type="checkbox" aria-label={"Select " + row.title} checked={picked.includes(row.id)}
+          disabled={locked || (!picked.includes(row.id) && picked.length >= maxZipPhotos)}
+          onChange={e => choose(e.target.checked ? [...picked, row.id] : picked.filter(id => id !== row.id))}/>
+        {picked.includes(row.id) ? "Selected" : "Select"}
+      </label>}
+      <button className="gp-image" disabled={preparing} aria-label={"Preview " + row.title} onClick={() => setSelected(row.id)}><Picture item={row}/></button>
       <strong>{row.title}</strong>
       {downloadAction(row)}
       <div className="gp-line">
-        <button className="link" disabled={busy} aria-label={"Report " + row.title} onClick={() => remove(row, true)}><Flag size={14}/>Report</button>
-        <button className="link" disabled={busy} aria-label={"Remove " + row.title} onClick={() => remove(row, false)}>Remove</button>
+        <button className="link" disabled={locked} aria-label={"Report " + row.title} onClick={() => remove(row, true)}><Flag size={14}/>Report</button>
+        <button className="link" disabled={locked} aria-label={"Remove " + row.title} onClick={() => remove(row, false)}>Remove</button>
       </div>
     </article>)}</div>
     {item && <dialog ref={dialog} className="gp-view" aria-label="Demo photo preview"

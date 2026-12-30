@@ -18,12 +18,15 @@ export const observeDownload: RequestHandler = (_req, res, next) => {
   next();
 };
 
+export const demoFilename = (position: number) =>
+  "EventLens-Demo-Photo-" + String(position).padStart(3, "0") + ".webp";
+
 export async function deliverDownload(res: Response, source: Readable, bytes: number, position: number) {
   if (res.destroyed) {
     source.destroy();
     return;
   }
-  const filename = "EventLens-Demo-Photo-" + String(position).padStart(3, "0") + ".webp";
+  const filename = demoFilename(position);
   const onError = (err: NodeJS.ErrnoException) => {
     if (err.code !== "ERR_STREAM_PREMATURE_CLOSE" && err.code !== "ECONNRESET") res.locals.downloadFailure = true;
   };
@@ -46,11 +49,15 @@ export async function deliverDownload(res: Response, source: Readable, bytes: nu
 }
 
 // The renderer returns a small, fixed-size synthetic WebP. Slices share memory.
-export function demoDownload(res: Response, image: Buffer, position: number) {
+export function checkDemoImage(image: Buffer) {
   if (image.length > 512 * 1024 || image.toString("ascii", 0, 4) !== "RIFF" ||
       image.toString("ascii", 8, 12) !== "WEBP") {
     throw new HttpError(503, "Demo photo unavailable.");
   }
+}
+
+export function demoDownload(res: Response, image: Buffer, position: number) {
+  checkDemoImage(image);
   function* chunks() {
     for (let i = 0; i < image.length; i += 16384) yield image.subarray(i, i + 16384);
   }

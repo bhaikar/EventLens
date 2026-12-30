@@ -1,3 +1,4 @@
+import { extractStored } from "./zipReader.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -58,6 +59,7 @@ async function call(cookie, method, path, body = {}, status = 200, csrf = "1") {
     }
     return value.split(";")[0];
   }
+  if (response.headers.get("content-type") === "application/zip") return Buffer.from(await response.arrayBuffer());
   if (response.headers.get("content-type").startsWith("image/")) return Buffer.from(await response.arrayBuffer());
   return (await response.json()).data;
 }
@@ -258,6 +260,27 @@ test("expired sessions and rotated, disabled, expired, archived or deleted event
     await call(g, "GET", image, {}, 401);
     if (action !== "session") await call(null, "POST", "/guest-sessions", { token: event.token }, 404);
   }
+});
+
+test("ZIP requires all selected matches in this session and current consent", async () => {
+  const g = await participate(a);
+  const other = await participate(b);
+  await submit(g, "Leo");
+  await submit(other, "Mira");
+  await terminal(g);
+  await terminal(other);
+  const matchIds = (await gallery(g)).items.map(item => item.id);
+  const foreign = (await gallery(other)).items[0].id;
+  const path = "/guest-photos/download-zip";
+  await call(g, "POST", path, { matchIds: [matchIds[0], foreign] }, 404);
+  const entries = extractStored(await call(g, "POST", path, { matchIds }));
+  assert.equal(entries.length, 3);
+  for (const [i, entry] of entries.entries()) {
+    const preview = await call(g, "GET", "/guest-gallery/" + matchIds[i] + "/preview");
+    assert.ok(entry.data.equals(preview));
+  }
+  await call(g, "POST", "/guest-consent/withdraw");
+  await call(g, "POST", path, { matchIds }, 403);
 });
 
 test("queued discovery recovers after Redis, worker and API restart, database outage denies reads", async () => {

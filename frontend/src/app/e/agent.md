@@ -13,3 +13,7 @@ Preserve the event-scoped invitation boundary and retry after failure.
 ## Part 9.1
 
 Keep the existing invitation shell. Recheck stored matches at the API on every download.
+
+## Part 9.2
+
+A changed session must clear guest selections. Check selection caps and removal at phone widths.

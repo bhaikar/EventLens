@@ -13,3 +13,7 @@ Show cancellation and service failures, restore the failed persona and retain si
 ## Part 9.1
 
 Gallery.tsx shares one pending transfer across cards and dialog. Test Enter activation and failure messages. Keep URLs temporary and report browser initiation only.
+
+## Part 9.2
+
+Gallery.tsx provides selection and shared pending state. zip.ts bounds reads, checks the footer and revokes Blob URLs. Verify keyboard and touch at 1440, 390 and 360.

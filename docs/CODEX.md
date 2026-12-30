@@ -51,7 +51,11 @@ Verify [both synthetic providers](ai-provider-integration.md), [consent and queu
 
 ## Part 9.1 - Individual synthetic guest downloads
 
-Verify the [download lifecycle](guest-downloads.md), ownership and revocation checks, private WebP response, rate limits, interrupted stream cleanup and keyboard controls at desktop and phone widths. Do not expose originals or introduce history or bulk transfer. Stop before Part 9.2.
+Verify the [download lifecycle](guest-downloads.md), ownership and revocation checks, private WebP response, rate limits, interrupted stream cleanup and keyboard controls at desktop and phone widths. Do not expose originals or introduce history or bulk transfer.
+
+## Part 9.2 - Guest ZIP downloads
+
+Verify [bounded ZIP delivery](bulk-downloads.md), all-or-nothing selection, entry-level permission checks, cancellation, independent extraction and responsive controls. Preserve individual demo downloads. Stop before Part 9.3.
 
 ## Deferred
 

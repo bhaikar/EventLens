@@ -99,3 +99,19 @@
 .gp .gp-download button.link { width: 100%; min-height: 44px; justify-content: center; border-radius: 10px; margin-top: 8px; color: #4531a5; background: #efedff; }
 .gp-view .gp-download { text-align: center; max-width: 360px; width: 100%; margin: 0 auto; }
 .gp-view .gp-download small { color: white; }
+
+.gp-select, .gp-selection { margin-bottom: 18px; }
+.gp-selection { border: 1px solid #dce0fa; padding: 8px 16px 14px; border-radius: 16px; background: #f6f7ff; }
+.gp-selection .gp-line, .gp-choices { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+.gp-choices .primary, .gp-choices .secondary { margin-left: auto; min-height: 44px; padding: 10px 15px; }
+.gp-selection [role]:not(:empty) { margin-top: 10px; font-size: 14px; }
+.gp-selection [role=alert] { color: #97233e; }
+.gp-grid .gp-picked { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.gp-check { display: flex; gap: 8px; padding: 0 12px; align-items: center; min-height: 46px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.gp-check input { width: 20px; height: 20px; accent-color: var(--blue); }
+.gp-picked .gp-check { background: var(--soft); color: var(--blue); }
+@media (max-width: 600px) {
+  .gp-selection { padding: 6px 10px 12px; }
+  .gp-selection .gp-line, .gp-choices { justify-content: space-between; font-size: 14px; gap: 0 6px; }
+  .gp-choices .primary, .gp-choices .secondary { width: 100%; }
+}

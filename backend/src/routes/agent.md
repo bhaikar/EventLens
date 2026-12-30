@@ -25,3 +25,7 @@ Keep portal writes behind Origin, JSON and CSRF checks. Apply guest authenticati
 ## Part 9.1
 
 Apply IP and authenticated session rate limits to guest-photos downloads. Preserve guestAuth and requireParticipation. Never mount on the organiser router.
+
+## Part 9.2
+
+Protect POST /guest-photos/download-zip with portal CSRF, 2 KiB JSON, authenticated participation, independent IP and session limits and no-store.

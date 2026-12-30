@@ -36,4 +36,8 @@ Keep one simulated guest interface for both providers. Verify retry, cancellatio
 
 ## Part 9.1
 
-Keep demo downloads limited to a single card or viewer action. Check keyboard, narrow widths and errors. No bulk or original downloads.
+Keep demo downloads limited to a single card or viewer action. Check keyboard, narrow widths and errors. Keep organiser originals private.
+
+## Part 9.2
+
+Preserve individual downloads while selecting bounded demo ZIPs. Verify touch, keyboard, retry and cancellation.

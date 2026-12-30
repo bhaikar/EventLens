@@ -39,3 +39,7 @@ No service secrets or direct Python requests. Use existing guest endpoints for s
 ## Part 9.1
 
 Use credentialed guest fetch with current context for demo attachments. Never persist session data or claim a completed save.
+
+## Part 9.2
+
+Keep selections in memory and enforce the server count and browser byte ceiling. Never persist match IDs.

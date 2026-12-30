@@ -1,5 +1,7 @@
 # Run EventLens AI locally on Windows
 
+[Guest ZIP downloads](docs/bulk-downloads.md) use the existing API and frontend. Install backend dependencies with `npm.cmd --prefix backend ci` after pulling. With Docker available rebuild the backend as below. In a demo gallery choose **Select photos**, check posters, then **Download selected (ZIP)**. No extra service is needed.
+
 [Individual guest demo downloads](docs/guest-downloads.md) use the existing API. Follow [demo setup](docs/guest-portal.md), open the gallery and choose Download on a card or in the viewer. Rebuild changed backend code with `docker compose build backend` then `docker compose up -d --wait backend` when Docker and RAM permit. No Python service is needed to download stored results.
 
 [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default.
