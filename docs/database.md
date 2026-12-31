@@ -1,5 +1,9 @@
 # MongoDB and persistence
 
+## Part 9.3 · Guest downloads
+
+The [downloadactivities collection](download-history.md) uses an absolute TTL index, unique transfer UUID, scoped history cursor and event/time indexes. Both Event.allowIndividualDownloads and Event.allowBulkDownloads default to true without a backfill. [Daily analytics](download-analytics.md) use MongoDB 8 aggregation directly on retained rows.
+
 A MongoDB database holds collections. Collections hold documents with named fields, stored in BSON, a binary representation that supports types such as dates. A fictional connectivity marker could look like this.
 
 ```json

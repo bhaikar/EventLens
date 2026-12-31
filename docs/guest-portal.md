@@ -1,5 +1,9 @@
 # Part 7 · The guest portal
 
+## Part 9.3 · Guest downloads
+
+Open the demo gallery to view and clear [download history](download-history.md). Repeating a selection requires every original match and current event permission.
+
 Follow the [laptop profile](resource-management.md). Build changed images sequentially with docker compose build backend followed by docker compose build worker before startup.
 
 The signed event invitation at /e/[guestToken] opens without an organiser account. It shows the cover, event name, date, optional venue and invitation availability. A regular invitation gives event information and a route to manual assistance. Only a purpose-built local demonstration event can offer simulated personal results.

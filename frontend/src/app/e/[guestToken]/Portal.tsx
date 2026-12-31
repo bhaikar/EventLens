@@ -190,7 +190,7 @@ export function Portal({ event }: { event: PublicEvent }) {
           {back}<h1>{screen === "privacy" ? "Privacy centre" : "Your participation"}</h1>
           <p><strong>{session?.consent ?? "No guest session"}</strong> · {demo ? "Simulated discovery only" : "Event information only"}</p>
           <h3>What we use</h3>
-          <p>We use a temporary guest cookie and store a random session reference, your event, choices, times, demo results and report counts. Organisers see totals only. No name, email, camera or selfie is needed.</p>
+          <p>We use a temporary guest cookie and store a random session reference, your event, choices, times, demo results and report counts. We also keep temporary download history for repeats and event totals. Withdrawal clears this history. Organisers see totals only. No name, email, camera or selfie is needed.</p>
           <p>Preset matches use synthetic images. Participation gives no permission for facial recognition or future biometric processing.</p>
           <h3>Your controls</h3>
           <p>Access lasts up to {visit.minutes} minutes or until the invitation closes. Expired records are automatically removed. Withdraw to clear results, or delete your session data immediately. Ending a session clears results and retains the session record until expiry.</p>
@@ -228,10 +228,10 @@ export function Portal({ event }: { event: PublicEvent }) {
           {back}<div className="gp-check"><Check/></div><strong>Discovery completed</strong>
           <h1>{request.count ? request.count + (request.count === 1 ? " demo match" : " demo matches") : "No matches found"}</h1>
           <p>{request.count ? "Your synthetic collection for " + request.persona + " is ready." : "This profile has no remaining matches. You can ask the organiser for help."}</p>
-          {!!request.count && <button className="primary" onClick={() => setScreen("gallery")}>Open demo gallery<Images size={18}/></button>}
+          {<button className="primary" onClick={() => setScreen("gallery")}>{request.count ? "Open demo gallery" : "View download history"}<Images size={18}/></button>}
         </section>}
         {screen === "gallery" && <section className="gp-sheet wide">
-          {items && session ? <Gallery key={session.context} maxZipPhotos={maxZipPhotos} context={session.context} items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
+          {items && session ? <Gallery downloads={visit.downloads} key={session.context} maxZipPhotos={maxZipPhotos} context={session.context} items={items} home={home} busy={busy} remove={remove}/> : <p role="status">Preparing your gallery…</p>}
         </section>}
         {screen === "help" && <section className="gp-sheet">{back}<h1>Ask the event team</h1>
           <p>Visit the welcome desk or contact the organiser through your original invitation. Mention the time, location and activity so they can help you manually.</p>

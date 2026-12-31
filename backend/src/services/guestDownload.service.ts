@@ -32,6 +32,7 @@ export async function deliverDownload(res: Response, source: Readable, bytes: nu
   };
   source.once("error", onError);
   try {
+    res.locals.transferBytes = bytes;
     res.set({
       "Content-Type": "image/webp",
       "Content-Disposition": 'attachment; filename="' + filename + '"',

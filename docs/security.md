@@ -1,5 +1,9 @@
 # Account and event security
 
+## Part 9.3 · Guest downloads
+
+[History](download-history.md) is scoped to the live demo event, guest session and consent. A transfer UUID is never a download credential. Write protection and throttles apply to removal. Event settings and daily totals require the authenticated owner. Small counts can be revealing, so keep reports private. Tracking failure cannot relax gallery access.
+
 ## Passwords and input
 
 - Argon2id uses 19 MiB of memory, two iterations and one lane. Its memory cost makes large numbers of guesses more expensive. See the [OWASP password storage guide](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).

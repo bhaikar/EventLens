@@ -1,5 +1,9 @@
 # EventLens AI architecture
 
+## Part 9.3 · Guest downloads
+
+The existing Express gallery handlers open one [activity](download-history.md) after authorisation and admission. HTTP finish or close triggers a conditional MongoDB update. Guest pages read their own scoped selections. The event manager reads [UTC aggregates](download-analytics.md) and changes independent WebP and ZIP permissions. No history queue or additional service runs.
+
 The application has two separate workspaces. The public demo at / edits browser data. The account pages use Express and MongoDB. Both dashboards display status checks.
 
 ## Part 4 data paths

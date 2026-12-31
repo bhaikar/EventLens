@@ -8,7 +8,7 @@ export type GuestSession = {
   discovery: null | { id: string; persona: string; count: number;
     status: "Pending" | "Queued" | "Processing" | "Completed" | "Failed" | "Cancelled" };
 };
-export type Visit = { demo: boolean; minutes: number; invitationExpiresAt: string | null; session: GuestSession | null };
+export type Visit = { downloads: { allowIndividualDownloads: boolean; allowBulkDownloads: boolean }; demo: boolean; minutes: number; invitationExpiresAt: string | null; session: GuestSession | null };
 export class GuestError extends Error {
   status: number;
   constructor(status: number, message: string) { super(message); this.status = status; }

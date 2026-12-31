@@ -17,3 +17,7 @@ Keep the existing invitation shell. Recheck stored matches at the API on every d
 ## Part 9.2
 
 A changed session must clear guest selections. Check selection caps and removal at phone widths.
+
+## Part 9.3
+
+History belongs to the current invitation context. Reuse the gallery transfer handlers.

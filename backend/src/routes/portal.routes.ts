@@ -1,3 +1,4 @@
+import { history } from "../controllers/history.controller.ts";
 import { observeZip, zipSettings } from "../services/guestZip.service.ts";
 import { z } from "zod";
 import { observeDownload } from "../services/guestDownload.service.ts";
@@ -20,8 +21,9 @@ export function portalRoutes(origin: string, secure: boolean, links: GuestLinks,
   router.post(archive, observeZip, throttle(settings.GUEST_ZIP_IP_LIMIT));
   const download = "/guest-photos/:matchId/download";
   const limit = z.coerce.number().int().min(1).max(10000);
+  router.head(download, (_req, res) => { res.sendStatus(405); });
   router.get(download, observeDownload, throttle(limit.parse(process.env.GUEST_DOWNLOAD_IP_LIMIT ?? 60)));
-  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-photos", "/guest-discovery"],
+  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-photos", "/guest-discovery", "/guest-downloads"],
     throttle(360), protectWrites(origin), json({ limit: "2kb" }), async (_req, res, next) => {
       res.set({ "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, noarchive" });
       if (!await ping()) throw new HttpError(503, "Guest service unavailable.");
@@ -31,15 +33,20 @@ export function portalRoutes(origin: string, secure: boolean, links: GuestLinks,
   router.post("/guest-sessions", throttle(30), controller.create);
   router.delete("/guest-sessions/me", controller.logout);
   router.delete("/guest-sessions/data", controller.erase);
-  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-photos", "/guest-discovery"], guestAuth(!!jobs));
+  router.use(["/guest-sessions", "/guest-consent", "/guest-gallery", "/guest-photos", "/guest-discovery", "/guest-downloads"], guestAuth(!!jobs));
   router.get("/guest-sessions/me", controller.me);
   router.get("/guest-consent", controller.me);
   router.post("/guest-consent", controller.consent);
   router.post("/guest-consent/withdraw", controller.withdraw);
-  router.use(["/guest-gallery", "/guest-photos", "/guest-discovery"], requireParticipation);
+  router.use(["/guest-gallery", "/guest-photos", "/guest-discovery", "/guest-downloads"], requireParticipation);
   router.post("/guest-discovery", throttle(30), controller.start);
   router.get("/guest-discovery/:requestId", controller.status);
   router.delete("/guest-discovery/:requestId", controller.cancel);
+  if (jobs) {
+    const handler = history(jobs, settings.GUEST_ZIP_MAX_PHOTOS);
+    router.use("/guest-downloads", throttle(90));
+    router.route("/guest-downloads/history{/:activityId}").get(handler).delete(handler);
+  }
   router.get("/guest-gallery", controller.gallery);
   router.post(archive, rateLimit({
     limit: settings.GUEST_ZIP_SESSION_LIMIT, windowMs: 60000, standardHeaders: "draft-8", legacyHeaders: false,

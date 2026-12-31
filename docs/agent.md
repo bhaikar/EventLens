@@ -61,3 +61,7 @@ Maintain guest-downloads.md alongside guest-authorisation.md. Distinguish byte i
 ## Part 9.2
 
 Keep bulk-downloads.md aligned with the route, caps, timeout and browser checks. Separate HTTP substitutes from real database verification.
+
+## Part 9.3
+
+Keep download-history.md and download-analytics.md consistent with guest permissions, TTL, recovery and the owner report.

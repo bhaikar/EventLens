@@ -1,5 +1,9 @@
 # Guest privacy and retention
 
+## Part 9.3 · Guest downloads
+
+Temporary [download history](download-history.md) uses a separate seven-day default TTL. Expired sessions lose history access. Withdrawal, erasure, clearing and event deletion remove associated rows and reduce aggregate totals. Ending access cannot recall saved files.
+
 The local demonstration collects no guest name, email, phone number, camera input or biometric information. It uses fictional profiles. The raw session cookie stays in the browser and is never part of a JSON response. Keep invitation URLs and application environment files private.
 
 | Data | Retention and removal |

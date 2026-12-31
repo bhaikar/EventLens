@@ -1,5 +1,9 @@
 # EventLens AI milestones
 
+## Part 9.3 · Guest downloads
+
+Acceptance covers authorised WebP and ZIP activity, guest-only cursor history and erasure, fresh permission checks for repeats, owner-only daily counts, individual and ZIP switches, TTL expiry and bounded reconciliation. Read [history](download-history.md) and [analytics](download-analytics.md). Keep inference disabled. Stop before Part 10.1.
+
 Read [the project rules](../AGENTS.md), [checkpoint guide](../agent.md) and [README](../README.md) before editing. Work on one explicitly requested part. Stop at its acceptance criteria and explain one concrete data flow.
 
 ## All milestones · Device constraints
@@ -55,7 +59,7 @@ Verify the [download lifecycle](guest-downloads.md), ownership and revocation ch
 
 ## Part 9.2 - Guest ZIP downloads
 
-Verify [bounded ZIP delivery](bulk-downloads.md), all-or-nothing selection, entry-level permission checks, cancellation, independent extraction and responsive controls. Preserve individual demo downloads. Stop before Part 9.3.
+Verify [bounded ZIP delivery](bulk-downloads.md), all-or-nothing selection, entry-level permission checks, cancellation, independent extraction and responsive controls. Preserve individual demo downloads. Part 9.3 follows separately.
 
 ## Deferred
 

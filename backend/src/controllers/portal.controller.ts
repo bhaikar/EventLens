@@ -1,3 +1,5 @@
+import { permissions, track } from "../services/activity.service.ts";
+import { DownloadActivity } from "../models/DownloadActivity.ts";
 import { selectedIds, zipSender, zipSettings } from "../services/guestZip.service.ts";
 import { demoDownload } from "../services/guestDownload.service.ts";
 import { providerName } from "../providers/simulation.ts";
@@ -41,7 +43,7 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
       res.cookie(cookie, raw, { ...flags, expires: expiresAt });
       res.status(201);
     }
-    ok(res, { demo, minutes: settings.minutes, invitationExpiresAt: event.guestLinkExpiresAt,
+    ok(res, { demo, downloads: permissions(event), minutes: settings.minutes, invitationExpiresAt: event.guestLinkExpiresAt,
       session: guest ? safeSession(guest, demo) : null });
   };
 
@@ -58,6 +60,7 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
       : await GuestSession.findOneAndUpdate(scope(guest), {
         $set: { status: "Revoked", revokedAt: new Date() }, $unset: { discovery: 1 },
       });
+    if (erase) await DownloadActivity.deleteMany({ eventId: guest.eventId, guestSessionRef: guest._id });
     res.clearCookie(cookie, flags);
     void jobs?.discard(previous?.discovery?.key);
     ok(res, { deleted: erase, ended: true });
@@ -85,6 +88,7 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     const before = await GuestSession.findOneAndUpdate({ ...scope(guest), "consent.status": "Accepted" },
       { $set: { "consent.status": "Withdrawn", "consent.withdrawnAt": new Date() }, $unset: { discovery: 1 } });
     if (!before) throw changed();
+    await DownloadActivity.deleteMany({ eventId: guest.eventId, guestSessionRef: guest._id, consentRef: guest.consent._id });
     void jobs?.discard(before.discovery?.key);
     ok(res, { ...safeSession(guest, demo), consent: "Withdrawn", discovery: null });
   };
@@ -143,8 +147,11 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
       if (!ids.every(key => items.some(item => item.id === key))) throw missing();
       return sendZip(res, {
         ids,
+        accept: () => track(res, guest, "zip", ids),
         async verify(keys) {
-          if (!(await currentEvent(guest))?.syntheticDemo) throw missing();
+          const event = await currentEvent(guest);
+          if (!event?.syntheticDemo) throw missing();
+          if (!permissions(event).allowBulkDownloads) throw new HttpError(403, "ZIP downloads disabled.");
           if (!await GuestSession.exists({ $and: keys.map(filter) })) throw missing();
         },
         render: key => jobs.provider.image(d, key, true),
@@ -163,8 +170,18 @@ export function portalController(links: GuestLinks, secure: boolean, jobs?: Disc
     }
     const kind = req.params.kind;
     if (!download && kind !== "thumbnail" && kind !== "preview") throw missing();
+    async function verify(key: string) {
+      const event = await currentEvent(guest);
+      if (!event?.syntheticDemo || !await GuestSession.exists(filter(key))) throw missing();
+      if (download && !permissions(event).allowIndividualDownloads) throw new HttpError(403, "Downloads disabled.");
+    }
+    if (download) {
+      await verify(id);
+      await track(res, guest, "individual", [id]);
+    }
     const image = await jobs.provider.image(d, id, download || kind === "preview");
-    if (!image || !await GuestSession.exists(filter(id)) || !(await currentEvent(guest))?.syntheticDemo) throw missing();
+    if (!image) throw missing();
+    await verify(id);
     if (download) return demoDownload(res, image, d.matches.findIndex(match => match.key === id) + 1);
     res.set({ "Cross-Origin-Resource-Policy": "same-site", "Cache-Control": "private, no-store" }).type("webp").send(image);
   };

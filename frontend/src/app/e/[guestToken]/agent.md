@@ -17,3 +17,7 @@ Gallery.tsx shares one pending transfer across cards and dialog. Test Enter acti
 ## Part 9.2
 
 Gallery.tsx provides selection and shared pending state. zip.ts bounds reads, checks the footer and revokes Blob URLs. Verify keyboard and touch at 1440, 390 and 360.
+
+## Part 9.3
+
+History.tsx filters, pages and clears temporary selections. Refresh after transfer or permission changes and test unavailable selections.

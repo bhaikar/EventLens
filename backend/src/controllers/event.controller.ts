@@ -1,3 +1,4 @@
+import { DownloadActivity } from "../models/DownloadActivity.ts";
 import type { RequestHandler } from "express";
 import { Photo } from "../models/Photo.ts";
 import { Event, organiserView } from "../models/Event.ts";
@@ -52,5 +53,6 @@ export const remove: RequestHandler = async (req, res) => {
   const where = owned(res.locals.organiser._id, req.params.eventId);
   found(await Event.findOneAndDelete(where));
   await Photo.updateMany({ eventId: where._id, ownerId: where.ownerId }, { deletePending: true });
+  await DownloadActivity.deleteMany({ eventId: where._id });
   res.json({ ok: true, data: { deleted: true } });
 };

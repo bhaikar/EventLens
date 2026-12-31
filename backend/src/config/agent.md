@@ -21,3 +21,7 @@ redis.ts validates queue settings. Producers have bounded commands and workers r
 ## Part 7 · Guest portal
 
 guest.ts controls the development-only switch, session lifetime and purpose-specific notice. Build the GuestSession TTL and request indexes with the other application indexes.
+
+## Part 9.3
+
+Initialise activity indexes including TTL alongside guest sessions. Keep MongoDB credentials private.

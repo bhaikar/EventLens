@@ -1,4 +1,8 @@
-# EventLens AI · Part 9.2
+# EventLens AI · Part 9.3
+
+## Part 9.3 · Guest downloads
+
+Guest galleries now include temporary history, repeat downloads and removal. Event owners can allow WebP and ZIP separately and inspect aggregate UTC activity under Guest downloads. See [download history](docs/download-history.md), [download analytics](docs/download-analytics.md) and [local startup](run.md).
 
 [Guest ZIP downloads](docs/bulk-downloads.md) allow guests to select approved demo photos and save one bounded archive.
 

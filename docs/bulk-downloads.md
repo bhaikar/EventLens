@@ -1,5 +1,9 @@
 # Part 9.2 · Download selected demo photos
 
+## Part 9.3 · Guest downloads
+
+One ZIP creates one [history entry](download-history.md) after capacity and access checks. The server rechecks allowBulkDownloads throughout rendering. Only a finished ZIP adds delivered photographs or bytes to the [report](download-analytics.md).
+
 Open a [synthetic demo gallery](guest-portal.md). Choose **Select photos**, check individual posters or select all within the limit, then choose **Download selected (ZIP)**. Clear selection keeps the mode open. Exit selection clears the choices. The gallery drops unavailable matches and resets on session change. The [individual download](guest-downloads.md) is still available on each card and in the viewer.
 
 ## Lifecycle

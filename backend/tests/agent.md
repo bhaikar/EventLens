@@ -41,3 +41,7 @@ guestDownload.test.mjs uses real HTTP and Sharp with stubbed database methods. g
 ## Part 9.2
 
 guestZip.test.mjs uses stubbed persistence with real HTTP. zipReader.mjs uses Python zipfile for independent extraction. Run guest.integration.mjs with disposable Docker services separately.
+
+## Part 9.3
+
+activity.test.mjs exercises terminal state races. guest.integration.mjs checks actual scoped queries, aggregates and controls on disposable Docker services.

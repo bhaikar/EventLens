@@ -29,3 +29,7 @@ Apply IP and authenticated session rate limits to guest-photos downloads. Preser
 ## Part 9.2
 
 Protect POST /guest-photos/download-zip with portal CSRF, 2 KiB JSON, authenticated participation, independent IP and session limits and no-store.
+
+## Part 9.3
+
+Keep guest history behind guestAuth, participation, rate and write guards. Use organiser middleware for analytics and settings.

@@ -45,6 +45,7 @@ export const observeZip: RequestHandler = (_req, res, next) => {
 
 type Selection = {
   ids: string[];
+  accept?: () => Promise<void>;
   verify: (ids: string[]) => Promise<void>;
   render: (id: string) => Promise<Buffer | null>;
 };
@@ -77,6 +78,8 @@ async function produce(res: Response, settings: Settings, plan: Selection, signa
   try {
     await plan.verify(plan.ids);
     signal.throwIfAborted();
+    await plan.accept?.();
+    signal.throwIfAborted();
     log("guest_zip_started", { count: plan.ids.length });
     for (const [index, id] of plan.ids.entries()) {
       signal.throwIfAborted();
@@ -104,6 +107,7 @@ async function produce(res: Response, settings: Settings, plan: Selection, signa
     zip.end();
     if (!final) throw Error("Incomplete ZIP");
     await flush();
+    res.locals.transferBytes = outputBytes;
     res.end();
     await finished(res, { cleanup: true });
   } finally {

@@ -45,3 +45,7 @@ Protect GET /api/v1/guest-photos/:matchId/download through the portal router. Ke
 ## Part 9.2
 
 Install pinned fflate via npm ci. Keep ZIP streaming sequential. The independent extraction test uses Python 3.12 on Windows. Run npm run check.
+
+## Part 9.3
+
+DOWNLOAD_HISTORY_RETENTION_DAYS configures temporary synthetic transfer rows. Run check then the isolated guest integration suite.

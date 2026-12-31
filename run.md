@@ -1,5 +1,19 @@
 # Run EventLens AI locally on Windows
 
+## Part 9.3 · Guest downloads
+
+From the project root on an existing Windows installation with Docker Desktop running, check available RAM and run each command separately. Skip demo:enable if already enabled.
+
+```powershell
+npm.cmd --prefix backend run demo:enable
+docker compose config --quiet
+docker compose build backend
+docker compose up -d --scale worker=1 --wait
+npm.cmd --prefix frontend run dev
+```
+
+Use http://127.0.0.1:3000/dashboard to open a fictional demo, publish it and generate its invitation. Accept participation, select Leo, open the gallery and try both download formats. Check Download history, then refresh Guest downloads in event management. See [the exercise](docs/download-analytics.md). Optional DOWNLOAD_HISTORY_RETENTION_DAYS in backend/.env defaults to 7. Recreate the backend after changing it. Stop Next with Ctrl+C and use docker compose stop for this stack. Keep the volumes.
+
 [Guest ZIP downloads](docs/bulk-downloads.md) use the existing API and frontend. Install backend dependencies with `npm.cmd --prefix backend ci` after pulling. With Docker available rebuild the backend as below. In a demo gallery choose **Select photos**, check posters, then **Download selected (ZIP)**. No extra service is needed.
 
 [Individual guest demo downloads](docs/guest-downloads.md) use the existing API. Follow [demo setup](docs/guest-portal.md), open the gallery and choose Download on a card or in the viewer. Rebuild changed backend code with `docker compose build backend` then `docker compose up -d --wait backend` when Docker and RAM permit. No Python service is needed to download stored results.

@@ -1,3 +1,4 @@
+import { DownloadActivity } from "../src/models/DownloadActivity.ts";
 import { extractStored } from "./zipReader.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -222,16 +223,20 @@ test("consent changes, expiry, withdrawal and immediate deletion deny old media"
 test("failed provider can retry, interrupted work can be cancelled and withdrawal wins a worker race", async () => {
   const g = await participate(a);
   const start = provider.start;
+  const cancelled = Promise.withResolvers();
   const release = Promise.withResolvers();
   try {
     provider.start = async () => { throw Error("fixture error"); };
     await submit(g);
     await terminal(g, "Failed");
-    provider.start = async input => { await release.promise; return start.call(provider, input); };
+    provider.start = async input => { await cancelled.promise; return start.call(provider, input); };
     await submit(g);
     const active = await terminal(g, "Processing");
     await call(g, "DELETE", "/guest-discovery/" + active.id);
     await terminal(g, "Cancelled");
+    // Release the cancelled job so the single worker can take the withdrawal race.
+    provider.start = async input => { await release.promise; return start.call(provider, input); };
+    cancelled.resolve();
     await submit(g);
     await terminal(g, "Processing");
     await call(g, "POST", "/guest-consent/withdraw");
@@ -240,7 +245,7 @@ test("failed provider can retry, interrupted work can be cancelled and withdrawa
     assert.equal((await me(g)).discovery, null);
     await gallery(g, 403);
     assert.ok(!(await GuestSession.findOne(session(g))).discovery);
-  } finally { release.resolve(); provider.start = start; }
+  } finally { cancelled.resolve(); release.resolve(); provider.start = start; }
 });
 
 test("expired sessions and rotated, disabled, expired, archived or deleted events fail closed", async () => {
@@ -297,4 +302,102 @@ test("queued discovery recovers after Redis, worker and API restart, database ou
   try { await gallery(g, 503); } finally { docker("unpause", mongo); }
   for (let i = 0; i < 25 && !await pingDatabase(); i++) await wait(500);
   assert.equal((await gallery(g)).items.length, 3);
+});
+
+test("retained downloads use live permissions, scoped history and owner-only daily totals", async () => {
+  await DownloadActivity.createIndexes();
+  const indexes = await DownloadActivity.collection.indexes();
+  assert.ok(indexes.some(i => i.key.expiresAt && i.expireAfterSeconds === 0));
+  assert.ok(indexes.some(i => i.key.transferId && i.unique));
+  const event = await invitation(alice);
+  const stats = event.path + "/download-analytics";
+  const settings = event.path + "/download-settings";
+  const history = "/guest-downloads/history";
+  const g = await participate(event);
+  const peer = await participate(event);
+  const foreign = await participate(b);
+  const get = (path = history) => call(g, "GET", path);
+  await call(null, "GET", history, {}, 401);
+  await call(bob, "GET", stats, {}, 404);
+  await call(bob, "PATCH", settings, { allowBulkDownloads: false }, 404);
+  await call(alice, "PATCH", settings, { allowBulkDownloads: "false" }, 400);
+  await call(alice, "PATCH", settings, { name: "Rename" }, 400);
+  await call(alice, "PATCH", settings, { allowBulkDownloads: false }, 403, "");
+  await call(alice, "GET", stats + "?from=2001-01-01&to=2001-01-02", {}, 400);
+  const empty = await call(alice, "GET", stats);
+  assert.equal(empty.totals.percent, 0);
+  assert.equal(empty.settings.allowIndividualDownloads, true);
+  await submit(g, "Leo");
+  await terminal(g);
+  const matchIds = (await gallery(g)).items.map(m => m.id);
+  const single = "/guest-photos/" + matchIds[0] + "/download";
+  const zip = "/guest-photos/download-zip";
+  const image = await get(single);
+  const archive = await call(g, "POST", zip, { matchIds });
+  for (let i = 0; i < 30 && (await get(history + "?status=completed")).items.length < 2; i++) await wait(50);
+  const first = await get(history + "?limit=1");
+  assert.ok(first.next);
+  const second = await get(history + "?limit=1&cursor=" + encodeURIComponent(first.next));
+  assert.equal(second.next, null);
+  assert.equal(first.items[0].type, "zip");
+  assert.equal(second.items[0].type, "individual");
+  assert.equal(first.items[0].bytes, archive.length);
+  assert.equal(second.items[0].bytes, image.length);
+  const entry = history + "/" + first.items[0].id;
+  assert.deepEqual((await get(entry)).repeatIds, matchIds);
+  for (const other of [peer, foreign]) {
+    assert.deepEqual((await call(other, "GET", history)).items, []);
+    await call(other, "GET", entry, {}, 404);
+    await call(other, "DELETE", entry, {}, 404);
+  }
+  for (const query of ["?cursor=bad", "?limit=21", "?status=unknown", "?guest=other"])
+    await call(g, "GET", history + query, {}, 400);
+  assert.equal((await get(history + "?type=zip&status=completed")).items.length, 1);
+  const report = await call(alice, "GET", stats + "?range=today");
+  assert.deepEqual(report.totals, { accepted: 2, individual: 1, zip: 1, completed: 2,
+    interrupted: 0, failed: 0, requested: 4, delivered: 4, bytes: image.length + archive.length, percent: 100 });
+  assert.equal(report.daily.length, 1);
+  assert.doesNotMatch(JSON.stringify(report), /guestSessionRef|transferId|matchIds|consentRef|_id/);
+  const toggle = enabled => call(alice, "PATCH", settings, { allowIndividualDownloads: enabled, allowBulkDownloads: enabled });
+  await toggle(false);
+  assert.equal((await gallery(g)).items.length, 3);
+  assert.ok((await get()).items.every(row => row.reason && !row.repeatIds.length));
+  await call(g, "GET", single, {}, 403);
+  await call(g, "POST", zip, { matchIds }, 403);
+  assert.equal((await get()).items.length, 2);
+  await toggle(true);
+  assert.ok(image.equals(await get(single)));
+  assert.equal(extractStored(await call(g, "POST", zip, { matchIds: (await get(entry)).repeatIds })).length, 3);
+  assert.equal((await get()).items.length, 4);
+  await call(g, "DELETE", "/guest-gallery/" + matchIds[0]);
+  assert.ok((await get()).items.every(row => row.reason));
+  await call(g, "GET", single, {}, 404);
+  await call(g, "DELETE", history, {}, 403, "");
+  await call(g, "DELETE", entry);
+  await call(g, "GET", entry, {}, 404);
+  await DownloadActivity.updateOne({ transferId: second.items[0].id }, { expiresAt: new Date(0) });
+  assert.equal((await get()).items.length, 2);
+  assert.equal((await call(alice, "GET", stats)).totals.accepted, 2);
+  await DownloadActivity.updateMany({ eventId: event.id, expiresAt: { $gt: new Date() } },
+    { status: "started", startedAt: new Date(Date.now() - 360000), deliveredPhotoCount: 0, $unset: { bytesTransferred: 1 } });
+  assert.equal((await get(history + "?status=interrupted")).items.length, 2);
+  await call(g, "DELETE", history);
+  assert.equal((await get()).items.length, 0);
+  const next = "/guest-photos/" + matchIds[1] + "/download";
+  await get(next);
+  await call(g, "POST", "/guest-consent/withdraw");
+  await call(g, "GET", next, {}, 403);
+  await call(g, "GET", history, {}, 403);
+  assert.equal(await DownloadActivity.countDocuments({ eventId: event.id }), 0);
+  await submit(peer, "Leo");
+  await terminal(peer);
+  const peerPhoto = "/guest-photos/" + (await gallery(peer)).items[0].id + "/download";
+  await call(peer, "GET", peerPhoto);
+  await call(alice, "POST", event.path + "/guest-link");
+  await call(peer, "GET", history, {}, 401);
+  await call(peer, "GET", peerPhoto, {}, 401);
+  await call(alice, "DELETE", event.path);
+  assert.equal(await DownloadActivity.countDocuments({ eventId: event.id }), 0);
+  await GuestSession.updateOne(session(foreign), { expiresAt: new Date(0) });
+  await call(foreign, "GET", history, {}, 401);
 });

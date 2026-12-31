@@ -29,3 +29,7 @@ Use the shared gallery handler to verify consent, exact fixture and live event a
 ## Part 9.2
 
 Use the same session, discovery and match filter for previews, individual downloads and every ZIP entry. Reject mixed selections before streaming.
+
+## Part 9.3
+
+Scope history by consent, session and event. Guest removal, withdrawal and event deletion clean up history. Return daily totals only to owners.

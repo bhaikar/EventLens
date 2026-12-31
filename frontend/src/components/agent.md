@@ -29,3 +29,7 @@ UploadQueue polls bounded selections, PhotoGallery refreshes active albums and r
 ## Part 7 · Guest portal
 
 CreateDemo and GuestAnalytics are authenticated organiser controls. Never show raw guest records. Verify activity counts for the current event only.
+
+## Part 9.3
+
+DownloadAnalytics shows owner-only UTC totals and updates download flags through the settings endpoint.

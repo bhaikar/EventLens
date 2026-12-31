@@ -41,3 +41,7 @@ Route guest downloads through shared media authorisation and the bounded WebP se
 ## Part 9.2
 
 Guest ZIP downloads share the live match filter. Preserve per-entry revalidation, CSRF and synthetic-only rendering.
+
+## Part 9.3
+
+Keep activity tracking independent from permission decisions. Verify conditional updates and owner aggregation.

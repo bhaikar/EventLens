@@ -29,3 +29,7 @@ photos.ts expects 202 and exposes separate phases. event-api.ts combines cancell
 ## Part 7 · Guest portal
 
 guest-api.ts uses credentials, no-store and a custom CSRF header. Keep invitation and guest cookies out of client storage and error messages.
+
+## Part 9.3
+
+Visit includes effective download permissions. Keep settings types separate from ordinary event form inputs.

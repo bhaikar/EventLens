@@ -14,6 +14,8 @@ const schema = new Schema({
   category: { type: String, enum: categories, required: true },
   coverTheme: { type: String, enum: themes, default: "Wave" },
   status: { type: String, enum: statuses, default: "Draft" },
+  allowIndividualDownloads: { type: Boolean, default: true },
+  allowBulkDownloads: { type: Boolean, default: true },
   guestAccessEnabled: { type: Boolean, default: false },
   guestLinkExpiresAt: { type: Date, default: null },
   showVenueToGuests: { type: Boolean, default: false },

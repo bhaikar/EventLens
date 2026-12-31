@@ -43,3 +43,7 @@ Use credentialed guest fetch with current context for demo attachments. Never pe
 ## Part 9.2
 
 Keep selections in memory and enforce the server count and browser byte ceiling. Never persist match IDs.
+
+## Part 9.3
+
+Use the existing guest and organiser clients. Never treat history as permission.

@@ -109,4 +109,16 @@ Added individual synthetic guest downloads and independent limits. Frontend 7, b
 
 ## Part 9.2
 
-Added bounded ZIP streaming and guest selection. Frontend 7, backend 49 and Python 28 tests passed, both builds and Compose configurations passed. Chromium verified extracted downloads at 1440, 390 and 360 using in-memory records. Real database integration pending because Docker was unavailable. Stop before 9.3.
+Added bounded ZIP streaming and guest selection. Frontend 7, backend 49 and Python 28 tests passed, both builds and Compose configurations passed. Chromium verified extracted downloads at 1440, 390 and 360 using in-memory records. Real database integration pending because Docker was unavailable. Historical Part 9.2 checkpoint.
+
+## Part 9.3
+
+Use the history and analytics guides. Recheck isolated guest flows when changing tracking. Stop before Part 10.1.
+
+The guest gallery supports temporary history, filtering, repeats, single removal and clearing. Event owners can change individual and ZIP permissions and review retained UTC day totals. Existing events default to both enabled. DOWNLOAD_HISTORY_RETENTION_DAYS defaults to 7. No dependency or volume changes.
+
+Verified with Node 24. Both TypeScript checks and production builds passed. Frontend 7, backend 59 and Python 28 passed. Disposable Docker authentication, event and guest tests passed 27/27. The cancellation test releases the cancelled job before waiting for a second job on the single worker. MongoDB 8 removed an expired test row and preserved a live row with an accelerated TTL monitor. Both Compose configurations validated.
+
+Headless Chromium used the production Next build, a local test API, disposable MongoDB and Redis, and local_mock. The workflow covered discovery, WebP and ZIP contents, ZIP repeat, entry removal, owner totals, disabling and enabling both formats and clearing history. Gallery and management layouts fit 1440, 390 and 360 CSS pixels. The workflow spanned viewport sizes. Native phones and a live FastAPI run were not tested. Keep inference off. Stop before Part 10.1.
+
+Three targeted photo tests passed for private originals, gallery isolation and deletion recovery. The remaining photo suite, multi-worker run and benchmarks were not run. Existing Compose services were left running on their previous images. Rebuild the API as described in run.md.

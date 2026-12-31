@@ -37,3 +37,7 @@ Guest download controls belong only to the authorised gallery. Verify refresh an
 ## Part 9.2
 
 Keep bulk controls within the guest gallery. Verify empty and changed sessions.
+
+## Part 9.3
+
+Keep guest history separate from owner-only aggregate reporting.

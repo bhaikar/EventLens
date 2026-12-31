@@ -21,3 +21,7 @@ GuestSession embeds the consent decision, latest request and bounded synthetic m
 ## Part 8.2
 
 GuestSession discovery embeds the pinned provider and claim count. Preserve older mock records as local and retain consent filters.
+
+## Part 9.3
+
+DownloadActivity stores temporary selection handles and final counters. Preserve unique transfer and expiry indexes. Event download flags default on.

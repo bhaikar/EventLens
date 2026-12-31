@@ -41,3 +41,7 @@ Keep demo downloads limited to a single card or viewer action. Check keyboard, n
 ## Part 9.2
 
 Preserve individual downloads while selecting bounded demo ZIPs. Verify touch, keyboard, retry and cancellation.
+
+## Part 9.3
+
+Test the gallery and management download controls at desktop and phone widths. No client-side history storage.

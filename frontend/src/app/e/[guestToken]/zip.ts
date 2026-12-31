@@ -27,7 +27,7 @@ export async function requestZip(matchIds: string[], context: string, cancel: Ab
     const messages: Record<number, string> = {
       400: "Invalid selection. Clear your selection and try again.",
       401: "Session or invitation expired or revoked. Reopen your invitation.",
-      403: "Participation is unavailable. Review your participation.",
+      403: "ZIP downloads or participation are disabled.",
       404: "A selected photo is unavailable. Refresh the gallery.",
       413: "Selection too large. Choose fewer photos.",
       429: "Download limit reached. Wait a moment and retry.",

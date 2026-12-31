@@ -33,3 +33,7 @@ guestDownload.service.ts handles bounded demo WebPs, private attachment headers,
 ## Part 9.2
 
 guestZip.service.ts writes STORE entries sequentially with drain checks, byte caps and cancellation. Test early JSON and late stream aborts. Preserve shared image validation.
+
+## Part 9.3
+
+Track one accepted response, never upsert on close. ZIP byte totals include framing. Preserve all permission checks.

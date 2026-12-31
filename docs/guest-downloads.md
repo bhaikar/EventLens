@@ -1,6 +1,10 @@
 # Part 9.1 · Individual guest demo downloads
 
-A guest can save one available synthetic poster from a completed personal gallery. Both `local_mock` and `fastapi_mock` store the same kinds of approved fixture references. The API renders them locally even if Python is offline. No organiser original, storage URL, persistent history or database migration is involved. See [bulk downloads](bulk-downloads.md) for the separate ZIP endpoint.
+## Part 9.3 · Guest downloads
+
+An enabled individual transfer creates one temporary [history entry](download-history.md). A repeat calls the same GET and must pass current checks. Viewing remains separate.
+
+A guest can save one available synthetic poster from a completed personal gallery. Both `local_mock` and `fastapi_mock` store the same kinds of approved fixture references. The API renders them locally even if Python is offline. No organiser original, storage URL or database migration is involved. See [bulk downloads](bulk-downloads.md) for the separate ZIP endpoint.
 
 ## Request lifecycle
 
