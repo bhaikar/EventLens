@@ -1,5 +1,9 @@
 # Development guide
 
+## Part 10.1 · Continuous integration
+
+Use [the CI runbook](continuous-integration.md) to install clean dependencies and run `npm run ci:quick` or preview full verification. Read [the dependency graph](pipeline-architecture.md) before modifying jobs.
+
 Follow the [laptop profile](resource-management.md). Build changed images sequentially with docker compose build backend followed by docker compose build worker before startup.
 
 Use Node.js 24, npm and Docker Compose v2 with a running Docker engine. The commands below use PowerShell from the project root unless specified otherwise. Use fictional event details only.

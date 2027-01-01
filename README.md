@@ -1,4 +1,8 @@
-# EventLens AI · Part 9.3
+# EventLens AI · Part 10.1
+
+## Part 10.1 · Continuous integration
+
+Run `npm run ci:quick` after installing local dependencies. Use `npm run ci:full -- --plan` to preview the full workflow. Read [continuous integration](docs/continuous-integration.md) and [pipeline architecture](docs/pipeline-architecture.md). Verification stops before deployment.
 
 ## Part 9.3 · Guest downloads
 

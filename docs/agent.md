@@ -65,3 +65,7 @@ Keep bulk-downloads.md aligned with the route, caps, timeout and browser checks.
 ## Part 9.3
 
 Keep download-history.md and download-analytics.md consistent with guest permissions, TTL, recovery and the owner report.
+
+## Part 10.1
+
+Maintain continuous-integration.md and pipeline-architecture.md with current script names, gate policy, runtime requirements and isolated test limitations.

@@ -1,6 +1,10 @@
 # EventLens AI · Start here
 
-**Current checkpoint is Part 9.3 on part-9-3-download-activity.** [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default. Stop here pending a new brief. The Part 7 snapshot below is historical.
+**Current checkpoint is Part 10.1 on part-10-1-continuous-integration.** [Choose local or FastAPI mock discovery](docs/ai-provider-integration.md). The local mock remains the default. Stop here pending a new brief. The Part 7 snapshot below is historical.
+
+## Part 10.1 · Continuous integration
+
+Read [local CI](docs/continuous-integration.md) and [the pipeline](docs/pipeline-architecture.md). Check the Actions run for the latest pushed SHA before relying on hosted results. Use npm run ci:quick locally. Full Docker integration needs a larger machine. Do not deploy. Stop before Part 10.2.
 
 ## Part 9.3 verification
 
@@ -8,7 +12,7 @@ The guest gallery supports temporary history, filtering, repeats, single removal
 
 Verified with Node 24. Both TypeScript checks and production builds passed. Frontend 7, backend 59 and Python 28 passed. Disposable Docker authentication, event and guest tests passed 27/27. The cancellation test releases the cancelled job before waiting for a second job on the single worker. MongoDB 8 removed an expired test row and preserved a live row with an accelerated TTL monitor. Both Compose configurations validated.
 
-Headless Chromium used the production Next build, a local test API, disposable MongoDB and Redis, and local_mock. The workflow covered discovery, WebP and ZIP contents, ZIP repeat, entry removal, owner totals, disabling and enabling both formats and clearing history. Gallery and management layouts fit 1440, 390 and 360 CSS pixels. The workflow spanned viewport sizes. Native phones and a live FastAPI run were not tested. Keep inference off. Stop before Part 10.1.
+Headless Chromium used the production Next build, a local test API, disposable MongoDB and Redis, and local_mock. The workflow covered discovery, WebP and ZIP contents, ZIP repeat, entry removal, owner totals, disabling and enabling both formats and clearing history. Gallery and management layouts fit 1440, 390 and 360 CSS pixels. The workflow spanned viewport sizes. Native phones and a live FastAPI run were not tested. Keep inference off. Part 9.3 verification snapshot.
 
 Three targeted photo tests passed for private originals, gallery isolation and deletion recovery. The remaining photo suite, multi-worker run and benchmarks were not run. Existing Compose services were left running on their previous images. Rebuild the API as described in run.md.
 
@@ -17,7 +21,7 @@ Three targeted photo tests passed for private originals, gallery isolation and d
 ```text
 Continue EventLens AI in the existing workspace D:\PROJECT\WED\event photo discovery.
 Repository https://github.com/bhaikar/EventLens.git
-Handover branch part-9-3-download-activity
+Handover branch part-10-1-continuous-integration
 
 Read docs/download-history.md, docs/download-analytics.md, HANDOVER.md, AGENTS.md, agent.md, README.md, docs/CODEX.md,
 docs/resource-management.md and docs/distributed-architecture.md.
@@ -37,7 +41,7 @@ git status --short --branch
 git log -4 --oneline
 git branch -vv
 git rev-parse HEAD
-git ls-remote origin refs/heads/part-9-3-download-activity
+git ls-remote origin refs/heads/part-10-1-continuous-integration
 Get-CimInstance Win32_OperatingSystem | Format-Table FreePhysicalMemory,TotalVisibleMemorySize
 node -v
 ```
@@ -45,7 +49,7 @@ node -v
 Only for a new location with no checkout, clone the handover branch explicitly into an unused directory.
 
 ```powershell
-git clone --branch part-9-3-download-activity https://github.com/bhaikar/EventLens.git EventLens
+git clone --branch part-10-1-continuous-integration https://github.com/bhaikar/EventLens.git EventLens
 ```
 
 A clone contains source and guides. Local environment files, installed packages, screenshots, browser state and database or object-storage volumes stay on the original device. GitHub access may need separate authentication. Never paste credentials into chat.

@@ -1,5 +1,9 @@
 # EventLens AI milestones
 
+## Part 10.1 · Continuous integration
+
+Verify [local commands](continuous-integration.md), controlled failures and the [read-only Actions workflow](pipeline-architecture.md). Include all four isolated integration suites and shared API/worker container checks on provisioned runners. Keep quick offline, benchmarks and inference disabled. Stop before Part 10.2.
+
 ## Part 9.3 · Guest downloads
 
 Acceptance covers authorised WebP and ZIP activity, guest-only cursor history and erasure, fresh permission checks for repeats, owner-only daily counts, individual and ZIP switches, TTL expiry and bounded reconciliation. Read [history](download-history.md) and [analytics](download-analytics.md). Keep inference disabled. Stop before Part 10.1.
@@ -63,4 +67,4 @@ Verify [bounded ZIP delivery](bulk-downloads.md), all-or-nothing selection, entr
 
 ## Deferred
 
-Future work may involve MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana, and GitHub Actions. These are planning notes only.
+Future work may involve MinIO or Cloudflare R2, AI face recognition, Prometheus and Grafana. These are planning notes only.

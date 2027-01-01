@@ -122,3 +122,11 @@ Verified with Node 24. Both TypeScript checks and production builds passed. Fron
 Headless Chromium used the production Next build, a local test API, disposable MongoDB and Redis, and local_mock. The workflow covered discovery, WebP and ZIP contents, ZIP repeat, entry removal, owner totals, disabling and enabling both formats and clearing history. Gallery and management layouts fit 1440, 390 and 360 CSS pixels. The workflow spanned viewport sizes. Native phones and a live FastAPI run were not tested. Keep inference off. Stop before Part 10.1.
 
 Three targeted photo tests passed for private originals, gallery isolation and deletion recovery. The remaining photo suite, multi-worker run and benchmarks were not run. Existing Compose services were left running on their previous images. Rebuild the API as described in run.md.
+
+## Part 10.1 · Continuous integration and build automation
+
+Added read-only GitHub Actions verification, cross-platform Node scripts, ephemeral test cleanup labels, Docker context exclusions, isolated mock and Compose checks, dependency reports and two learning guides. Run npm run ci:quick on the laptop and inspect npm run ci:full -- --plan for hosted coverage.
+
+Local Node 24 checks passed with frontend 7, backend 59 and Python 28 tests. Both production builds, actionlint 1.7.12, default and ai Compose configuration, eight negative fixtures, intentional failure exit 1, live and offline FastAPI checks and the headless Chromium root smoke passed. The full Chrome probe initially timed out. Chromium headless shell passed with an explicit page deadline. npm audits returned zero findings. Python reported six distinct advisories for the local venv's pip 25.0.1. No upgrades made.
+
+Docker Engine was unavailable locally. Integration correctly exited 1 and skipped remaining test files. Check the hosted workflow for the pushed commit before relying on photo, queue, database or image verification. No deployment. Stop before Part 10.2.

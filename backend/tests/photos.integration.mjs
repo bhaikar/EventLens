@@ -1,3 +1,4 @@
+import { testLabel } from "./ciLabel.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -141,12 +142,12 @@ const get = path => request(alice, "GET", path);
 
 before(async () => {
   // Fresh disposable containers only. No Compose env file or existing volume.
-  redis = docker("run", "--rm", "-d", "-p", "127.0.0.1::6379", "-e", "REDIS_PASSWORD",
+  redis = docker("run", ...testLabel, "--rm", "-d", "-p", "127.0.0.1::6379", "-e", "REDIS_PASSWORD",
     "redis:8.12.2-alpine", "sh", "-ec",
     'printf "requirepass %s\\n" "$REDIS_PASSWORD" | redis-server - --maxmemory-policy noeviction --appendonly yes');
-  weed = docker("run", "--rm", "-d", "-p", "127.0.0.1::8333", ...Object.keys(keys).flatMap(k => ["-e", k]),
+  weed = docker("run", ...testLabel, "--rm", "-d", "-p", "127.0.0.1::8333", ...Object.keys(keys).flatMap(k => ["-e", k]),
     "chrislusf/seaweedfs:4.59", "mini", "-dir=/data", "-ip.bind=0.0.0.0", "-admin.ui=false", "-webdav=false");
-  mongo = docker("run", "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
+  mongo = docker("run", ...testLabel, "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
     "-p", "127.0.0.1::27017", "mongo:8.0", "--dbpath", "/tmp");
   await start();
   alice = await account("Alice");

@@ -45,3 +45,7 @@ guestZip.test.mjs uses stubbed persistence with real HTTP. zipReader.mjs uses Py
 ## Part 9.3
 
 activity.test.mjs exercises terminal state races. guest.integration.mjs checks actual scoped queries, aggregates and controls on disposable Docker services.
+
+## Part 10.1
+
+Use testLabel on all disposable docker run calls. CI assigns a unique label per suite for fallback cleanup. Keep the native smoke, offline retry and four integration files separate from the offline unit suites. Reserve the complete multi-worker suite for a provisioned runner.

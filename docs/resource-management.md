@@ -1,5 +1,9 @@
 # Development on the 8 GB laptop
 
+## Part 10.1 · Continuous integration
+
+Default to sequential `npm run ci:quick`. The [full pipeline](continuous-integration.md) includes isolated worker-crash and two-worker tests. Reserve these and container health builds for hosted runners or an approved, sufficiently provisioned second device. No benchmarks run in either mode.
+
 Apply this profile to Part 7 and later milestones. The Windows laptop has an i5-10210U with four cores and eight logical processors, 8 GB DDR4, an MX250 with 2 GB VRAM and a 512 GB NVMe drive. Docker previously reported 3.72 GiB. Check current availability before assuming that much is free.
 
 ## Inspect before changing anything

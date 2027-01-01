@@ -1,0 +1,140 @@
+name: EventLens CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eventlens-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  AI_INFERENCE_ENABLED: 'false'
+  AI_PROVIDER: local_mock
+  PHOTO_BENCH: '0'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm run ci:config
+      - run: npm run ci:compose
+      - &report
+        name: Retain sanitised counters
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eventlens-${{ github.job }}-${{ github.run_attempt }}
+          path: ci-reports/*.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  frontend:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *node
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm/_cacache
+          key: npm-web-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: frontend/.next/cache
+          key: next-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}-${{ hashFiles('frontend/src/**', 'frontend/next.config.ts') }}
+          restore-keys: |
+            next-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}-
+      - run: npm ci --prefix frontend --no-audit --no-fund
+      - run: npm run ci:frontend
+      - run: npm run ci:browser
+      - *report
+
+  python:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - *checkout
+      - *node
+      - &python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ai-service/requirements*.txt
+      - &venv
+        name: Install mock and test dependencies
+        run: |
+          python -m venv ai-service/.venv
+          ai-service/.venv/bin/python -m pip install --only-binary=:all: -r ai-service/requirements-dev.txt
+      - run: npm run ci:python
+      - run: npm run ci:audit
+      - *report
+
+  backend:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - *checkout
+      - *node
+      - *python
+      - *venv
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm/_cacache
+          key: npm-api-${{ runner.os }}-node24-${{ hashFiles('backend/package-lock.json') }}
+      - run: npm ci --prefix backend --no-audit --no-fund
+      - run: npm run ci:fixtures
+      - name: Type checks, API tests, native mock, disposable integration suites and compilation
+        run: npm run ci:hosted
+      - *report
+
+  containers:
+    needs: [frontend, backend, python]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ci-layers
+          key: layers-${{ runner.os }}-node24-py312-${{ hashFiles('backend/Dockerfile', 'backend/package-lock.json', 'ai-service/Dockerfile', 'ai-service/requirements.txt') }}
+      - run: npm run ci:docker
+      - *report
+
+  quality:
+    if: always()
+    needs: [prepare, frontend, python, backend, containers]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          node -e '
+            const jobs = Object.entries(JSON.parse(process.env.RESULTS));
+            const lines = jobs.map(([name, job]) => "- " + name + " — " + job.result);
+            require("node:fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            if (jobs.some(([, job]) => job.result !== "success")) process.exitCode = 1;
+          '

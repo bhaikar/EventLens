@@ -49,3 +49,7 @@ Install pinned fflate via npm ci. Keep ZIP streaming sequential. The independent
 ## Part 9.3
 
 DOWNLOAD_HISTORY_RETENTION_DAYS configures temporary synthetic transfer rows. Run check then the isolated guest integration suite.
+
+## Part 10.1
+
+CI uses the locked Node 24 package, static checks, all tests and production compilation. Keep the backend Dockerfile reusable for API and worker entrypoints and both contexts free of private data.

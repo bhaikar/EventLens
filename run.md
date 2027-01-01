@@ -1,5 +1,9 @@
 # Run EventLens AI locally on Windows
 
+## Part 10.1 · Continuous integration
+
+After dependency setup, run `npm.cmd run ci:quick` from the root. It starts no Docker services. Preview `npm.cmd run ci:full -- --plan` before choosing heavier checks. Use `npm.cmd run ci:smoke` to exercise the mock service with temporary credentials. See [setup, troubleshooting and exercises](docs/continuous-integration.md).
+
 ## Part 9.3 · Guest downloads
 
 From the project root on an existing Windows installation with Docker Desktop running, check available RAM and run each command separately. Skip demo:enable if already enabled.

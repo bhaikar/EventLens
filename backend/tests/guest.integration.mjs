@@ -1,3 +1,4 @@
+import { testLabel } from "./ciLabel.mjs";
 import { DownloadActivity } from "../src/models/DownloadActivity.ts";
 import { extractStored } from "./zipReader.mjs";
 import { test, before, after } from "node:test";
@@ -100,9 +101,9 @@ async function participate(event) {
 before(async () => {
   process.env.NODE_ENV = "test";
   process.env.GUEST_DEMO_ENABLED = "true";
-  mongo = docker("run", "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
+  mongo = docker("run", ...testLabel, "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
     "-p", "127.0.0.1::27017", "mongo:8.0");
-  redis = docker("run", "--rm", "-d", "-p", "127.0.0.1::6379", "-e", "REDIS_PASSWORD",
+  redis = docker("run", ...testLabel, "--rm", "-d", "-p", "127.0.0.1::6379", "-e", "REDIS_PASSWORD",
     "redis:8.12.2-alpine", "sh", "-ec",
     'printf "requirepass %s\\n" "$REDIS_PASSWORD" | redis-server - --maxmemory-policy noeviction --appendonly yes');
   await mongoose.connect("mongodb://127.0.0.1:" + port(mongo, 27017) + "/portal_test",

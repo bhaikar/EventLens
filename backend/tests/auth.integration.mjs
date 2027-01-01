@@ -1,3 +1,4 @@
+import { testLabel } from "./ciLabel.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -21,7 +22,7 @@ let container, server, url;
 
 before(async () => {
   // The integration runner never reads a developer database URI or mounts a volume.
-  container = docker("run", "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
+  container = docker("run", ...testLabel, "--rm", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
     "-p", "127.0.0.1::27017", "mongo:8.0");
   const port = docker("port", container, "27017/tcp").split(":").at(-1);
   server = createApp(origin, pingDatabase, config).listen(0, "127.0.0.1");

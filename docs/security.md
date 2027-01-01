@@ -1,5 +1,9 @@
 # Account and event security
 
+## Part 10.1 · Continuous integration
+
+[CI](pipeline-architecture.md) uses read-only repository permissions, pinned actions, disposable test credentials and scoped cleanup. Keep personal env files, logs, uploads, cookies and databases out of caches and reports. Review scanner findings separately from scanner errors.
+
 ## Part 9.3 · Guest downloads
 
 [History](download-history.md) is scoped to the live demo event, guest session and consent. A transfer UUID is never a download credential. Write protection and throttles apply to removal. Event settings and daily totals require the authenticated owner. Small counts can be revealing, so keep reports private. Tracking failure cannot relax gallery access.

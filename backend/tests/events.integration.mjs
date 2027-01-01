@@ -1,3 +1,4 @@
+import { testLabel } from "./ciLabel.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -58,7 +59,7 @@ async function register(name) {
 
 before(async () => {
   // Only this container's disposable writable layer persists across restart.
-  container = docker("run", "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
+  container = docker("run", ...testLabel, "-d", "--tmpfs", "/data/db", "--tmpfs", "/data/configdb",
     "-p", "127.0.0.1::27017", "mongo:8.0", "--dbpath", "/tmp");
   await start();
   alice = await register("Alice");
